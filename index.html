@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="si">
 <head>
   <meta charset="UTF-8" />
@@ -178,13 +178,20 @@
       background: #F0F7FF;
       border: 1px solid #BFDBFE;
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px;
       margin-bottom: 20px;
+    }
+
+    .online-search-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin: 12px 0;
     }
 
     .online-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -197,7 +204,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .online-card strong { font-size: 0.95rem; color: var(--primary-dark); }
@@ -353,7 +360,7 @@
 
     @media (max-width: 860px) {
       .filters, .stats, .admin-cols { grid-template-columns: 1fr 1fr; }
-      .search-box { grid-template-columns: 1fr; }
+      .search-box, .online-search-bar { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 540px) {
@@ -421,26 +428,31 @@
         <div class="tools-row">
           <button type="button" class="btn btn-gps" onclick="useGps()">📍 ළඟම පුස්තකාල</button>
           <button type="button" class="btn btn-light" onclick="openModal()">📚 විෂය වර්ගීකරණය – 69</button>
-          <button type="button" class="btn btn-online" onclick="toggleOnlineDirectory()">🌐 ඔන්ලයින් පුස්තකාල වෙබ් අඩවි</button>
+          <button type="button" class="btn btn-online" onclick="toggleOnlineDirectory()">🌐 ඔන්ලයින් වෙබ් තුළින් සොයන්න</button>
           <span id="gpsMsg" class="gps-note"></span>
         </div>
       </div>
 
-      <!-- ONLINE LIBRARIES DIRECTORY -->
       <div id="onlineDirBox" class="online-panel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ඔන්ලයින් පුස්තකාල වෙබ් අඩවි (OPAC / E-Library Portals)</strong>
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලාංකික සහ ජාත්‍යන්තර ඔන්ලයින් පුස්තකාල වෙබ් අඩවි</strong>
           <button type="button" class="btn btn-light" onclick="toggleOnlineDirectory()">වසන්න ✕</button>
         </div>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-          පහත ඔන්ලයින් පුස්තකාල වෙබ් අඩවි වෙත පිවිස සෘජුවම පොත් නාමාවලි පරීක්ෂා කර තෝරා ගත හැක.
+          සෙවුම් පදය ඇතුළත් කර අදාළ පුස්තකාල වෙබ් අඩවියේ සෙවුම විවෘත කරන්න. පොත සොයා ගත් පසු <strong>ඇඩ්මින් දර්ශනය</strong> හරහා එහි සබැඳිය පද්ධතියට එක් කළ හැක.
         </p>
+
+        <div class="online-search-bar">
+          <input type="text" id="onlineQueryInput" placeholder="ඔන්ලයින් පුස්තකාල වෙබ් අඩවි තුළ සෙවීමට පොතේ නම හෝ කතුවරයා..." oninput="renderOnlinePortals()" />
+          <button type="button" class="btn btn-main" onclick="openAdminQuickAdd()">+ සොයා ගත් පොත එක් කරන්න</button>
+        </div>
+
         <div class="online-grid" id="onlinePortalGrid"></div>
       </div>
 
       <div id="promptBox" class="empty-state">
         <h3>සෙවුමක් හෝ පෙරහනක් තෝරන්න</h3>
-        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය, විෂය වර්ගීකරණය හෝ <strong>ඔන්ලයින් පුස්තකාල වෙබ් අඩවි</strong> තෝරා ගන්න.</p>
+        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය, විෂය වර්ගීකරණය හෝ <strong>ඔන්ලයින් වෙබ් තුළින් සොයන්න</strong> තෝරා ගන්න.</p>
       </div>
 
       <div id="resultBox" style="display:none;">
@@ -472,7 +484,7 @@
         </div>
 
         <div class="panel">
-          <h2 class="panel-title">තනි පොතක් එක් කරන්න</h2>
+          <h2 class="panel-title">තනි පොතක් / ඔන්ලයින් පොතක් එක් කරන්න</h2>
           <form onsubmit="addBook(event)" class="form-2">
             <div class="span-2">
               <input type="text" id="fTitle" required placeholder="පොතේ නම *" />
@@ -493,7 +505,7 @@
               <input type="text" id="fLib" required placeholder="පුස්තකාලය *" />
             </div>
             <div>
-              <input type="text" id="fRack" required placeholder="රාක්කය *" />
+              <input type="text" id="fRack" required placeholder="රාක්කය (හෝ Online) *" />
             </div>
             <div>
               <select id="fStat">
@@ -502,7 +514,7 @@
               </select>
             </div>
             <div>
-              <input type="url" id="fUrl" placeholder="ඔන්ලයින් පුස්තකාල URL (විකල්ප)" />
+              <input type="url" id="fUrl" placeholder="සොයා ගත් පොතේ / ඔන්ලයින් වෙබ් URL" />
             </div>
             <div class="span-2">
               <button type="submit" class="btn btn-main" style="width:100%;">+ පොත සුරකින්න</button>
@@ -570,29 +582,59 @@
 
     const ONLINE_PORTALS = [
       {
+        name: "නූලහම් ඩිජිටල් පුස්තකාලය (Noolaham)",
+        desc: "සිංහල හා දෙමළ පොත්, සඟරා සහ පුවත්පත්",
+        buildSearchUrl: q => q ? `https://noolaham.org/wiki/index.php?search=${encodeURIComponent(q)}` : "https://noolaham.org/"
+      },
+      {
+        name: "ශ්‍රී ලංකා ඩිජිටල් පුස්තකාලය (SLDL)",
+        desc: "විද්‍යුත් පොත්, ශාස්ත්‍රීය ලිපි සහ පර්යේෂණ",
+        buildSearchUrl: q => q ? `https://dl.nsf.gov.lk/discover?query=${encodeURIComponent(q)}` : "https://dl.nsf.gov.lk/"
+      },
+      {
         name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (National Library OPAC)",
-        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඔන්ලයින් නාමාවලිය",
-        url: "http://opac.lib.natlib.lk/"
+        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩල නාමාවලිය",
+        buildSearchUrl: () => "http://opac.lib.natlib.lk/"
       },
       {
-        name: "කොළඹ මහජන පුස්තකාලය (Colombo Public Library)",
-        desc: "කොළඹ මහ නගර සභා පුස්තකාල ඔන්ලයින් පොත් සෙවුම",
-        url: "https://cpl.colombo.mc.gov.lk/"
+        name: "පේරාදෙණිය විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "University of Peradeniya Library නාමාවලිය සහ එකතුව",
+        buildSearchUrl: () => "https://www.lib.pdn.ac.lk/"
       },
       {
-        name: "ශ්‍රී ලංකා ඩිජිටල් පුස්තකාලය (Sri Lanka Digital Library)",
-        desc: "විද්‍යුත් පොත්, පර්යේෂණ පත්‍රිකා සහ ඩිජිටල් ලේඛන",
-        url: "https://dl.nsf.gov.lk/"
+        name: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "University of Colombo Library ශාස්ත්‍රීය සම්පත්",
+        buildSearchUrl: () => "https://www.lib.cmb.ac.lk/"
       },
       {
-        name: "නූලහම් ඩිජිටල් පුස්තකාලය (Noolaham Foundation)",
-        desc: "ශ්‍රී ලාංකික පොත්, සඟරා සහ පුවත්පත් ඩිජිටල් එකතුව",
-        url: "https://noolaham.org/"
+        name: "ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "University of Sri Jayewardenepura Library",
+        buildSearchUrl: () => "https://www.lib.sjp.ac.lk/"
       },
       {
-        name: "ලෝක ඩිජිටල් පුස්තකාලය / Internet Archive",
-        desc: "නොමිලේ කියවිය හැකි සිංහල සහ ජාත්‍යන්තර විද්‍යුත් ග්‍රන්ථ",
-        url: "https://archive.org/details/texts"
+        name: "කැලණිය විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "University of Kelaniya Library නාමාවලිය",
+        buildSearchUrl: () => "https://www.lib.kln.ac.lk/"
+      },
+      {
+        name: "මොරටුව විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "University of Moratuwa Library තාක්ෂණික හා ඩිජිටල් සම්පත්",
+        buildSearchUrl: () => "https://www.lib.mrt.ac.lk/"
+      },
+      {
+        name: "කොළඹ මහජන පුස්තකාලය (CPL)",
+        desc: "කොළඹ මහ නගර සභා මහජන පුස්තකාල වෙබ් අඩවිය",
+        buildSearchUrl: () => "https://cpl.colombo.mc.gov.lk/"
+      },
+      {
+        name: "ශ්‍රී ලංකා පාර්ලිමේන්තු පුස්තකාලය",
+        desc: "Parliament of Sri Lanka Library පනත් හා වාර්තා",
+        buildSearchUrl: () => "https://www.parliament.lk/en/library"
+      },
+      {
+        name: "Internet Archive / ලෝක ඩිජිටල් පුස්තකාලය",
+        desc: "නොමිලේ කියවිය හැකි විද්‍යුත් ග්‍රන්ථ එකතුව",
+        buildSearchUrl: q => q ? `https://archive.org/search?query=${encodeURIComponent(q + " mediatype:texts")}` : "https://archive.org/details/texts"
       }
     ];
 
@@ -606,75 +648,20 @@
     ];
 
     const SUBJ_NAMES = {
-      1: "පුස්තකාල විද්‍යාව",
-      2: "බුද්ධි පරීක්ෂණ හා දැනුම",
-      3: "දර්ශනය",
-      4: "මනෝ විද්‍යාව",
-      5: "තර්ක ශාස්ත්‍රය",
-      6: "බෞද්ධ ධර්මය",
-      7: "ක්‍රිස්තියානි ධර්මය",
-      8: "හින්දු ධර්මය",
-      9: "ඉස්ලාම් ධර්මය",
-      10: "වෙනත් ආගම්",
-      11: "දේශපාලන විද්‍යාව",
-      12: "ආර්ථික විද්‍යාව",
-      13: "නීතිය",
-      14: "පරිපාලනය",
-      15: "අධ්‍යාපනය",
-      16: "සමාජ විද්‍යාව",
-      17: "ජනශ්‍රැතික",
-      18: "සංවිධාන",
-      19: "සිංහල භාෂාව",
-      20: "දෙමළ භාෂාව",
-      21: "ඉංග්‍රීසි භාෂාව",
-      22: "වෙනත් භාෂා",
-      23: "ගණිතය",
-      24: "භෞතික විද්‍යාව",
-      25: "රසායන විද්‍යාව",
-      26: "ජීව විද්‍යාව",
-      27: "සත්ත්ව විද්‍යාව",
-      28: "උද්භිද විද්‍යාව",
-      29: "තාරකා විද්‍යාව",
-      30: "පරිසර විද්‍යාව",
-      31: "භූ විද්‍යාව",
-      32: "තාක්ෂණ විද්‍යාව",
-      33: "වෛද්‍ය විද්‍යාව",
-      34: "ඉංජිනේරු විද්‍යාව",
-      35: "කෘෂිකර්මය",
-      36: "ගෘහ විද්‍යාව",
-      37: "නිෂ්පාදන",
-      38: "කලා ශිල්ප",
-      39: "චිත්‍ර",
-      40: "නාට්‍ය හා නැටුම්",
-      41: "සංගීතය",
-      42: "ක්‍රීඩා",
-      43: "සෞඛ්‍ය",
-      44: "වෙනත් කලා ශිල්ප",
-      45: "සිංහල සාහිත්‍ය",
-      46: "දෙමළ සාහිත්‍ය",
-      47: "ඉංග්‍රීසි සාහිත්‍ය",
-      48: "වෙනත් සාහිත්‍ය කෘති",
-      49: "නවකතා",
-      50: "කෙටිකතා",
-      51: "ළමා කතා",
-      52: "යොවුන් කතා",
-      53: "පරිවර්තන සාහිත්‍ය කෘති",
-      54: "භූගෝල විද්‍යාව",
-      55: "චරිත කතා",
-      56: "සිංහල ඉතිහාසය",
-      57: "ඉන්දීය ඉතිහාසය",
-      58: "වෙනත් ඉතිහාස කෘති",
-      59: "විශ්වකෝෂ",
-      60: "ශබ්ද කෝෂ",
-      61: "සමපද සංග්‍රහ",
-      62: "නාමාවලි",
-      63: "විෂය ගොනු ලේඛන",
-      64: "ඉතා පැරණි",
-      65: "සංරක්ෂිත කෘති",
-      66: "පුස්කොළ",
-      67: "සිතියම්",
-      68: "ඡායාරූප",
-      69: "වෙනත්"
+      1: "පුස්තකාල විද්‍යාව", 2: "බුද්ධි පරීක්ෂණ හා දැනුම", 3: "දර්ශනය", 4: "මනෝ විද්‍යාව", 5: "තර්ක ශාස්ත්‍රය",
+      6: "බෞද්ධ ධර්මය", 7: "ක්‍රිස්තියානි ධර්මය", 8: "හින්දු ධර්මය", 9: "ඉස්ලාම් ධර්මය", 10: "වෙනත් ආගම්",
+      11: "දේශපාලන විද්‍යාව", 12: "ආර්ථික විද්‍යාව", 13: "නීතිය", 14: "පරිපාලනය", 15: "අධ්‍යාපනය",
+      16: "සමාජ විද්‍යාව", 17: "ජනශ්‍රැතික", 18: "සංවිධාන", 19: "සිංහල භාෂාව", 20: "දෙමළ භාෂාව",
+      21: "ඉංග්‍රීසි භාෂාව", 22: "වෙනත් භාෂා", 23: "ගණිතය", 24: "භෞතික විද්‍යාව", 25: "රසායන විද්‍යාව",
+      26: "ජීව විද්‍යාව", 27: "සත්ත්ව විද්‍යාව", 28: "උද්භිද විද්‍යාව", 29: "තාරකා විද්‍යාව", 30: "පරිසර විද්‍යාව",
+      31: "භූ විද්‍යාව", 32: "තාක්ෂණ විද්‍යාව", 33: "වෛද්‍ය විද්‍යාව", 34: "ඉංජිනේරු විද්‍යාව", 35: "කෘෂිකර්මය",
+      36: "ගෘහ විද්‍යාව", 37: "නිෂ්පාදන", 38: "කලා ශිල්ප", 39: "චිත්‍ර", 40: "නාට්‍ය හා නැටුම්",
+      41: "සංගීතය", 42: "ක්‍රීඩා", 43: "සෞඛ්‍ය", 44: "වෙනත් කලා ශිල්ප", 45: "සිංහල සාහිත්‍ය",
+      46: "දෙමළ සාහිත්‍ය", 47: "ඉංග්‍රීසි සාහිත්‍ය", 48: "වෙනත් සාහිත්‍ය කෘති", 49: "නවකතා", 50: "කෙටිකතා",
+      51: "ළමා කතා", 52: "යොවුන් කතා", 53: "පරිවර්තන සාහිත්‍ය කෘති", 54: "භූගෝල විද්‍යාව", 55: "චරිත කතා",
+      56: "සිංහල ඉතිහාසය", 57: "ඉන්දීය ඉතිහාසය", 58: "වෙනත් ඉතිහාස කෘති", 59: "විශ්වකෝෂ", 60: "ශබ්ද කෝෂ",
+      61: "සමපද සංග්‍රහ", 62: "නාමාවලි", 63: "විෂය ගොනු ලේඛන", 64: "ඉතා පැරණි", 65: "සංරක්ෂිත කෘති",
+      66: "පුස්කොළ", 67: "සිතියම්", 68: "ඡායාරූප", 69: "වෙනත්"
     };
 
     const COORDS = {
@@ -691,11 +678,10 @@
       { id: "2", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available", online_url: "https://archive.org/details/texts" },
       { id: "3", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out", online_url: "https://noolaham.org/" },
       { id: "4", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available", online_url: "https://cpl.colombo.mc.gov.lk/" },
-      { id: "5", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" },
-      { id: "6", title: "දකුණු පළාත් කෙටිකතා", author: "සුචරිත ගම්ලත්", subject_no: 50, province: "දකුණු පළාත", district: "ගාල්ල", library: "ගාල්ල මහජන පුස්තකාලය", rack: "E-03", status: "Available", online_url: "" }
+      { id: "5", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" }
     ];
 
-    const KEY = "poth_kawlwa_online_v1";
+    const KEY = "poth_kawlwa_lk_portals_v1";
     let items = loadItems();
     let gpsPos = null;
 
@@ -713,8 +699,7 @@
     }
 
     function subjLabel(n) {
-      const name = SUBJ_NAMES[n] || `විෂය ${n}`;
-      return `${n}. ${name}`;
+      return `${n}. ${SUBJ_NAMES[n] || `විෂය ${n}`}`;
     }
 
     function init() {
@@ -741,22 +726,48 @@
         return `<div class="grp-title">${g.name}</div><div class="chip-grid">${btns}</div>`;
       }).join("");
 
-      document.getElementById("onlinePortalGrid").innerHTML = ONLINE_PORTALS.map(p => `
-        <div class="online-card">
-          <div>
-            <strong>${esc(p.name)}</strong><br />
-            <span>${esc(p.desc)}</span>
-          </div>
-          <a class="btn btn-online" href="${esc(p.url)}" target="_blank" rel="noopener">වෙබ් අඩවියට පිවිසෙන්න ↗</a>
-        </div>
-      `).join("");
-
+      renderOnlinePortals();
       renderAdmin();
+    }
+
+    function renderOnlinePortals() {
+      const q = document.getElementById("onlineQueryInput").value.trim();
+      document.getElementById("onlinePortalGrid").innerHTML = ONLINE_PORTALS.map(p => {
+        const targetUrl = p.buildSearchUrl(q);
+        const btnText = q ? `"${esc(q)}" සොයන්න ↗` : "වෙබ් අඩවිය විවෘත කරන්න ↗";
+        return `
+          <div class="online-card">
+            <div>
+              <strong>${esc(p.name)}</strong><br />
+              <span>${esc(p.desc)}</span>
+            </div>
+            <a class="btn btn-online" href="${esc(targetUrl)}" target="_blank" rel="noopener">${btnText}</a>
+          </div>
+        `;
+      }).join("");
     }
 
     function toggleOnlineDirectory() {
       const box = document.getElementById("onlineDirBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
+      const open = box.style.display === "none";
+      box.style.display = open ? "block" : "none";
+      if (open) {
+        const mainQ = document.getElementById("qInput").value.trim();
+        if (mainQ && !document.getElementById("onlineQueryInput").value.trim()) {
+          document.getElementById("onlineQueryInput").value = mainQ;
+        }
+        renderOnlinePortals();
+      }
+    }
+
+    function openAdminQuickAdd() {
+      setView("admin");
+      const q = document.getElementById("onlineQueryInput").value.trim();
+      if (q && !document.getElementById("fTitle").value.trim()) {
+        document.getElementById("fTitle").value = q;
+      }
+      document.getElementById("fRack").value = "Online";
+      document.getElementById("fUrl").focus();
     }
 
     function fillDistricts(prov) {
@@ -827,9 +838,7 @@
 
       let list = items.filter(b => {
         const hit = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.library.toLowerCase().includes(q);
-        const matchStat =
-          !st ||
-          (st === "Online" ? Boolean(b.online_url && b.online_url.trim()) : b.status === st);
+        const matchStat = !st || (st === "Online" ? Boolean(b.online_url && b.online_url.trim()) : b.status === st);
         return hit && (!p || b.province === p) && (!d || b.district === d) && (!s || String(b.subject_no) === s) && matchStat;
       }).map(b => {
         const c = gpsPos && COORDS[b.library];
@@ -842,7 +851,7 @@
       const grid = document.getElementById("bookCards");
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>වෙනත් විෂයක් හෝ ඔන්ලයින් පුස්තකාල වෙබ් අඩවි බොත්තම උත්සාහ කරන්න.</p></div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>ඉහත <strong>ඔන්ලයින් වෙබ් තුළින් සොයන්න</strong> බොත්තම ඔබා ඔන්ලයින් පුස්තකාල වෙබ් අඩවි තුළ සොයා බලන්න.</p></div>`;
         return;
       }
 
@@ -851,9 +860,7 @@
         const hasWeb = Boolean(b.online_url && b.online_url.trim());
         const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.library + " " + b.district + " Sri Lanka")}`;
         const waText = encodeURIComponent(`ආයුබෝවන්, "${b.title}" (${b.library}) පොත ගැන විමසමි.`);
-        const webBtn = hasWeb
-          ? `<a class="btn btn-online" href="${esc(b.online_url)}" target="_blank" rel="noopener">🌐 ඔන්ලයින් පුස්තකාලය ↗</a>`
-          : "";
+        const webBtn = hasWeb ? `<a class="btn btn-online" href="${esc(b.online_url)}" target="_blank" rel="noopener">🌐 ඔන්ලයින් පුස්තකාලය ↗</a>` : "";
 
         return `
           <article class="book-item">
@@ -942,11 +949,11 @@
     }
 
     function dlTemplate() {
-      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available,http://opac.lib.natlib.lk/";
+      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available,https://noolaham.org/";
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = "poth-kawlwa-online.csv";
+      a.download = "poth-kawlwa-lk.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
