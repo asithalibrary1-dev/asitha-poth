@@ -168,10 +168,40 @@
     .btn-main:hover { background: var(--primary-dark); }
     .btn-light { background: var(--soft); color: var(--text); border-color: #CBD5E1; }
     .btn-gps { background: #FFFBEB; color: #92400E; border-color: #FCD34D; }
+    .btn-online { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
     .btn-wa { background: #16A34A; color: #FFFFFF; }
     .btn-del { background: var(--no-bg); color: var(--no-text); border-color: #FECACA; padding: 5px 10px; font-size: 0.82rem; }
 
     .gps-note { font-size: 0.86rem; font-weight: 600; color: var(--ok-text); }
+
+    .online-panel {
+      background: #F0F7FF;
+      border: 1px solid #BFDBFE;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .online-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .online-card {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .online-card strong { font-size: 0.95rem; color: var(--primary-dark); }
+    .online-card span { font-size: 0.82rem; color: var(--muted); }
 
     .empty-state {
       text-align: center;
@@ -209,6 +239,7 @@
     .tag-ok { background: var(--ok-bg); color: var(--ok-text); }
     .tag-no { background: var(--no-bg); color: var(--no-text); }
     .tag-km { background: #FEF3C7; color: #92400E; }
+    .tag-web { background: #EDE9FE; color: #5B21B6; }
 
     .book-item h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 3px; }
     .author-txt { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
@@ -342,7 +373,7 @@
       </div>
       <div class="brand">
         <h1>පොත් කවුළුව</h1>
-        <p>පුස්තකාල පොත් සොයා ගැනීමේ සරල හා වේගවත් සේවාව</p>
+        <p>පුස්තකාල පොත් සහ ඔන්ලයින් පුස්තකාල නාමාවලි ඔස්සේ පොත් සොයා ගැනීම</p>
       </div>
     </div>
   </header>
@@ -377,10 +408,11 @@
             </select>
           </div>
           <div>
-            <label for="statSel">තත්ත්වය</label>
+            <label for="statSel">ලබා ගැනීමේ ක්‍රමය / තත්ත්වය</label>
             <select id="statSel" onchange="updateResults()">
               <option value="">සියල්ල</option>
               <option value="Available">ලබා ගත හැක</option>
+              <option value="Online">ඔන්ලයින් වෙබ් අඩවිය ඇත</option>
               <option value="Checked Out">බැහැර දී ඇත</option>
             </select>
           </div>
@@ -389,13 +421,26 @@
         <div class="tools-row">
           <button type="button" class="btn btn-gps" onclick="useGps()">📍 ළඟම පුස්තකාල</button>
           <button type="button" class="btn btn-light" onclick="openModal()">📚 විෂය වර්ගීකරණය – 69</button>
+          <button type="button" class="btn btn-online" onclick="toggleOnlineDirectory()">🌐 ඔන්ලයින් පුස්තකාල වෙබ් අඩවි</button>
           <span id="gpsMsg" class="gps-note"></span>
         </div>
       </div>
 
+      <!-- ONLINE LIBRARIES DIRECTORY -->
+      <div id="onlineDirBox" class="online-panel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ඔන්ලයින් පුස්තකාල වෙබ් අඩවි (OPAC / E-Library Portals)</strong>
+          <button type="button" class="btn btn-light" onclick="toggleOnlineDirectory()">වසන්න ✕</button>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
+          පහත ඔන්ලයින් පුස්තකාල වෙබ් අඩවි වෙත පිවිස සෘජුවම පොත් නාමාවලි පරීක්ෂා කර තෝරා ගත හැක.
+        </p>
+        <div class="online-grid" id="onlinePortalGrid"></div>
+      </div>
+
       <div id="promptBox" class="empty-state">
         <h3>සෙවුමක් හෝ පෙරහනක් තෝරන්න</h3>
-        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය හෝ විෂය වර්ගීකරණයක් තෝරා ගත් විට ප්‍රතිඵල මෙහි දිස්වේ.</p>
+        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය, විෂය වර්ගීකරණය හෝ <strong>ඔන්ලයින් පුස්තකාල වෙබ් අඩවි</strong> තෝරා ගන්න.</p>
       </div>
 
       <div id="resultBox" style="display:none;">
@@ -408,7 +453,7 @@
       <div class="stats">
         <div class="stat"><strong id="stTotal">0</strong><span>මුළු පොත්</span></div>
         <div class="stat"><strong id="stAvail">0</strong><span>ලබා ගත හැකි පොත්</span></div>
-        <div class="stat"><strong id="stLibs">0</strong><span>පුස්තකාල</span></div>
+        <div class="stat"><strong id="stOnline">0</strong><span>ඔන්ලයින් සබැඳි සහිත</span></div>
         <div class="stat"><strong>69</strong><span>විෂය වර්ගීකරණ</span></div>
       </div>
 
@@ -416,7 +461,7 @@
         <div class="panel">
           <h2 class="panel-title">CSV ගොනුවෙන් පොත් එක් කරන්න</h2>
           <p style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;">
-            තීරු: <code>title, author, subject_no, province, district, library, rack, status</code>
+            තීරු: <code>title, author, subject_no, province, district, library, rack, status, online_url</code>
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
             <button type="button" class="btn btn-light" onclick="dlTemplate()">⬇ CSV Template</button>
@@ -450,11 +495,14 @@
             <div>
               <input type="text" id="fRack" required placeholder="රාක්කය *" />
             </div>
-            <div class="span-2">
+            <div>
               <select id="fStat">
                 <option value="Available">ලබා ගත හැක</option>
                 <option value="Checked Out">බැහැර දී ඇත</option>
               </select>
+            </div>
+            <div>
+              <input type="url" id="fUrl" placeholder="ඔන්ලයින් පුස්තකාල URL (විකල්ප)" />
             </div>
             <div class="span-2">
               <button type="submit" class="btn btn-main" style="width:100%;">+ පොත සුරකින්න</button>
@@ -472,8 +520,8 @@
                 <th>පොත</th>
                 <th>කතුවරයා</th>
                 <th>විෂය</th>
-                <th>දිස්ත්‍රික්කය</th>
                 <th>පුස්තකාලය</th>
+                <th>ඔන්ලයින් වෙබ් අඩවිය</th>
                 <th>තත්ත්වය</th>
                 <th></th>
               </tr>
@@ -519,6 +567,34 @@
       "ඌව පළාත": ["බදුල්ල", "මොණරාගල"],
       "සබරගමුව පළාත": ["රත්නපුර", "කෑගල්ල"]
     };
+
+    const ONLINE_PORTALS = [
+      {
+        name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (National Library OPAC)",
+        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඔන්ලයින් නාමාවලිය",
+        url: "http://opac.lib.natlib.lk/"
+      },
+      {
+        name: "කොළඹ මහජන පුස්තකාලය (Colombo Public Library)",
+        desc: "කොළඹ මහ නගර සභා පුස්තකාල ඔන්ලයින් පොත් සෙවුම",
+        url: "https://cpl.colombo.mc.gov.lk/"
+      },
+      {
+        name: "ශ්‍රී ලංකා ඩිජිටල් පුස්තකාලය (Sri Lanka Digital Library)",
+        desc: "විද්‍යුත් පොත්, පර්යේෂණ පත්‍රිකා සහ ඩිජිටල් ලේඛන",
+        url: "https://dl.nsf.gov.lk/"
+      },
+      {
+        name: "නූලහම් ඩිජිටල් පුස්තකාලය (Noolaham Foundation)",
+        desc: "ශ්‍රී ලාංකික පොත්, සඟරා සහ පුවත්පත් ඩිජිටල් එකතුව",
+        url: "https://noolaham.org/"
+      },
+      {
+        name: "ලෝක ඩිජිටල් පුස්තකාලය / Internet Archive",
+        desc: "නොමිලේ කියවිය හැකි සිංහල සහ ජාත්‍යන්තර විද්‍යුත් ග්‍රන්ථ",
+        url: "https://archive.org/details/texts"
+      }
+    ];
 
     const GROUPS = [
       { name: "1–18 : මූලික විෂය ක්ෂේත්‍ර", from: 1, to: 18 },
@@ -606,18 +682,20 @@
       "මොණරාගල මහජන පුස්තකාලය": [6.8721, 81.3507],
       "මහනුවර මහජන පුස්තකාලය": [7.2906, 80.6337],
       "කොළඹ මහජන පුස්තකාලය": [6.9157, 79.8636],
+      "ශ්‍රී ලංකා ජාතික පුස්තකාලය": [6.9061, 79.8612],
       "ගාල්ල මහජන පුස්තකාලය": [6.0535, 80.2210]
     };
 
     const SEED = [
-      { id: "1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "බදුල්ල", library: "බදුල්ල මහජන පුස්තකාලය", rack: "A-04", status: "Available" },
-      { id: "2", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available" },
-      { id: "3", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out" },
-      { id: "4", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available" },
-      { id: "5", title: "දකුණු පළාත් කෙටිකතා", author: "සුචරිත ගම්ලත්", subject_no: 50, province: "දකුණු පළාත", district: "ගාල්ල", library: "ගාල්ල මහජන පුස්තකාලය", rack: "E-03", status: "Available" }
+      { id: "1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "බදුල්ල", library: "බදුල්ල මහජන පුස්තකාලය", rack: "A-04", status: "Available", online_url: "http://opac.lib.natlib.lk/" },
+      { id: "2", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available", online_url: "https://archive.org/details/texts" },
+      { id: "3", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out", online_url: "https://noolaham.org/" },
+      { id: "4", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available", online_url: "https://cpl.colombo.mc.gov.lk/" },
+      { id: "5", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" },
+      { id: "6", title: "දකුණු පළාත් කෙටිකතා", author: "සුචරිත ගම්ලත්", subject_no: 50, province: "දකුණු පළාත", district: "ගාල්ල", library: "ගාල්ල මහජන පුස්තකාලය", rack: "E-03", status: "Available", online_url: "" }
     ];
 
-    const KEY = "poth_kawlwa_69_official_v1";
+    const KEY = "poth_kawlwa_online_v1";
     let items = loadItems();
     let gpsPos = null;
 
@@ -663,7 +741,22 @@
         return `<div class="grp-title">${g.name}</div><div class="chip-grid">${btns}</div>`;
       }).join("");
 
+      document.getElementById("onlinePortalGrid").innerHTML = ONLINE_PORTALS.map(p => `
+        <div class="online-card">
+          <div>
+            <strong>${esc(p.name)}</strong><br />
+            <span>${esc(p.desc)}</span>
+          </div>
+          <a class="btn btn-online" href="${esc(p.url)}" target="_blank" rel="noopener">වෙබ් අඩවියට පිවිසෙන්න ↗</a>
+        </div>
+      `).join("");
+
       renderAdmin();
+    }
+
+    function toggleOnlineDirectory() {
+      const box = document.getElementById("onlineDirBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
     }
 
     function fillDistricts(prov) {
@@ -734,7 +827,10 @@
 
       let list = items.filter(b => {
         const hit = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.library.toLowerCase().includes(q);
-        return hit && (!p || b.province === p) && (!d || b.district === d) && (!s || String(b.subject_no) === s) && (!st || b.status === st);
+        const matchStat =
+          !st ||
+          (st === "Online" ? Boolean(b.online_url && b.online_url.trim()) : b.status === st);
+        return hit && (!p || b.province === p) && (!d || b.district === d) && (!s || String(b.subject_no) === s) && matchStat;
       }).map(b => {
         const c = gpsPos && COORDS[b.library];
         return { ...b, km: c ? kmBetween(gpsPos.lat, gpsPos.lng, c[0], c[1]) : null };
@@ -746,20 +842,26 @@
       const grid = document.getElementById("bookCards");
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>වෙනත් විෂයක් හෝ පෙරහනක් තෝරා උත්සාහ කරන්න.</p></div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>වෙනත් විෂයක් හෝ ඔන්ලයින් පුස්තකාල වෙබ් අඩවි බොත්තම උත්සාහ කරන්න.</p></div>`;
         return;
       }
 
       grid.innerHTML = list.map(b => {
         const ok = b.status === "Available";
+        const hasWeb = Boolean(b.online_url && b.online_url.trim());
         const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.library + " " + b.district + " Sri Lanka")}`;
         const waText = encodeURIComponent(`ආයුබෝවන්, "${b.title}" (${b.library}) පොත ගැන විමසමි.`);
+        const webBtn = hasWeb
+          ? `<a class="btn btn-online" href="${esc(b.online_url)}" target="_blank" rel="noopener">🌐 ඔන්ලයින් පුස්තකාලය ↗</a>`
+          : "";
+
         return `
           <article class="book-item">
             <div>
               <div class="tags">
                 <span class="tag tag-subj">${esc(subjLabel(b.subject_no))}</span>
                 <span class="tag ${ok ? "tag-ok" : "tag-no"}">${ok ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</span>
+                ${hasWeb ? `<span class="tag tag-web">🌐 ඔන්ලයින් වෙබ් අඩවිය</span>` : ""}
                 ${b.km !== null ? `<span class="tag tag-km">~${b.km.toFixed(1)} km</span>` : ""}
               </div>
               <h3>${esc(b.title)}</h3>
@@ -771,6 +873,7 @@
               </div>
             </div>
             <div class="card-btns">
+              ${webBtn}
               <a class="btn btn-light" href="${mapLink}" target="_blank" rel="noopener">සිතියම</a>
               <a class="btn btn-wa" href="https://wa.me/94771264606?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
             </div>
@@ -829,7 +932,8 @@
         district: document.getElementById("fDist").value,
         library: document.getElementById("fLib").value.trim(),
         rack: document.getElementById("fRack").value.trim(),
-        status: document.getElementById("fStat").value
+        status: document.getElementById("fStat").value,
+        online_url: document.getElementById("fUrl").value.trim()
       });
       saveItems();
       e.target.reset();
@@ -838,11 +942,11 @@
     }
 
     function dlTemplate() {
-      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available";
+      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available,http://opac.lib.natlib.lk/";
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = "poth-kawlwa.csv";
+      a.download = "poth-kawlwa-online.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -881,7 +985,8 @@
             district: cols[4] || "බදුල්ල",
             library: cols[5] || "පුස්තකාලය",
             rack: cols[6] || "A-01",
-            status: st.includes("out") || st.includes("බැහැර") ? "Checked Out" : "Available"
+            status: st.includes("out") || st.includes("බැහැර") ? "Checked Out" : "Available",
+            online_url: (cols[8] || "").trim()
           });
           c++;
         }
@@ -907,15 +1012,15 @@
     function renderAdmin() {
       document.getElementById("stTotal").textContent = items.length;
       document.getElementById("stAvail").textContent = items.filter(x => x.status === "Available").length;
-      document.getElementById("stLibs").textContent = new Set(items.map(x => x.library)).size;
+      document.getElementById("stOnline").textContent = items.filter(x => x.online_url && x.online_url.trim()).length;
 
       document.getElementById("adminRows").innerHTML = items.map(b => `
         <tr>
           <td><strong>${esc(b.title)}</strong></td>
           <td>${esc(b.author)}</td>
           <td>${esc(subjLabel(b.subject_no))}</td>
-          <td>${esc(b.district)}</td>
           <td>${esc(b.library)} (${esc(b.rack)})</td>
+          <td>${b.online_url ? `<a href="${esc(b.online_url)}" target="_blank" rel="noopener">වෙබ් සබැඳිය ↗</a>` : "—"}</td>
           <td>${b.status === "Available" ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</td>
           <td><button type="button" class="btn btn-del" onclick="delItem('${b.id}')">ඉවත්</button></td>
         </tr>
@@ -930,7 +1035,3 @@
   </script>
 </body>
 </html>
-    
-
-  
-
