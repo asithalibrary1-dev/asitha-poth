@@ -224,7 +224,6 @@
 
     .card-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Admin */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -277,7 +276,6 @@
       gap: 14px;
     }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -293,9 +291,9 @@
     .modal-box {
       background: var(--card);
       border-radius: var(--radius);
-      max-width: 700px;
+      max-width: 800px;
       width: 100%;
-      max-height: 80vh;
+      max-height: 82vh;
       overflow-y: auto;
       padding: 18px;
     }
@@ -309,13 +307,13 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .grp-title { font-weight: 700; color: var(--primary); font-size: 0.92rem; margin: 10px 0 6px; }
-    .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+    .grp-title { font-weight: 700; color: var(--primary); font-size: 0.94rem; margin: 12px 0 6px; }
+    .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; }
     .chip {
       text-align: left;
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 6px 9px;
       border-radius: 6px;
       font-size: 0.8rem;
       cursor: pointer;
@@ -350,7 +348,6 @@
   </header>
 
   <main class="wrap">
-    <!-- READER -->
     <section id="readerSection">
       <div class="panel">
         <h2 class="panel-title">පොත් සොයන්න</h2>
@@ -374,9 +371,9 @@
             </select>
           </div>
           <div>
-            <label for="subjSel">විෂය (1 – 69)</label>
+            <label for="subjSel">පොත් විෂය වර්ගීකරණය (1 – 69)</label>
             <select id="subjSel" onchange="updateResults()">
-              <option value="">සියලුම විෂයයන්</option>
+              <option value="">සියලුම විෂයයන් (1–69)</option>
             </select>
           </div>
           <div>
@@ -391,14 +388,14 @@
 
         <div class="tools-row">
           <button type="button" class="btn btn-gps" onclick="useGps()">📍 ළඟම පුස්තකාල</button>
-          <button type="button" class="btn btn-light" onclick="openModal()">📚 විෂය 1–69</button>
+          <button type="button" class="btn btn-light" onclick="openModal()">📚 විෂය වර්ගීකරණය – 69</button>
           <span id="gpsMsg" class="gps-note"></span>
         </div>
       </div>
 
       <div id="promptBox" class="empty-state">
         <h3>සෙවුමක් හෝ පෙරහනක් තෝරන්න</h3>
-        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය හෝ විෂය අංකයක් ඇතුළත් කළ විට ප්‍රතිඵල මෙහි දිස්වේ.</p>
+        <p>පොතේ නම, කතුවරයා, පළාත, දිස්ත්‍රික්කය හෝ විෂය වර්ගීකරණයක් තෝරා ගත් විට ප්‍රතිඵල මෙහි දිස්වේ.</p>
       </div>
 
       <div id="resultBox" style="display:none;">
@@ -407,7 +404,6 @@
       </div>
     </section>
 
-    <!-- ADMIN -->
     <section id="adminSection" style="display:none;">
       <div class="stats">
         <div class="stat"><strong id="stTotal">0</strong><span>මුළු පොත්</span></div>
@@ -440,7 +436,7 @@
               <input type="text" id="fAuthor" required placeholder="කතුවරයා *" />
             </div>
             <div>
-              <input type="number" id="fSubj" min="1" max="69" required value="42" placeholder="විෂය (1-69) *" />
+              <input type="number" id="fSubj" min="1" max="69" required value="49" placeholder="විෂය අංකය (1-69) *" />
             </div>
             <div>
               <select id="fProv" required onchange="syncAdminDists()"></select>
@@ -504,7 +500,7 @@
   <div class="modal-bg" id="subjModal" onclick="if(event.target.id==='subjModal')closeModal()">
     <div class="modal-box">
       <div class="modal-top">
-        <strong>විෂය වර්ගීකරණ (1 – 69)</strong>
+        <strong>පොත් විෂය වර්ගීකරණය – 69</strong>
         <button type="button" class="btn btn-light" onclick="closeModal()">✕</button>
       </div>
       <div id="subjBody"></div>
@@ -525,22 +521,84 @@
     };
 
     const GROUPS = [
-      { name: "1. සාමාන්‍ය හා පුස්තකාල විද්‍යාව", from: 1, to: 10 },
-      { name: "2. දර්ශනය හා ආගම", from: 11, to: 20 },
-      { name: "3. සමාජ විද්‍යා හා අධ්‍යාපනය", from: 21, to: 30 },
-      { name: "4. භාෂාව", from: 31, to: 40 },
-      { name: "5. සාහිත්‍යය හා කලාව", from: 41, to: 52 },
-      { name: "6. විද්‍යාව, තාක්ෂණය, ඉතිහාසය හා භූගෝලය", from: 53, to: 69 }
+      { name: "1–18 : මූලික විෂය ක්ෂේත්‍ර", from: 1, to: 18 },
+      { name: "19–22 : භාෂා", from: 19, to: 22 },
+      { name: "23–44 : විද්‍යා, තාක්ෂණ හා කලා", from: 23, to: 44 },
+      { name: "45–53 : සාහිත්‍ය හා නිර්මාණ", from: 45, to: 53 },
+      { name: "54–58 : භූගෝලය, චරිත හා ඉතිහාසය", from: 54, to: 58 },
+      { name: "59–69 : විමර්ශන හා විශේෂ කෘති", from: 59, to: 69 }
     ];
 
-    const SUBJ_TITLE = {
-      4: "4. පුස්තකාල විද්‍යාව",
-      15: "15. බෞද්ධ දර්ශනය",
-      24: "24. පරිසරය හා සමාජය",
-      31: "31. සිංහල භාෂාව",
-      42: "42. නවකතා / කෙටිකතා",
-      53: "53. විද්‍යාව හා තාක්ෂණය",
-      58: "58. ශ්‍රී ලංකා ඉතිහාසය"
+    const SUBJ_NAMES = {
+      1: "පුස්තකාල විද්‍යාව",
+      2: "බුද්ධි පරීක්ෂණ හා දැනුම",
+      3: "දර්ශනය",
+      4: "මනෝ විද්‍යාව",
+      5: "තර්ක ශාස්ත්‍රය",
+      6: "බෞද්ධ ධර්මය",
+      7: "ක්‍රිස්තියානි ධර්මය",
+      8: "හින්දු ධර්මය",
+      9: "ඉස්ලාම් ධර්මය",
+      10: "වෙනත් ආගම්",
+      11: "දේශපාලන විද්‍යාව",
+      12: "ආර්ථික විද්‍යාව",
+      13: "නීතිය",
+      14: "පරිපාලනය",
+      15: "අධ්‍යාපනය",
+      16: "සමාජ විද්‍යාව",
+      17: "ජනශ්‍රැතික",
+      18: "සංවිධාන",
+      19: "සිංහල භාෂාව",
+      20: "දෙමළ භාෂාව",
+      21: "ඉංග්‍රීසි භාෂාව",
+      22: "වෙනත් භාෂා",
+      23: "ගණිතය",
+      24: "භෞතික විද්‍යාව",
+      25: "රසායන විද්‍යාව",
+      26: "ජීව විද්‍යාව",
+      27: "සත්ත්ව විද්‍යාව",
+      28: "උද්භිද විද්‍යාව",
+      29: "තාරකා විද්‍යාව",
+      30: "පරිසර විද්‍යාව",
+      31: "භූ විද්‍යාව",
+      32: "තාක්ෂණ විද්‍යාව",
+      33: "වෛද්‍ය විද්‍යාව",
+      34: "ඉංජිනේරු විද්‍යාව",
+      35: "කෘෂිකර්මය",
+      36: "ගෘහ විද්‍යාව",
+      37: "නිෂ්පාදන",
+      38: "කලා ශිල්ප",
+      39: "චිත්‍ර",
+      40: "නාට්‍ය හා නැටුම්",
+      41: "සංගීතය",
+      42: "ක්‍රීඩා",
+      43: "සෞඛ්‍ය",
+      44: "වෙනත් කලා ශිල්ප",
+      45: "සිංහල සාහිත්‍ය",
+      46: "දෙමළ සාහිත්‍ය",
+      47: "ඉංග්‍රීසි සාහිත්‍ය",
+      48: "වෙනත් සාහිත්‍ය කෘති",
+      49: "නවකතා",
+      50: "කෙටිකතා",
+      51: "ළමා කතා",
+      52: "යොවුන් කතා",
+      53: "පරිවර්තන සාහිත්‍ය කෘති",
+      54: "භූගෝල විද්‍යාව",
+      55: "චරිත කතා",
+      56: "සිංහල ඉතිහාසය",
+      57: "ඉන්දීය ඉතිහාසය",
+      58: "වෙනත් ඉතිහාස කෘති",
+      59: "විශ්වකෝෂ",
+      60: "ශබ්ද කෝෂ",
+      61: "සමපද සංග්‍රහ",
+      62: "නාමාවලි",
+      63: "විෂය ගොනු ලේඛන",
+      64: "ඉතා පැරණි",
+      65: "සංරක්ෂිත කෘති",
+      66: "පුස්කොළ",
+      67: "සිතියම්",
+      68: "ඡායාරූප",
+      69: "වෙනත්"
     };
 
     const COORDS = {
@@ -552,14 +610,14 @@
     };
 
     const SEED = [
-      { id: "1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 42, province: "ඌව පළාත", district: "බදුල්ල", library: "බදුල්ල මහජන පුස්තකාලය", rack: "A-04", status: "Available" },
-      { id: "2", title: "ශ්‍රී ලංකා ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 58, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available" },
-      { id: "3", title: "සිංහල ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 31, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out" },
-      { id: "4", title: "නවීන විද්‍යා ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 53, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available" },
-      { id: "5", title: "දකුණු පළාත් කෙටිකතා", author: "සුචරිත ගම්ලත්", subject_no: 42, province: "දකුණු පළාත", district: "ගාල්ල", library: "ගාල්ල මහජන පුස්තකාලය", rack: "E-03", status: "Available" }
+      { id: "1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "බදුල්ල", library: "බදුල්ල මහජන පුස්තකාලය", rack: "A-04", status: "Available" },
+      { id: "2", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available" },
+      { id: "3", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out" },
+      { id: "4", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available" },
+      { id: "5", title: "දකුණු පළාත් කෙටිකතා", author: "සුචරිත ගම්ලත්", subject_no: 50, province: "දකුණු පළාත", district: "ගාල්ල", library: "ගාල්ල මහජන පුස්තකාලය", rack: "E-03", status: "Available" }
     ];
 
-    const KEY = "poth_kawlwa_fast_v1";
+    const KEY = "poth_kawlwa_69_official_v1";
     let items = loadItems();
     let gpsPos = null;
 
@@ -577,7 +635,8 @@
     }
 
     function subjLabel(n) {
-      return SUBJ_TITLE[n] || `විෂය ${n}`;
+      const name = SUBJ_NAMES[n] || `විෂය ${n}`;
+      return `${n}. ${name}`;
     }
 
     function init() {
@@ -687,7 +746,7 @@
       const grid = document.getElementById("bookCards");
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>වෙනත් පෙරහනක් හෝ වචනයක් උත්සාහ කරන්න.</p></div>`;
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>වෙනත් විෂයක් හෝ පෙරහනක් තෝරා උත්සාහ කරන්න.</p></div>`;
         return;
       }
 
@@ -779,7 +838,7 @@
     }
 
     function dlTemplate() {
-      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,42,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available";
+      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available";
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a");
       a.href = url;
@@ -854,7 +913,7 @@
         <tr>
           <td><strong>${esc(b.title)}</strong></td>
           <td>${esc(b.author)}</td>
-          <td>${b.subject_no}</td>
+          <td>${esc(subjLabel(b.subject_no))}</td>
           <td>${esc(b.district)}</td>
           <td>${esc(b.library)} (${esc(b.rack)})</td>
           <td>${b.status === "Available" ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</td>
@@ -871,3 +930,7 @@
   </script>
 </body>
 </html>
+    
+
+  
+
