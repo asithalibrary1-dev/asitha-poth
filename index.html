@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="si">
 <head>
   <meta charset="UTF-8" />
@@ -592,6 +592,16 @@
         buildSearchUrl: q => q ? `https://dl.nsf.gov.lk/discover?query=${encodeURIComponent(q)}` : "https://dl.nsf.gov.lk/"
       },
       {
+        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාල නාමාවලිය – බදුල්ල",
+        desc: "බදුල්ල මහජන පුස්තකාල OPAC සහ ඩිජිටල් එකතුව",
+        buildSearchUrl: () => "https://badulla.dlp.gov.lk/"
+      },
+      {
+        name: "බිබිල මහජන පුස්තකාල නාමාවලිය – මොණරාගල",
+        desc: "බිබිල මහජන පුස්තකාල OPAC පද්ධතිය",
+        buildSearchUrl: () => "https://bibile.dlp.gov.lk/"
+      },
+      {
         name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (National Library OPAC)",
         desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩල නාමාවලිය",
         buildSearchUrl: () => "http://opac.lib.natlib.lk/"
@@ -665,8 +675,18 @@
     };
 
     const COORDS = {
-      "බදුල්ල මහජන පුස්තකාලය": [6.9934, 81.0550],
-      "මොණරාගල මහජන පුස්තකාලය": [6.8721, 81.3507],
+      "සෙනරත් පරණවිතාන මහජන පුස්තකාලය (බදුල්ල)": [6.9934, 81.0550],
+      "ඌව පළාත් පුස්තකාලය": [6.9918, 81.0575],
+      "බණ්ඩාරවෙල මහජන පුස්තකාලය": [6.8301, 80.9886],
+      "හපුතලේ මහජන පුස්තකාලය": [6.7686, 80.9585],
+      "ඇල්ල මහජන පුස්තකාලය": [6.8667, 81.0466],
+      "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාලය – බදුල්ල ප්‍රාදේශීය මධ්‍යස්ථාන පුස්තකාලය": [6.9880, 81.0530],
+      "මොණරාගල දිස්ත්‍රික් පුස්තකාලය": [6.8721, 81.3507],
+      "බිබිල මහජන පුස්තකාලය": [7.1636, 81.2244],
+      "වැල්ලවාය මහජන පුස්තකාලය": [6.7376, 81.1028],
+      "බුත්තල මහජන පුස්තකාලය": [6.7592, 81.2422],
+      "කතරගම මහජන පුස්තකාලය": [6.4133, 81.3326],
+      "මැදගම මහජන පුස්තකාලය": [7.1850, 81.3180],
       "මහනුවර මහජන පුස්තකාලය": [7.2906, 80.6337],
       "කොළඹ මහජන පුස්තකාලය": [6.9157, 79.8636],
       "ශ්‍රී ලංකා ජාතික පුස්තකාලය": [6.9061, 79.8612],
@@ -674,14 +694,29 @@
     };
 
     const SEED = [
-      { id: "1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "බදුල්ල", library: "බදුල්ල මහජන පුස්තකාලය", rack: "A-04", status: "Available", online_url: "http://opac.lib.natlib.lk/" },
-      { id: "2", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල මහජන පුස්තකාලය", rack: "B-02", status: "Available", online_url: "https://archive.org/details/texts" },
-      { id: "3", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out", online_url: "https://noolaham.org/" },
-      { id: "4", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available", online_url: "https://cpl.colombo.mc.gov.lk/" },
-      { id: "5", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" }
+      // බදුල්ල දිස්ත්‍රික්කය – ඌව පළාත
+      { id: "uva-bd-1", title: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "බදුල්ල", library: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය (බදුල්ල)", rack: "A-04", status: "Available", online_url: "https://badulla.dlp.gov.lk/" },
+      { id: "uva-bd-2", title: "අපේ ගම", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 55, province: "ඌව පළාත", district: "බදුල්ල", library: "ඌව පළාත් පුස්තකාලය", rack: "P-02", status: "Available", online_url: "https://www.library.up.gov.lk/" },
+      { id: "uva-bd-3", title: "කෙටිකතා සංග්‍රහය – ඌව සාහිත්‍යය", author: "ඌව ලේඛක එකතුව", subject_no: 50, province: "ඌව පළාත", district: "බදුල්ල", library: "බණ්ඩාරවෙල මහජන පුස්තකාලය", rack: "BW-03", status: "Available", online_url: "https://noolaham.org/" },
+      { id: "uva-bd-4", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "ඌව පළාත", district: "බදුල්ල", library: "හපුතලේ මහජන පුස්තකාලය", rack: "HP-01", status: "Available", online_url: "https://noolaham.org/" },
+      { id: "uva-bd-5", title: "පරිසර විද්‍යාව හා කඳුකර පරිසරය", author: "පරිසර පර්යේෂණ කණ්ඩායම", subject_no: 30, province: "ඌව පළාත", district: "බදුල්ල", library: "ඇල්ල මහජන පුස්තකාලය", rack: "EL-04", status: "Checked Out", online_url: "https://dl.nsf.gov.lk/" },
+      { id: "uva-bd-6", title: "පුස්තකාල හා තොරතුරු කළමනාකරණය", author: "ජාතික තොරතුරු අධ්‍යයන මණ්ඩලය", subject_no: 1, province: "ඌව පළාත", district: "බදුල්ල", library: "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාලය – බදුල්ල ප්‍රාදේශීය මධ්‍යස්ථාන පුස්තකාලය", rack: "OU-01", status: "Available", online_url: "https://lib.ou.ac.lk/regional-centres-badulla" },
+
+      // මොණරාගල දිස්ත්‍රික්කය – ඌව පළාත
+      { id: "uva-mn-1", title: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "මොණරාගල දිස්ත්‍රික් පුස්තකාලය", rack: "MN-02", status: "Available", online_url: "https://www.library.up.gov.lk/?page_id=643" },
+      { id: "uva-mn-2", title: "1818 ඌව වෙල්ලස්ස නිදහස් සටන", author: "ඓතිහාසික පර්යේෂණ මණ්ඩලය", subject_no: 56, province: "ඌව පළාත", district: "මොණරාගල", library: "බිබිල මහජන පුස්තකාලය", rack: "BB-01", status: "Available", online_url: "https://bibile.dlp.gov.lk/" },
+      { id: "uva-mn-3", title: "කෘෂිකර්මය හා වියළි කලාපීය වගා", author: "කෘෂිකර්ම සංවර්ධන අංශය", subject_no: 35, province: "ඌව පළාත", district: "මොණරාගල", library: "වැල්ලවාය මහජන පුස්තකාලය", rack: "WW-03", status: "Available", online_url: "https://dl.nsf.gov.lk/" },
+      { id: "uva-mn-4", title: "ගම්පෙරළිය", author: "මාර්ටින් වික්‍රමසිංහ", subject_no: 49, province: "ඌව පළාත", district: "මොණරාගල", library: "බුත්තල මහජන පුස්තකාලය", rack: "BT-02", status: "Available", online_url: "https://archive.org/details/texts" },
+      { id: "uva-mn-5", title: "පුරාවිද්‍යා හා සංස්කෘතික උරුමය", author: "සංස්කෘතික උරුම අධ්‍යයන කේන්ද්‍රය", subject_no: 58, province: "ඌව පළාත", district: "මොණරාගල", library: "කතරගම මහජන පුස්තකාලය", rack: "KT-01", status: "Available", online_url: "https://noolaham.org/" },
+      { id: "uva-mn-6", title: "ළමා කතා මාලාව – වනාන්තරය", author: "ළමා සාහිත්‍ය සංසදය", subject_no: 51, province: "ඌව පළාත", district: "මොණරාගල", library: "මැදගම මහජන පුස්තකාලය", rack: "MD-02", status: "Checked Out", online_url: "" },
+
+      // අනෙකුත් දිස්ත්‍රික්ක
+      { id: "oth-1", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out", online_url: "https://noolaham.org/" },
+      { id: "oth-2", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available", online_url: "https://cpl.colombo.mc.gov.lk/" },
+      { id: "oth-3", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" }
     ];
 
-    const KEY = "poth_kawlwa_lk_portals_v1";
+    const KEY = "poth_kawlwa_uva_expanded_v1";
     let items = loadItems();
     let gpsPos = null;
 
@@ -949,11 +984,11 @@
     }
 
     function dlTemplate() {
-      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,බදුල්ල මහජන පුස්තකාලය,A-05,Available,https://noolaham.org/";
+      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,සෙනරත් පරණවිතාන මහජන පුස්තකාලය (බදුල්ල),A-05,Available,https://badulla.dlp.gov.lk/";
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = "poth-kawlwa-lk.csv";
+      a.download = "poth-kawlwa-uva.csv";
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1042,3 +1077,4 @@
   </script>
 </body>
 </html>
+   
