@@ -61,23 +61,6 @@
       color: #FDE68A;
     }
 
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .user-pill {
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
     .nav-tabs {
       display: inline-flex;
       background: rgba(0, 0, 0, 0.25);
@@ -101,22 +84,6 @@
     .nav-btn.active {
       background: #FFFFFF;
       color: var(--primary-dark);
-    }
-
-    .btn-lock {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-lock:hover {
-      background: rgba(255, 255, 255, 0.22);
     }
 
     .brand { text-align: center; }
@@ -313,6 +280,7 @@
     .tag-subj { background: #E0F2FE; color: #075985; }
     .tag-ok { background: var(--ok-bg); color: var(--ok-text); }
     .tag-no { background: var(--no-bg); color: var(--no-text); }
+    .tag-km { background: #FEF3C7; color: #92400E; }
     .tag-web { background: #EDE9FE; color: #5B21B6; }
 
     .book-item h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 3px; }
@@ -403,8 +371,6 @@
       padding: 18px;
     }
 
-    .auth-box { max-width: 420px; }
-
     .modal-top {
       display: flex;
       justify-content: space-between;
@@ -443,13 +409,9 @@
     <div class="wrap">
       <div class="top-row">
         <div class="director-tag">සැකසුම: කේ.එම්. අසිත සඳරුවන් ජයසුරිය — අධ්‍යක්ෂ, ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය</div>
-        <div class="top-actions">
-          <div class="user-pill" id="headerUserStats">පරිශීලක පිවිසුම් (මෙම බ්‍රව්සරය): 0 · අද: 0</div>
-          <div class="nav-tabs">
-            <button type="button" class="nav-btn active" id="btnReader" onclick="setView('reader')">පාඨක දර්ශනය</button>
-            <button type="button" class="nav-btn" id="btnAdmin" onclick="setView('admin')">🔒 ඇඩ්මින් දර්ශනය</button>
-          </div>
-          <button type="button" class="btn-lock" id="btnLogoutAdmin" style="display:none;" onclick="logoutAdmin()">ලොක් කරන්න</button>
+        <div class="nav-tabs">
+          <button type="button" class="nav-btn active" id="btnReader" onclick="setView('reader')">පාඨක දර්ශනය</button>
+          <button type="button" class="nav-btn" id="btnAdmin" onclick="setView('admin')">ඇඩ්මින් දර්ශනය</button>
         </div>
       </div>
       <div class="brand">
@@ -533,11 +495,11 @@
 
       <div id="onlineDirBox" class="online-panel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ ඔන්ලයින් පුස්තකාල, මහජන OPAC සහ ඩිජිටල් එකතු (<span id="panelOnlineCount">0</span>)</strong>
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ ඔන්ලයින් පුස්තකාල හා ඩිජිටල් එකතු (<span id="panelOnlineCount">0</span>)</strong>
           <button type="button" class="btn btn-light" onclick="toggleOnlineDirectory()">වසන්න ✕</button>
         </div>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-          පොතේ නම, කතුවරයා හෝ මහජන පුස්තකාලයේ නම ඇතුළත් කර අදාළ ඔන්ලයින් නාමාවලිය විවෘත කරන්න.
+          පොතේ නම, කතුවරයා හෝ පුස්තකාලයේ නම ඇතුළත් කර අදාළ පුස්තකාල වෙබ් අඩවියේ සෙවුම විවෘත කරන්න.
         </p>
 
         <div class="online-search-bar">
@@ -547,9 +509,9 @@
 
         <div class="portal-tabs" id="portalCatTabs">
           <button type="button" class="ptab active" onclick="setPortalCat('all', this)">සියල්ල (<span id="cntAll">0</span>)</button>
-          <button type="button" class="ptab" onclick="setPortalCat('public', this)">🏛️ මහජන හා පළාත් පුස්තකාල (<span id="cntPub">0</span>)</button>
-          <button type="button" class="ptab" onclick="setPortalCat('digital', this)">💻 ජාතික හා ඩිජිටල් එකතු (<span id="cntDig">0</span>)</button>
           <button type="button" class="ptab" onclick="setPortalCat('university', this)">🎓 විශ්වවිද්‍යාල පුස්තකාල (<span id="cntUni">0</span>)</button>
+          <button type="button" class="ptab" onclick="setPortalCat('public', this)">🏛️ ප්‍රාදේශීය සභා / මහජන පුස්තකාල (<span id="cntPub">0</span>)</button>
+          <button type="button" class="ptab" onclick="setPortalCat('digital', this)">💻 ජාතික හා ඩිජිටල් එකතු (<span id="cntDig">0</span>)</button>
         </div>
 
         <div class="online-grid" id="onlinePortalGrid"></div>
@@ -571,21 +533,7 @@
         <div class="stat"><strong id="stTotal">0</strong><span>මුළු පොත්</span></div>
         <div class="stat"><strong id="stLibs">0</strong><span>පුස්තකාල සංඛ්‍යාව</span></div>
         <div class="stat"><strong id="stOnline">0</strong><span>ඔන්ලයින් පුස්තකාල / සබැඳි</span></div>
-        <div class="stat"><strong id="stUsers">0</strong><span>පරිශීලක පිවිසුම් (මෙම බ්‍රව්සරය)</span></div>
-      </div>
-
-      <div class="panel" style="padding:14px 18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <div style="font-size:0.88rem; color:var(--muted);">
-          <strong style="color:var(--primary-dark);">පරිශීලක සංඛ්‍යාලේඛන (මෙම බ්‍රව්සරයේ localStorage):</strong>
-          මුළු පිවිසුම්: <strong id="stTotalVisits">0</strong> ·
-          අද පිවිසුම් (<span id="stTodayLabel">-</span>): <strong id="stTodayVisits">0</strong> ·
-          පළමු පිවිසුම: <strong id="stFirstVisit">-</strong> ·
-          අවසන් පිවිසුම: <strong id="stLastVisit">-</strong>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-light" onclick="resetUserStats()">ගණකය යළි සකසන්න</button>
-          <button type="button" class="btn btn-light" onclick="logoutAdmin()">🔒 ඇඩ්මින් ලොක් කරන්න</button>
-        </div>
+        <div class="stat"><strong>69</strong><span>විෂය වර්ගීකරණ</span></div>
       </div>
 
       <div class="admin-cols">
@@ -676,31 +624,6 @@
     </div>
   </footer>
 
-  <!-- Admin Lock Modal -->
-  <div class="modal-bg" id="adminLockModal" onclick="if(event.target.id==='adminLockModal')closeAdminLockModal()">
-    <div class="modal-box auth-box">
-      <div class="modal-top">
-        <strong>🔒 ඇඩ්මින් පිවිසුම</strong>
-        <button type="button" class="btn btn-light" onclick="closeAdminLockModal()">✕</button>
-      </div>
-      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
-        ඇඩ්මින් දර්ශනයට පිවිසීමට මුරපදය ඇතුළත් කරන්න.
-      </p>
-      <form onsubmit="submitAdminLogin(event)">
-        <div style="margin-bottom:10px;">
-          <label for="adminPassInput" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:4px;">මුරපදය</label>
-          <input type="password" id="adminPassInput" autocomplete="current-password" required placeholder="මුරපදය ඇතුළත් කරන්න..." />
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <button type="button" class="btn btn-light" style="padding:5px 10px; font-size:0.8rem;" id="togglePassBtn" onclick="toggleAdminPassVisibility()">පෙන්වන්න</button>
-          <button type="submit" class="btn btn-main">ඇතුළු වන්න</button>
-        </div>
-        <div id="authErrorMsg" class="msg"></div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 69 Subjects Modal -->
   <div class="modal-bg" id="subjModal" onclick="if(event.target.id==='subjModal')closeModal()">
     <div class="modal-box">
       <div class="modal-top">
@@ -891,87 +814,12 @@
     ];
 
     const ONLINE_PORTALS = [
-      // මහජන හා පළාත් පුස්තකාල (Public & Provincial Libraries)
-      {
-        id: "nvuc-public-25",
-        cat: "public",
-        badge: "මහජන පුස්තකාල 25 (Union OPAC)",
-        name: "ජාතික අතථ්‍ය ඒකාබද්ධ නාමාවලිය (NVUC – මහජන පුස්තකාල 25)",
-        desc: "අම්පාර, අම්බලන්ගොඩ, බදුල්ල, මඩකලපුව, බිබිල, දියතිලක, දෞල්ව, ගලේවෙල, හොරණ, හක්මන, හම්බන්තොට, කිරිමැටියාන, කුරුණෑගල, මන්නාරම, නොච්චියාගම, ඔපනායක, පොළොන්නරුව, පේදුරුතුඩුව, පුදුකුඩුඉරිප්පු, රුවන්වැල්ල, උප්පුවේලි, වඩ්ඩකච්චි, වෙංගලචෙඩ්ඩිකුලම්, වේයන්ගොඩ මහජන පුස්තකාල සහ ජාතික පුස්තකාලය ඇතුළත් ඒකාබද්ධ සෙවුම",
-        url: "https://unioncatalogue.dlp.gov.lk/"
-      },
-      {
-        id: "kandy-dsspl-opac",
-        cat: "public",
-        badge: "මහනුවර මහජන පුස්තකාලය (Koha OPAC)",
-        name: "ඩී.එස්. සේනානායක සමරු මහජන පුස්තකාලය – මහනුවර",
-        desc: "මහනුවර ඩී.එස්. සේනානායක මහජන පුස්තකාලය සහ ශාඛා පුස්තකාලවල පොත් සෙවීම හා වෙන් කිරීම",
-        url: "https://dsspl.elibssolutions.com/cgi-bin/koha/opac-library.pl"
-      },
-      {
-        id: "galewela-pl-opac",
-        cat: "public",
-        badge: "මාතලේ / මහජන පුස්තකාලය (OPAC)",
-        name: "ගලේවෙල මහජන පුස්තකාලයීය මාර්ගගත සූචිය",
-        desc: "ගලේවෙල ප්‍රාදේශීය සභා මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය",
-        url: "https://galewela.dlp.gov.lk/"
-      },
-      {
-        id: "diyathilaka-pl-opac",
-        cat: "public",
-        badge: "හඟුරන්කෙත / මහජන පුස්තකාලය (OPAC)",
-        name: "දියතිලක මහජන පුස්තකාලය – හඟුරන්කෙත",
-        desc: "දියතිලක මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය හා ඩිජිටල් සේවා",
-        url: "https://diyathilaka.dlp.gov.lk/"
-      },
-      {
-        id: "badulla-dlp",
-        cat: "public",
-        badge: "බදුල්ල මහජන පුස්තකාලය (OPAC)",
-        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය – බදුල්ල",
-        desc: "බදුල්ල සෙනරත් පරණවිතාන මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය",
-        url: "https://badulla.dlp.gov.lk/"
-      },
-      {
-        id: "uva-prov-lib",
-        cat: "public",
-        badge: "ඌව පළාත් පුස්තකාල",
-        name: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය",
-        desc: "බදුල්ල (50) සහ මොණරාගල (38) දිස්ත්‍රික් පුස්තකාල ජාලයේ නිල වෙබ් අඩවිය",
-        url: "https://www.library.up.gov.lk/"
-      },
-      {
-        id: "cmb-pl",
-        cat: "public",
-        badge: "කොළඹ මහජන පුස්තකාලය",
-        name: "කොළඹ මහ නගර සභා මහජන පුස්තකාලය",
-        desc: "කොළඹ මහජන පුස්තකාලය සහ ශාඛා පුස්තකාල සේවා විස්තර",
-        url: "https://www.colombo.mc.gov.lk/public-library.php"
-      },
-      {
-        id: "kandy-mc-lib",
-        cat: "public",
-        badge: "මහනුවර මහ නගර සභාව",
-        name: "මහනුවර මහ නගර සභා පුස්තකාල අංශය",
-        desc: "මහනුවර මහජන පුස්තකාල සේවා, ළමා අංශය සහ ඩිජිටල් සම්පත්",
-        url: "https://kandy.mc.gov.lk/Department/Library"
-      },
-      {
-        id: "cp-lsb",
-        cat: "public",
-        badge: "මධ්‍යම පළාත් පුස්තකාල",
-        name: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලය – පොත් නාමාවලිය",
-        desc: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලයේ ඔන්ලයින් පොත් ලැයිස්තුව",
-        url: "http://libraryservicesboard.cp.gov.lk/?f=web-books"
-      },
-
-      // ජාතික හා ඩිජිටල් එකතු (National & Digital Collections)
       {
         id: "nlsl-diglib",
         cat: "digital",
         badge: "ජාතික ඩිජිටල් එකතුව",
         name: "ශ්‍රී ලංකා ජාතික ඩිජිටල් පුස්තකාලය (NDL)",
-        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඩිජිටල් ග්‍රන්ථ, සඟරා සහ රාජ්‍ය ලේඛන",
+        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඩිජිටල් ග්‍රන්ථ හා ලේඛන එකතුව",
         url: "https://diglib.natlib.lk/"
       },
       {
@@ -979,8 +827,16 @@
         cat: "digital",
         badge: "ජාතික පුස්තකාලය",
         name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (NLSL)",
-        desc: "ජාතික පුස්තකාලයේ නාමාවලි, ඩිජිටල් එකතු සහ පර්යේෂණ සම්පත්",
+        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ නිල ද්වාරය සහ නාමාවලි",
         url: "https://www.natlib.lk/NLSL/"
+      },
+      {
+        id: "nvuc-dlp",
+        cat: "digital",
+        badge: "ඒකාබද්ධ නාමාවලිය",
+        name: "ජාතික අතථ්‍ය ඒකාබද්ධ නාමාවලිය (NVUC)",
+        desc: "ජාතික පුස්තකාලය ඇතුළු මහජන පුස්තකාල රැසක පොත් තත්ත්වය සෙවීම",
+        url: "https://unioncatalogue.dlp.gov.lk/"
       },
       {
         id: "nsf-opac",
@@ -1007,22 +863,44 @@
         url: "https://archives.gov.lk/our-catalogues"
       },
       {
-        id: "tipitaka-lk-lib",
-        cat: "digital",
-        badge: "බෞද්ධ ඩිජිටල් පුස්තකාලය",
-        name: "Tipitaka.lk ඩිජිටල් පුස්තකාලය",
-        desc: "ත්‍රිපිටක, අට්ඨකථා සහ බෞද්ධ ග්‍රන්ථ ඩිජිටල් එකතුව",
-        url: "https://tipitaka.lk/library/"
+        id: "uva-prov-lib",
+        cat: "public",
+        badge: "ඌව පළාත",
+        name: "ඌව පළාත් පුස්තකාලය – බදුල්ල / මොණරාගල",
+        desc: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලයේ නිල වෙබ් අඩවිය",
+        url: "https://www.library.up.gov.lk/"
       },
-
-      // විශ්වවිද්‍යාල හා අධ්‍යයන පුස්තකාල (University & Academic Libraries)
+      {
+        id: "badulla-dlp",
+        cat: "public",
+        badge: "බදුල්ල මහජන පුස්තකාලය",
+        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය (OPAC)",
+        desc: "බදුල්ල සෙනරත් පරණවිතාන මහජන පුස්තකාලයේ ඔන්ලයින් නාමාවලිය",
+        url: "https://badulla.dlp.gov.lk/"
+      },
+      {
+        id: "cmb-pl",
+        cat: "public",
+        badge: "කොළඹ මහජන පුස්තකාලය",
+        name: "කොළඹ මහ නගර සභා මහජන පුස්තකාලය",
+        desc: "කොළඹ මහජන පුස්තකාල සේවා සහ විස්තර",
+        url: "https://www.colombo.mc.gov.lk/public-library.php"
+      },
+      {
+        id: "cp-lsb",
+        cat: "public",
+        badge: "මධ්‍යම පළාත",
+        name: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලය",
+        desc: "මධ්‍යම පළාත් පුස්තකාල පොත් නාමාවලිය",
+        url: "http://libraryservicesboard.cp.gov.lk/?f=web-books"
+      },
       {
         id: "uoc-lib",
         cat: "university",
         badge: "විශ්වවිද්‍යාල පුස්තකාලය",
         name: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
-        desc: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලයේ ඔන්ලයින් නාමාවලිය",
-        url: "https://lib.cmb.ac.lk/"
+        desc: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලයේ විවෘත ප්‍රවේශ නාමාවලිය",
+        url: "https://lib.cmb.ac.lk/search-1/"
       },
       {
         id: "sjp-lib",
@@ -1033,182 +911,42 @@
         url: "https://lib.sjp.ac.lk/opac-search/"
       },
       {
-        id: "jfn-lib",
+        id: "uom-lib",
         cat: "university",
         badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "යාපනය විශ්වවිද්‍යාල පුස්තකාලය",
-        desc: "යාපනය විශ්වවිද්‍යාල පුස්තකාලය සහ ශ්‍රී ලාංකික දෙමළ අධ්‍යයන ඩිජිටල් එකතුව",
-        url: "https://lib.jfn.ac.lk/"
+        name: "මොරටුව විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
+        desc: "මොරටුව විශ්වවිද්‍යාලයේ ඔන්ලයින් පොත් නාමාවලිය",
+        url: "http://www.opac.lib.mrt.ac.lk/"
       },
       {
         id: "ousl-lib",
         cat: "university",
         badge: "විවෘත විශ්වවිද්‍යාලය",
         name: "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාල පුස්තකාලය",
-        desc: "විවෘත විශ්වවිද්‍යාල පුස්තකාලය සහ ප්‍රාදේශීය මධ්‍යස්ථාන",
+        desc: "විවෘත විශ්වවිද්‍යාල පුස්තකාලය සහ ප්‍රාදේශීය මධ්‍යස්ථාන (බදුල්ල ඇතුළුව)",
         url: "https://lib.ou.ac.lk/"
       },
       {
-        id: "niibs-opac",
+        id: "wyb-lib",
         cat: "university",
-        badge: "අධ්‍යයන පුස්තකාලය",
-        name: "නාගානන්ද ජාත්‍යන්තර බෞද්ධ අධ්‍යයන ආයතනය (NIIBS OPAC)",
-        desc: "NIIBS පුස්තකාලයේ Koha ඔන්ලයින් පොත් නාමාවලිය",
-        url: "https://opac.niibs.lk/"
+        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
+        name: "වයඹ විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "වයඹ විශ්වවිද්‍යාල පුස්තකාල නාමාවලි සේවාව",
+        url: "https://libsys.wyb.ac.lk/services/library-catalogue/"
+      },
+      {
+        id: "eusl-lib",
+        cat: "university",
+        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
+        name: "නැගෙනහිර විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
+        desc: "නැගෙනහිර විශ්වවිද්‍යාල පුස්තකාල ජාලයේ ඔන්ලයින් නාමාවලිය",
+        url: "http://www.opac.lib.esn.ac.lk/"
       }
     ];
 
     const STORAGE_KEY = "poth_kawluduwa_books_v1";
-    const USER_STATS_KEY = "poth_kawluduwa_user_stats_v1";
-    const ADMIN_SESSION_KEY = "poth_kawluduwa_admin_unlocked_v1";
-    const ADMIN_PASS_SHA256 = "e69b11ab04804a428b69103c39bf3b7a05d9cb44e85258d7a64d5650ae2f211c";
-
     let currentPortalCat = "all";
     let gpsCoords = null;
-    let pendingAdminAction = null;
-
-    function getTodayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function loadUserStats() {
-      const today = getTodayKey();
-      const nowIso = new Date().toLocaleString("si-LK");
-      let stats = { totalVisits: 0, todayDate: today, todayVisits: 0, firstVisit: nowIso, lastVisit: nowIso };
-      try {
-        const raw = localStorage.getItem(USER_STATS_KEY);
-        if (raw) stats = { ...stats, ...JSON.parse(raw) };
-      } catch (_) {}
-      if (stats.todayDate !== today) {
-        stats.todayDate = today;
-        stats.todayVisits = 0;
-      }
-      return stats;
-    }
-
-    function saveUserStats(stats) {
-      try { localStorage.setItem(USER_STATS_KEY, JSON.stringify(stats)); } catch (_) {}
-    }
-
-    function recordUserVisit() {
-      const stats = loadUserStats();
-      stats.totalVisits = (Number(stats.totalVisits) || 0) + 1;
-      stats.todayVisits = (Number(stats.todayVisits) || 0) + 1;
-      if (!stats.firstVisit) stats.firstVisit = new Date().toLocaleString("si-LK");
-      stats.lastVisit = new Date().toLocaleString("si-LK");
-      saveUserStats(stats);
-      renderUserStats(stats);
-    }
-
-    function resetUserStats() {
-      const today = getTodayKey();
-      const nowIso = new Date().toLocaleString("si-LK");
-      const fresh = { totalVisits: 1, todayDate: today, todayVisits: 1, firstVisit: nowIso, lastVisit: nowIso };
-      saveUserStats(fresh);
-      renderUserStats(fresh);
-    }
-
-    function renderUserStats(stats = loadUserStats()) {
-      document.getElementById("headerUserStats").textContent =
-        `පරිශීලක පිවිසුම් (මෙම බ්‍රව්සරය): ${stats.totalVisits} · අද: ${stats.todayVisits}`;
-      document.getElementById("stUsers").textContent = String(stats.totalVisits);
-      document.getElementById("stTotalVisits").textContent = String(stats.totalVisits);
-      document.getElementById("stTodayLabel").textContent = stats.todayDate;
-      document.getElementById("stTodayVisits").textContent = String(stats.todayVisits);
-      document.getElementById("stFirstVisit").textContent = stats.firstVisit || "-";
-      document.getElementById("stLastVisit").textContent = stats.lastVisit || "-";
-    }
-
-    async function sha256Hex(plainText) {
-      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-        const bytes = new TextEncoder().encode(plainText);
-        const buf = await window.crypto.subtle.digest("SHA-256", bytes);
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-      }
-      let h = 0x811c9dc5;
-      for (let i = 0; i < plainText.length; i++) {
-        h ^= plainText.charCodeAt(i);
-        h = Math.imul(h, 0x01000193);
-      }
-      return "fb:" + (h >>> 0).toString(16);
-    }
-
-    function isAdminUnlocked() {
-      try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) { return false; }
-    }
-
-    function setAdminUnlocked(unlocked) {
-      try {
-        if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
-        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (_) {}
-      document.getElementById("btnAdmin").textContent = unlocked ? "ඇඩ්මින් දර්ශනය" : "🔒 ඇඩ්මින් දර්ශනය";
-      document.getElementById("btnLogoutAdmin").style.display = unlocked ? "inline-flex" : "none";
-    }
-
-    function openAdminLockModal(onSuccess = null) {
-      pendingAdminAction = onSuccess;
-      const modal = document.getElementById("adminLockModal");
-      const input = document.getElementById("adminPassInput");
-      const err = document.getElementById("authErrorMsg");
-      err.textContent = "";
-      err.className = "msg";
-      input.value = "";
-      input.type = "password";
-      document.getElementById("togglePassBtn").textContent = "පෙන්වන්න";
-      modal.classList.add("open");
-      setTimeout(() => input.focus(), 30);
-    }
-
-    function closeAdminLockModal() {
-      pendingAdminAction = null;
-      document.getElementById("adminLockModal").classList.remove("open");
-    }
-
-    function toggleAdminPassVisibility() {
-      const input = document.getElementById("adminPassInput");
-      const btn = document.getElementById("togglePassBtn");
-      const show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "සඟවන්න" : "පෙන්වන්න";
-    }
-
-    async function submitAdminLogin(e) {
-      e.preventDefault();
-      const input = document.getElementById("adminPassInput");
-      const err = document.getElementById("authErrorMsg");
-      const candidate = input.value;
-      const digest = await sha256Hex(candidate);
-      const isValid = digest === ADMIN_PASS_SHA256 || (digest.startsWith("fb:") && candidate === "asitha1976722");
-
-      if (!isValid) {
-        err.textContent = "වැරදි මුරපදයකි. නැවත උත්සාහ කරන්න.";
-        err.className = "msg show-err";
-        input.select();
-        return;
-      }
-
-      setAdminUnlocked(true);
-      const actionToRun = pendingAdminAction;
-      closeAdminLockModal();
-      showAdminSectionDirectly();
-      if (typeof actionToRun === "function") actionToRun();
-    }
-
-    function logoutAdmin() {
-      setAdminUnlocked(false);
-      setView("reader");
-    }
-
-    function showAdminSectionDirectly() {
-      document.getElementById("readerSection").style.display = "none";
-      document.getElementById("adminSection").style.display = "block";
-      document.getElementById("btnReader").classList.remove("active");
-      document.getElementById("btnAdmin").classList.add("active");
-      renderUserStats();
-      renderAdmin();
-    }
 
     function buildSeedBooks() {
       const list = [];
@@ -1257,7 +995,9 @@
     }
 
     function saveBooks(books) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); } catch (_) {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      } catch (_) {}
     }
 
     let books = loadBooks();
@@ -1285,8 +1025,6 @@
         subjSel.add(new Option(`${s.no}. ${s.name}`, String(s.no)));
       });
 
-      setAdminUnlocked(isAdminUnlocked());
-      recordUserVisit();
       populateDistrictListBox();
       renderOnlineCounts();
       renderOnlinePortals();
@@ -1537,18 +1275,11 @@
     }
 
     function openAdminQuickAdd() {
+      setView("admin");
       const q = document.getElementById("onlineQueryInput").value.trim();
-      const applyQuickAdd = () => {
-        if (q) document.getElementById("fTitle").value = q;
-        document.getElementById("fRack").value = "Online";
-        document.getElementById("fTitle").focus();
-      };
-      if (!isAdminUnlocked()) {
-        openAdminLockModal(applyQuickAdd);
-        return;
-      }
-      showAdminSectionDirectly();
-      applyQuickAdd();
+      if (q) document.getElementById("fTitle").value = q;
+      document.getElementById("fRack").value = "Online";
+      document.getElementById("fTitle").focus();
     }
 
     function openModal() {
@@ -1578,23 +1309,15 @@
 
     function setView(view) {
       const isReader = view === "reader";
-      if (!isReader && !isAdminUnlocked()) {
-        openAdminLockModal();
-        return;
-      }
       document.getElementById("readerSection").style.display = isReader ? "block" : "none";
       document.getElementById("adminSection").style.display = isReader ? "none" : "block";
       document.getElementById("btnReader").classList.toggle("active", isReader);
       document.getElementById("btnAdmin").classList.toggle("active", !isReader);
-      if (!isReader) {
-        renderUserStats();
-        renderAdmin();
-      }
+      if (!isReader) renderAdmin();
     }
 
     function addBook(e) {
       e.preventDefault();
-      if (!isAdminUnlocked()) return openAdminLockModal();
       const book = {
         id: "bk-" + Date.now(),
         title: document.getElementById("fTitle").value.trim(),
@@ -1618,7 +1341,6 @@
     }
 
     function deleteBook(id) {
-      if (!isAdminUnlocked()) return openAdminLockModal();
       books = books.filter(b => b.id !== id);
       saveBooks(books);
       renderAdmin();
@@ -1626,7 +1348,6 @@
     }
 
     function resetSeed() {
-      if (!isAdminUnlocked()) return openAdminLockModal();
       books = buildSeedBooks();
       saveBooks(books);
       showAdminMsg("පෙරනිමි දත්ත නැවත පූරණය කරන ලදී.", true);
@@ -1635,7 +1356,6 @@
     }
 
     function dlTemplate() {
-      if (!isAdminUnlocked()) return openAdminLockModal();
       const csv = "title,author,subject_no,province,district,library,rack,status,online_url\n\"ගම්පෙරළිය\",\"මාර්ටින් වික්‍රමසිංහ\",49,\"ඌව පළාත\",\"බදුල්ල\",\"ඌව පළාත් පුස්තකාලය\",\"R-01\",\"Available\",\"https://www.library.up.gov.lk/\"\n";
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -1645,10 +1365,6 @@
     }
 
     function uploadCsv(e) {
-      if (!isAdminUnlocked()) {
-        e.target.value = "";
-        return openAdminLockModal();
-      }
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1726,7 +1442,6 @@
       document.getElementById("stLibs").textContent = String(uniqueLibs.size);
       const onlineCount = books.filter(b => b.online_url).length + ONLINE_PORTALS.length;
       document.getElementById("stOnline").textContent = String(onlineCount);
-      renderUserStats();
 
       const tbody = document.getElementById("adminRows");
       tbody.innerHTML = books.slice(0, 100).map(b => `
