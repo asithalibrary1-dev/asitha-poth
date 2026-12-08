@@ -25,7 +25,7 @@
       --radius: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Noto Sans Sinhala', sans-serif;
@@ -416,7 +416,7 @@
       </div>
       <div class="brand">
         <h1>පොත් කවුළුව</h1>
-        <p>ඌව පළාත් පුස්තකාල 88, විශ්වවිද්‍යාල සහ මහජන පුස්තකාල ඔස්සේ පොත් සොයා ගැනීම</p>
+        <p>ඌව පළාත් පුස්තකාල (බදුල්ල 50 · මොණරාගල 38), විශ්වවිද්‍යාල සහ මහජන පුස්තකාල ඔස්සේ පොත් සොයා ගැනීම</p>
       </div>
     </div>
   </header>
@@ -470,18 +470,36 @@
         <div class="tools-row">
           <button type="button" class="btn btn-gps" onclick="useGps()">📍 ළඟම පුස්තකාල</button>
           <button type="button" class="btn btn-light" onclick="openModal()">📚 විෂය වර්ගීකරණය – 69</button>
-          <button type="button" class="btn btn-online" onclick="toggleOnlineDirectory()">🌐 සියලුම විශ්වවිද්‍යාල හා ප්‍රාදේශීය සභා පුස්තකාල (ඔන්ලයින්)</button>
+          <button type="button" class="btn btn-online" onclick="toggleOnlineDirectory()">🌐 ඔන්ලයින් පුස්තකාල (<span id="btnOnlineCount">31</span>)</button>
+          <button type="button" class="btn btn-light" onclick="toggleDistrictListBox()">🏛️ බදුල්ල (50) හා මොණරාගල (38) පුස්තකාල ලැයිස්තුව</button>
           <span id="gpsMsg" class="gps-note"></span>
+        </div>
+      </div>
+
+      <div id="districtListBox" class="panel" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🏛️ ඌව පළාත — බදුල්ල (50) සහ මොණරාගල (38) දිස්ත්‍රික් පුස්තකාල ලැයිස්තුව (මුළු: 88)</strong>
+          <button type="button" class="btn btn-light" onclick="toggleDistrictListBox()">වසන්න ✕</button>
+        </div>
+        <div class="admin-cols">
+          <div>
+            <div class="grp-title">බදුල්ල දිස්ත්‍රික්කයේ පුස්තකාල (50)</div>
+            <ol id="badullaListOl" style="padding-left:20px; font-size:0.88rem; display:grid; gap:3px;"></ol>
+          </div>
+          <div>
+            <div class="grp-title">මොණරාගල දිස්ත්‍රික්කයේ පුස්තකාල (38)</div>
+            <ol id="monaragalaListOl" style="padding-left:20px; font-size:0.88rem; display:grid; gap:3px;"></ol>
+          </div>
         </div>
       </div>
 
       <div id="onlineDirBox" class="online-panel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ විශ්වවිද්‍යාල, ප්‍රාදේශීය සභා සහ මහජන පුස්තකාල ඔන්ලයින් නාමාවලි</strong>
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ ඔන්ලයින් පුස්තකාල හා ඩිජිටල් එකතු (<span id="panelOnlineCount">31</span>)</strong>
           <button type="button" class="btn btn-light" onclick="toggleOnlineDirectory()">වසන්න ✕</button>
         </div>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-          පොතේ නම හෝ පුස්තකාලයේ නම ඇතුළත් කර අදාළ පුස්තකාල වෙබ් අඩවියේ සෙවුම විවෘත කරන්න.
+          පොතේ නම, කතුවරයා හෝ පුස්තකාලයේ නම ඇතුළත් කර අදාළ පුස්තකාල වෙබ් අඩවියේ සෙවුම විවෘත කරන්න.
         </p>
 
         <div class="online-search-bar">
@@ -501,7 +519,7 @@
 
       <div id="promptBox" class="empty-state">
         <h3>සෙවුමක් හෝ පෙරහනක් තෝරන්න</h3>
-        <p>පළාත (<strong>ඌව පළාත</strong>), දිස්ත්‍රික්කය (<strong>බදුල්ල / මොණරාගල</strong>), පුස්තකාලය, විෂය වර්ගීකරණය හෝ <strong>සියලුම විශ්වවිද්‍යාල හා ප්‍රාදේශීය සභා පුස්තකාල (ඔන්ලයින්)</strong> තෝරා ගන්න.</p>
+        <p>පළාත (<strong>ඌව පළාත</strong>), දිස්ත්‍රික්කය (<strong>බදුල්ල 50 / මොණරාගල 38</strong>), පුස්තකාලය, විෂය වර්ගීකරණය හෝ <strong>ඔන්ලයින් පුස්තකාල</strong> තෝරා ගන්න.</p>
       </div>
 
       <div id="resultBox" style="display:none;">
@@ -514,7 +532,7 @@
       <div class="stats">
         <div class="stat"><strong id="stTotal">0</strong><span>මුළු පොත්</span></div>
         <div class="stat"><strong id="stLibs">0</strong><span>පුස්තකාල සංඛ්‍යාව</span></div>
-        <div class="stat"><strong id="stOnline">0</strong><span>ඔන්ලයින් සබැඳි සහිත</span></div>
+        <div class="stat"><strong id="stOnline">0</strong><span>ඔන්ලයින් පුස්තකාල / සබැඳි</span></div>
         <div class="stat"><strong>69</strong><span>විෂය වර්ගීකරණ</span></div>
       </div>
 
@@ -629,7 +647,6 @@
       "සබරගමුව පළාත": ["රත්නපුර", "කෑගල්ල"]
     };
 
-    // බදුල්ල දිස්ත්‍රික්කයේ පුස්තකාල 50
     const BADULLA_LIBS = [
       { name: "ඌව පළාත් පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "අපේ ගම", author: "මාර්ටින් වික්‍රමසිංහ", subj: 55 },
       { name: "ඇල්ල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "කඳුකර පරිසරය හා සංචාරක උරුමය", author: "පරිසර අධ්‍යයන සංසදය", subj: 30 },
@@ -683,7 +700,6 @@
       { name: "මහියංගන දිස්ත්‍රික් පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "බින්තැන්නේ ජන ජීවිතය හා ඉතිහාසය", author: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය", subj: 56 }
     ];
 
-    // මොණරාගල දිස්ත්‍රික්කයේ පුස්තකාල 38
     const MONARAGALA_LIBS = [
       { name: "දිස්ත්‍රික් පුස්තකාලය මොනරාගල", url: "https://www.library.up.gov.lk/?page_id=643", book: "සිංහල ඉතිහාසය", author: "සෙනරත් පරණවිතාන", subj: 56 },
       { name: "බඩල්කුඹුර මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "මඩොල් දූව", author: "මාර්ටින් වික්‍රමසිංහ", subj: 49 },
@@ -704,860 +720,626 @@
       { name: "තෙළුල්ල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "වනජීවී සම්පත හා පරිසරය", author: "වනජීවී සංරක්ෂණ සංගමය", subj: 27 },
       { name: "සියඹලාණ්ඩුව මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ඌව වෙල්ලස්ස සමාජ විද්‍යාව", author: "සමාජ විද්‍යා අධ්‍යයන කවය", subj: 16 },
       { name: "දොඹගහවෙල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පාසල් සාමාන්‍ය දැනීම හා බුද්ධි පරීක්ෂණ", author: "අධ්‍යාපන ප්‍රකාශන අංශය", subj: 2 },
-      { name: "ඇතිමලේ මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ගම්පෙරළිය", author: "මාර්ටින් වික්‍රමසිංහ", subj: 49 },
-      { name: "කොටියාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ඖෂධ පැළෑටි හා උද්භිද විද්‍යාව", author: "දේශීය වෛද්‍ය පර්යේෂණ ආයතනය", subj: 28 },
-      { name: "තණමල්විල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "භූගෝල විද්‍යාව හා දේශගුණික කලාප", author: "භූගෝල විද්‍යා සංගමය", subj: 54 },
-      { name: "සෙවනගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "උක් වගාව හා කෘෂි කර්මාන්ත", author: "කෘෂි සංවර්ධන මණ්ඩලය", subj: 35 },
-      { name: "හම්බේගමුව මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පුරාණ වැව් හා ජල කළමනාකරණය", author: "වාරි ඉංජිනේරු සංසදය", subj: 34 },
-      { name: "කලවැල්ගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සිංහල සාහිත්‍ය රසවින්දනය", author: "මහගම සේකර", subj: 45 },
-      { name: "කතරගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "රුහුණු කතරගම පුරාවිද්‍යාව හා සංස්කෘතිය", author: "සංස්කෘතික උරුම අධ්‍යයන කේන්ද්‍රය", subj: 58 },
-      { name: "මොණරාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/?page_id=643", book: "විරාගය", author: "මාර්ටින් වික්‍රමසිංහ", subj: 49 },
-      { name: "කුඹුක්කන මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පරිවර්තන සාහිත්‍යය – අම්මා", author: "මැක්සිම් ගෝර්කි (පරි: දැදිගම වී. රුද්‍රිගු)", subj: 53 },
-      { name: "වැලියාය මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ගෘහ ආර්ථික විද්‍යාව", author: "ගෘහ විද්‍යා අධ්‍යයන මණ්ඩලය", subj: 36 },
-      { name: "ගුණසේකර මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ඉංග්‍රීසි භාෂාව හා සන්නිවේදනය", author: "භාෂා අධ්‍යයන ඒකකය", subj: 21 },
-      { name: "නන්නපුරාව මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ප්‍රජා සංවර්ධනය හා සංවිධාන", author: "ප්‍රාදේශීය සංවර්ධන අංශය", subj: 18 },
-      { name: "අමුණේකදුර මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සරල ගණිතය හා විද්‍යාව", author: "විද්‍යා අධ්‍යාපන ඒකකය", subj: 23 },
-      { name: "බුත්තල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "මාලිගාවිල හා බුදුරුවගල පුරාවිද්‍යාව", author: "පුරාවිද්‍යා දෙපාර්තමේන්තුව", subj: 56 },
-      { name: "පැල්වත්ත මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "කෘෂි නිෂ්පාදන හා ආර්ථික විද්‍යාව", author: "ආර්ථික විද්‍යා පර්යේෂණ කවය", subj: 12 },
-      { name: "ඔක්කම්පිටිය මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "දෙමටමල් විහාරය හා වෙල්ලස්ස ඉතිහාසය", author: "බෞද්ධ ඉතිහාස සංගමය", subj: 56 },
-      { name: "බිබිල මහජන පුස්තකාලය", url: "https://bibile.dlp.gov.lk/", book: "1818 ඌව වෙල්ලස්ස නිදහස් සටන", author: "ඓතිහාසික පර්යේෂණ මණ්ඩලය", subj: 56 },
-      { name: "කොටගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "නිල්ගල වනාන්තරය හා ඖෂධ සම්පත", author: "පරිසර හා උද්භිද සංගමය", subj: 28 },
-      { name: "නාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පුස්තකාල විද්‍යාව හා තොරතුරු සේවා", author: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය", subj: 1 }
+      { name: "ඇතිමලේ මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ග්‍රාමීය සංවර්ධනය හා සමුපකාරය", author: "සංවර්ධන අධ්‍යයන ඒකකය", subj: 14 },
+      { name: "කතරගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "කතරගම පූජා භූමිය හා සංස්කෘතිය", author: "සංස්කෘතික උරුම සංසදය", subj: 6 },
+      { name: "කන්දසුරිදුගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සිංහල කාව්‍ය සංග්‍රහය", author: "මහගම සේකර", subj: 45 },
+      { name: "සෙල්ලකතරගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පුරාවිද්‍යාත්මක ස්මාරක හා සෙල්ලිපි", author: "පුරාවිද්‍යා දෙපාර්තමේන්තුව", subj: 56 },
+      { name: "මැදගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ගැමි කෘෂිකර්මය හා හේන් ගොවිතැන", author: "කෘෂිකර්ම දෙපාර්තමේන්තුව", subj: 35 },
+      { name: "කොටියාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සිංහල නවකතා විචාරය", author: "මාර්ටින් වික්‍රමසිංහ", subj: 45 },
+      { name: "බිබිල මහජන පුස්තකාලය", url: "https://bibile.dlp.gov.lk/", book: "බිබිල සීනි කර්මාන්තය හා ආර්ථිකය", author: "ආර්ථික අධ්‍යයන කවය", subj: 13 },
+      { name: "කොටගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "බෞද්ධ දර්ශනය හා භාවනා", author: "බෞද්ධ අධ්‍යයන මධ්‍යස්ථානය", subj: 6 },
+      { name: "නාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "වනාන්තර පරිසර පද්ධති", author: "පරිසර සංරක්ෂණ සංගමය", subj: 30 },
+      { name: "බුත්තල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "යුදගනාව හා රුහුණු-ඌව ඉතිහාසය", author: "ඓතිහාසික පර්යේෂණ මණ්ඩලය", subj: 56 },
+      { name: "කුමාරදාසගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ළමා සාහිත්‍යය හා කවි", author: "කුමාරතුංග මුනිදාස", subj: 51 },
+      { name: "මොණරාගල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "මොණරාගල දිස්ත්‍රික් තොරතුරු සංග්‍රහය", author: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය", subj: 54 },
+      { name: "වැලියාය මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "වියළි කලාපීය ජල කළමනාකරණය", author: "වාරිමාර්ග අධ්‍යයන අංශය", subj: 35 },
+      { name: "කුඹුක්කන මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සිංහල ජන කතා", author: "හෙන්රි ජයසේන", subj: 17 },
+      { name: "තණමල්විල මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පලතුරු වගාව හා කෘෂි ව්‍යවසාය", author: "කෘෂිකර්ම දෙපාර්තමේන්තුව", subj: 35 },
+      { name: "බෝදාගම මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සමාජ සේවා හා ප්‍රජා සත්කාර", author: "සමාජ සංවර්ධන අංශය", subj: 16 },
+      { name: "කොට්ටියාගොඩ මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "පරිසර හිතකාමී ජීවන රටාව", author: "හරිත පුස්තකාල ඒකකය", subj: 30 },
+      { name: "මැදගම පහළ මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "සිංහල ව්‍යාකරණ සංග්‍රහය", author: "මුනිදාස කුමාරතුංග", subj: 19 },
+      { name: "හුලංදාව මහජන පුස්තකාලය", url: "https://www.library.up.gov.lk/", book: "ඌවේ සංස්කෘතික උරුමය", author: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය", subj: 56 }
     ];
 
-    const SEED = [
-      ...BADULLA_LIBS.map((x, idx) => ({
-        id: `bd-${idx + 1}`,
-        title: x.book,
-        author: x.author,
-        subject_no: x.subj,
-        province: "ඌව පළාත",
-        district: "බදුල්ල",
-        library: x.name,
-        rack: `BD-${String(idx + 1).padStart(2, "0")}`,
-        status: "Available",
-        online_url: x.url
-      })),
-      ...MONARAGALA_LIBS.map((x, idx) => ({
-        id: `mn-${idx + 1}`,
-        title: x.book,
-        author: x.author,
-        subject_no: x.subj,
-        province: "ඌව පළාත",
-        district: "මොණරාගල",
-        library: x.name,
-        rack: `MN-${String(idx + 1).padStart(2, "0")}`,
-        status: "Available",
-        online_url: x.url
-      })),
-      { id: "oth-1", title: "සිංහල භාෂාව හා ව්‍යාකරණ", author: "මුනිදාස කුමාරතුංග", subject_no: 19, province: "මධ්‍යම පළාත", district: "මහනුවර", library: "මහනුවර මහජන පුස්තකාලය", rack: "C-01", status: "Checked Out", online_url: "https://noolaham.org/" },
-      { id: "oth-2", title: "නවීන තාක්ෂණ ප්‍රවේශය", author: "ඒ.ඩී.එස්. ගුණසේකර", subject_no: 32, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "කොළඹ මහජන පුස්තකාලය", rack: "D-05", status: "Available", online_url: "https://cpl.colombo.mc.gov.lk/" },
-      { id: "oth-3", title: "ශ්‍රී ලංකා ජාතික ග්‍රන්ථ නාමාවලිය", author: "ජාතික පුස්තකාල සේවා මණ්ඩලය", subject_no: 62, province: "බස්නාහිර පළාත", district: "කොළඹ", library: "ශ්‍රී ලංකා ජාතික පුස්තකාලය", rack: "R-01", status: "Available", online_url: "http://opac.lib.natlib.lk/" }
+    const SUBJECT_GROUPS = [
+      { group: "1. සාමාන්‍ය දැනුම, පුස්තකාල සහ විමර්ශන (1–5)", items: [
+        [1, "පුස්තකාල විද්‍යාව හා තොරතුරු විද්‍යාව"],
+        [2, "සාමාන්‍ය දැනුම හා බුද්ධි පරීක්ෂණ"],
+        [3, "ප්‍රවෘත්ති, මාධ්‍ය හා ජනසන්නිවේදනය"],
+        [4, "දර්ශනය හා මනෝවිද්‍යාව"],
+        [5, "තර්ක ශාස්ත්‍රය හා ආචාර විද්‍යාව"]
+      ]},
+      { group: "2. ආගම, සමාජය සහ මානව ශාස්ත්‍ර (6–18)", items: [
+        [6, "බුද්ධ ධර්මය හා බෞද්ධ සංස්කෘතිය"],
+        [7, "හින්දු ආගම"],
+        [8, "ඉස්ලාම් ධර්මය"],
+        [9, "කතෝලික / ක්‍රිස්තියානි ධර්මය"],
+        [10, "අනෙකුත් ආගම් හා විශ්වාස"],
+        [11, "නීතිය හා යුක්තිය"],
+        [12, "දේශපාලන විද්‍යාව හා රාජ්‍ය පාලනය"],
+        [13, "ආර්ථික විද්‍යාව හා වාණිජ්‍යය"],
+        [14, "පළාත් පාලනය හා රාජ්‍ය සේවය"],
+        [15, "අධ්‍යාපනය හා ඉගැන්වීම"],
+        [16, "සමාජ විද්‍යාව හා සමාජ සංවර්ධනය"],
+        [17, "මානව විද්‍යාව, ජනශ්‍රැති හා සංස්කෘතිය"],
+        [18, "සංඛ්‍යානය හා පර්යේෂණ ක්‍රමවේද"]
+      ]},
+      { group: "3. භාෂාව සහ භාෂා අධ්‍යයනය (19–22)", items: [
+        [19, "සිංහල භාෂාව හා ව්‍යාකරණ"],
+        [20, "දෙමළ භාෂාව"],
+        [21, "ඉංග්‍රීසි භාෂාව"],
+        [22, "වෙනත් භාෂා හා පරිවර්තන ශිල්පය"]
+      ]},
+      { group: "4. මූලික විද්‍යා සහ ගණිතය (23–31)", items: [
+        [23, "ගණිතය"],
+        [24, "භෞතික විද්‍යාව"],
+        [25, "රසායන විද්‍යාව"],
+        [26, "ජීව විද්‍යාව"],
+        [27, "සත්ත්ව විද්‍යාව හා වනජීවී"],
+        [28, "උද්භිද විද්‍යාව"],
+        [29, "තාරකා විද්‍යාව හා අභ්‍යවකාශය"],
+        [30, "පරිසර විද්‍යාව හා සංරක්ෂණය"],
+        [31, "භූ විද්‍යාව හා කාලගුණය"]
+      ]},
+      { group: "5. ව්‍යවහාරික විද්‍යා, තාක්ෂණය, කලාව සහ සාහිත්‍යය (32–53)", items: [
+        [32, "පරිගණක විද්‍යාව හා තොරතුරු තාක්ෂණය"],
+        [33, "වෛද්‍ය විද්‍යාව හා ආයුර්වේදය"],
+        [34, "ඉංජිනේරු තාක්ෂණය"],
+        [35, "කෘෂිකර්මය, වාරිමාර්ග හා පශු සම්පත්"],
+        [36, "ගෘහ ආර්ථික විද්‍යාව හා පෝෂණය"],
+        [37, "කළමනාකරණය හා ව්‍යාපාර"],
+        [38, "කර්මාන්ත, ශිල්ප හා වෘත්තීය පුහුණුව"],
+        [39, "චිත්‍ර, මූර්ති හා දෘශ්‍ය කලා"],
+        [40, "නාට්‍ය, සිනමා හා රංග කලාව"],
+        [41, "සංගීතය හා නර්තනය"],
+        [42, "ක්‍රීඩා හා ශාරීරික අධ්‍යාපනය"],
+        [43, "සෞඛ්‍යය හා යහපැවැත්ම"],
+        [44, "ගෘහ නිර්මාණ ශිල්පය"],
+        [45, "සිංහල සාහිත්‍යය (විචාර හා කාව්‍ය)"],
+        [46, "දෙමළ සාහිත්‍යය"],
+        [47, "ඉංග්‍රීසි සාහිත්‍යය"],
+        [48, "ලෝක සාහිත්‍යය"],
+        [49, "නවකතා"],
+        [50, "කෙටිකතා"],
+        [51, "ළමා කතා හා ළමා සාහිත්‍යය"],
+        [52, "යොවුන් සාහිත්‍යය"],
+        [53, "පරිවර්තන සාහිත්‍යය"]
+      ]},
+      { group: "6. භූගෝලය, ඉතිහාසය, චරිතාපදාන සහ විමර්ශන (54–69)", items: [
+        [54, "භූගෝල විද්‍යාව හා සංචාරක"],
+        [55, "චරිතාපදාන හා ස්වයංචරිතාපදාන"],
+        [56, "ශ්‍රී ලංකා ඉතිහාසය හා පුරාවිද්‍යාව"],
+        [57, "ලෝක ඉතිහාසය"],
+        [58, "පුවත්පත්, සඟරා හා වාර සඟරා"],
+        [59, "විශ්වකෝෂ හා වාර්ෂික වාර්තා"],
+        [60, "ශබ්දකෝෂ හා පාරිභාෂික පදකෝෂ"],
+        [61, "සිතියම් හා ඇට්ලස්"],
+        [62, "නීති ග්‍රන්ථ හා ගැසට්"],
+        [63, "ප්‍රාදේශීය හා දිස්ත්‍රික් ලේඛන"],
+        [64, "කාන්තා හා ළමා අධ්‍යයන"],
+        [65, "ආර්ථික සංවර්ධන වාර්තා"],
+        [66, "පරිසර හා දේශගුණ වාර්තා"],
+        [67, "විද්‍යාත්මක සඟරා හා පත්‍රිකා"],
+        [68, "දුර්ලභ හා පැරණි පුස්තක එකතු"],
+        [69, "විශේෂ එකතු හා විවිධ විෂයයන්"]
+      ]}
     ];
+
+    const SUBJ_MAP = {};
+    SUBJECT_GROUPS.forEach((g) => g.items.forEach(([no, name]) => { SUBJ_MAP[no] = name; }));
 
     const ONLINE_PORTALS = [
-      // 1. ජාතික හා ඩිජිටල් එකතු
-      {
-        cat: "digital",
-        badge: "ජාතික ඒකාබද්ධ නාමාවලිය",
-        name: "ශ්‍රී ලංකා ජාතික අතථ්‍ය ඒකාබද්ධ නාමාවලිය (VUC)",
-        desc: "මහජන පුස්තකාල 25ක් සහ ජාතික පුස්තකාලය එකවර සොයන්න",
-        buildSearchUrl: q => q ? `https://unioncatalogue.dlp.gov.lk/Search/Results?lookfor=${encodeURIComponent(q)}` : "https://unioncatalogue.dlp.gov.lk/"
-      },
-      {
-        cat: "digital",
-        badge: "ජාතික පුස්තකාලය",
-        name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (National Library OPAC)",
-        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩල නාමාවලිය",
-        buildSearchUrl: () => "http://opac.lib.natlib.lk/"
-      },
-      {
-        cat: "digital",
-        badge: "ඩිජිටල් පුස්තකාලය",
-        name: "නූලහම් ඩිජිටල් පුස්තකාලය (Noolaham)",
-        desc: "සිංහල හා දෙමළ විද්‍යුත් පොත්, සඟරා සහ පුවත්පත්",
-        buildSearchUrl: q => q ? `https://noolaham.org/wiki/index.php?search=${encodeURIComponent(q)}` : "https://noolaham.org/"
-      },
-      {
-        cat: "digital",
-        badge: "විද්‍යා හා පර්යේෂණ",
-        name: "ශ්‍රී ලංකා ඩිජිටල් පුස්තකාලය (SLDL / NSF)",
-        desc: "ජාතික විද්‍යා පදනමේ විද්‍යුත් පොත් හා ශාස්ත්‍රීය ලිපි",
-        buildSearchUrl: q => q ? `https://dl.nsf.gov.lk/discover?query=${encodeURIComponent(q)}` : "https://dl.nsf.gov.lk/"
-      },
-      {
-        cat: "digital",
-        badge: "ලෝක ඩිජිටල් පුස්තකාලය",
-        name: "Internet Archive – විද්‍යුත් ග්‍රන්ථ එකතුව",
-        desc: "නොමිලේ කියවිය හැකි දේශීය හා විදේශීය විද්‍යුත් පොත්",
-        buildSearchUrl: q => q ? `https://archive.org/search?query=${encodeURIComponent(q + " mediatype:texts")}` : "https://archive.org/details/texts"
-      },
-
-      // 2. ශ්‍රී ලංකාවේ සියලුම රාජ්‍ය විශ්වවිද්‍යාල පුස්තකාල (17)
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලය (University of Colombo)",
-        desc: "Main Library, Medical, Science, Law & Technology OPAC",
-        buildSearchUrl: () => "https://lib.cmb.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "පේරාදෙණිය විශ්වවිද්‍යාල පුස්තකාලය (University of Peradeniya)",
-        desc: "Koha Online Public Access Catalogue (OPAC) සහ DLib",
-        buildSearchUrl: () => "http://www.lib.pdn.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාල පුස්තකාලය (USJ)",
-        desc: "Main, Medical, Engineering & Technology OPAC Search",
-        buildSearchUrl: () => "https://lib.sjp.ac.lk/opac-search/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "කැලණිය විශ්වවිද්‍යාල පුස්තකාලය (University of Kelaniya)",
-        desc: "University of Kelaniya Library OPAC & Repository",
-        buildSearchUrl: () => "https://library.kln.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "මොරටුව විශ්වවිද්‍යාල පුස්තකාලය (University of Moratuwa)",
-        desc: "UoM Library OPAC – ඉංජිනේරු, වාස්තු විද්‍යා හා තාක්ෂණ",
-        buildSearchUrl: () => "http://www.lib.mrt.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "යාපනය විශ්වවිද්‍යාල පුස්තකාලය (University of Jaffna)",
-        desc: "Vithiananthan Library Web OPAC & Tamilology Collection",
-        buildSearchUrl: () => "https://lib.jfn.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "රුහුණ විශ්වවිද්‍යාල පුස්තකාලය (University of Ruhuna)",
-        desc: "Wellamadama Main Library & Faculty Libraries OPAC",
-        buildSearchUrl: () => "https://www.lib.ruh.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාල පුස්තකාලය (OUSL)",
-        desc: "නාවල සහ බදුල්ල ඇතුළු ප්‍රාදේශීය මධ්‍යස්ථාන Koha OPAC",
-        buildSearchUrl: () => "https://lib.ou.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "නැගෙනහිර විශ්වවිද්‍යාල පුස්තකාලය (Eastern University)",
-        desc: "Vantharumoolai Main Library & Trincomalee Campus",
-        buildSearchUrl: () => "http://lib.esn.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "අග්නිදිග විශ්වවිද්‍යාල පුස්තකාලය (South Eastern University)",
-        desc: "Oluvil Main Library Online Catalogue & E-Resources",
-        buildSearchUrl: () => "http://www.seu.ac.lk/library/index.php"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "රජරට විශ්වවිද්‍යාල පුස්තකාලය (Rajarata University)",
-        desc: "Mihintale Main Library & Faculty Libraries OPAC",
-        buildSearchUrl: () => "http://www.rjt.ac.lk/library/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "සබරගමුව විශ්වවිද්‍යාල පුස්තකාලය (Sabaragamuwa University)",
-        desc: "Belihuloya Library Koha OPAC System",
-        buildSearchUrl: () => "http://opac.lib.sab.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "වයඹ විශ්වවිද්‍යාල පුස්තකාලය (Wayamba University)",
-        desc: "Kuliyapitiya & Makandura Library Network OPAC",
-        buildSearchUrl: () => "https://libsys.wyb.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "ඌව වෙල්ලස්ස විශ්වවිද්‍යාල පුස්තකාලය (UWU – බදුල්ල)",
-        desc: "Passara Road, Badulla – Koha OPAC & e-Repository",
-        buildSearchUrl: () => "http://www.lib.uwu.ac.lk/opac/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "සෞන්දර්ය කලා විශ්වවිද්‍යාල පුස්තකාලය (UVPA)",
-        desc: "නර්තන, නාට්‍ය, සංගීත හා දෘශ්‍ය කලා පුස්තකාල නාමාවලිය",
-        buildSearchUrl: () => "https://lib.vpa.ac.lk/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "ගම්පහ වික්‍රමාරච්චි දේශීය වෛද්‍ය විශ්වවිද්‍යාල පුස්තකාලය (GWUIM)",
-        desc: "ආයුර්වේද හා දේශීය වෛද්‍ය ග්‍රන්ථ Koha OPAC",
-        buildSearchUrl: () => "https://gwu.ac.lk/library/"
-      },
-      {
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "වවුනියාව විශ්වවිද්‍යාල පුස්තකාලය (University of Vavuniya)",
-        desc: "Pampaimadu Main Library Web OPAC & Repository",
-        buildSearchUrl: () => "https://www.vau.ac.lk/university-of-vavuniya-library-2/"
-      },
-
-      // 3. ප්‍රාදේශීය සභා සහ මහජන පුස්තකාල
-      {
-        cat: "public",
-        badge: "ඌව පළාත – බදුල්ල",
-        name: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය – බදුල්ල",
-        desc: "ඌව පළාත් පුස්තකාල පද්ධතිය සහ තොරතුරු ද්වාරය",
-        buildSearchUrl: () => "https://www.library.up.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "ඌව පළාත – බදුල්ල",
-        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය (බදුල්ල මහ නගර සභාව)",
-        desc: "බදුල්ල මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://badulla.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://badulla.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "ඌව පළාත – මොණරාගල",
-        name: "බිබිල මහජන පුස්තකාලය (බිබිල ප්‍රාදේශීය සභාව)",
-        desc: "බිබිල ප්‍රාදේශීය සභා පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://bibile.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://bibile.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "බස්නාහිර පළාත – කොළඹ",
-        name: "කොළඹ මහජන පුස්තකාලය (කොළඹ මහ නගර සභාව)",
-        desc: "Colombo Public Library වෙබ් අඩවිය සහ නාමාවලිය",
-        buildSearchUrl: () => "https://cpl.colombo.mc.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "බස්නාහිර පළාත – ගම්පහ",
-        name: "වේයන්ගොඩ මහජන පුස්තකාලය (අත්තනගල්ල ප්‍රාදේශීය සභාව)",
-        desc: "වේයන්ගොඩ පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://veyangoda.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://veyangoda.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "බස්නාහිර පළාත – කළුතර",
-        name: "හොරණ මහජන පුස්තකාලය (හොරණ නගර සභාව)",
-        desc: "හොරණ මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://horana.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://horana.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "මධ්‍යම පළාත – නුවරඑළිය",
-        name: "දියතිලක මහජන පුස්තකාලය (හඟුරන්කෙත ප්‍රාදේශීය සභාව)",
-        desc: "හඟුරන්කෙත ප්‍රාදේශීය සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://diyathilaka.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://diyathilaka.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "මධ්‍යම පළාත – මහනුවර",
-        name: "දොළුව මහජන පුස්තකාලය (දොළුව ප්‍රාදේශීය සභාව)",
-        desc: "දොළුව ප්‍රාදේශීය සභා පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://doluwa.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://doluwa.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "මධ්‍යම පළාත – මාතලේ",
-        name: "ගලේවෙල මහජන පුස්තකාලය (ගලේවෙල ප්‍රාදේශීය සභාව)",
-        desc: "ගලේවෙල ප්‍රාදේශීය සභා පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://galewela.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://galewela.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "සබරගමුව පළාත – රත්නපුර",
-        name: "ඕපනායක මහජන පුස්තකාලය (වැලිගෙපොල ප්‍රාදේශීය සභාව)",
-        desc: "වැලිගෙපොල ප්‍රාදේශීය සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://opanayake.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://opanayake.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "සබරගමුව පළාත – කෑගල්ල",
-        name: "රුවන්වැල්ල මධ්‍යම පුස්තකාලය (රුවන්වැල්ල ප්‍රාදේශීය සභාව)",
-        desc: "රුවන්වැල්ල ප්‍රාදේශීය සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://ruwanwella.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://ruwanwella.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "වයඹ පළාත – කුරුණෑගල",
-        name: "කුරුණෑගල මහජන පුස්තකාලය (කුරුණෑගල මහ නගර සභාව)",
-        desc: "කුරුණෑගල මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://kurunegala.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://kurunegala.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "වයඹ පළාත – පුත්තලම",
-        name: "කිරිමැටියාන මහජන පුස්තකාලය (නාත්තන්ඩිය ප්‍රාදේශීය සභාව)",
-        desc: "කිරිමැටියාන මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://kirimetiyana.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://kirimetiyana.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු මැද – අනුරාධපුර",
-        name: "නොච්චියාගම මහජන පුස්තකාලය (නොච්චියාගම ප්‍රාදේශීය සභාව)",
-        desc: "නොච්චියාගම ප්‍රාදේශීය සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://nochchiyagama.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://nochchiyagama.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු මැද – පොළොන්නරුව",
-        name: "පුලතිසි බුද්ධි මණ්ඩප මහජන පුස්තකාලය (පොළොන්නරුව)",
-        desc: "පොළොන්නරුව මහ නගර සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://polonnaruwa.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://polonnaruwa.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "දකුණු පළාත – ගාල්ල",
-        name: "අම්බලන්ගොඩ මහජන පුස්තකාලය (අම්බලන්ගොඩ නගර සභාව)",
-        desc: "අම්බලන්ගොඩ මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://ambalangoda.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://ambalangoda.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "දකුණු පළාත – මාතර",
-        name: "හක්මන මහජන පුස්තකාලය (හක්මන ප්‍රාදේශීය සභාව)",
-        desc: "හක්මන ප්‍රාදේශීය සභා පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://hakmana.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://hakmana.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "දකුණු පළාත – හම්බන්තොට",
-        name: "හම්බන්තොට මහජන පුස්තකාලය (හම්බන්තොට මහ නගර සභාව)",
-        desc: "හම්බන්තොට මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://hambantota.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://hambantota.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "නැගෙනහිර – මඩකලපුව",
-        name: "මඩකලපුව මහජන පුස්තකාලය (මඩකලපුව මහ නගර සභාව)",
-        desc: "Public Library Batticaloa Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://batticaloa.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://batticaloa.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "නැගෙනහිර – අම්පාර",
-        name: "අම්පාර මහජන පුස්තකාලය (අම්පාර නගර සභාව)",
-        desc: "අම්පාර මහජන පුස්තකාල Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://ampara.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://ampara.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "නැගෙනහිර – ත්‍රිකුණාමලය",
-        name: "උප්පුවේලි මහජන පුස්තකාලය (ත්‍රිකුණාමලය කඩවත් සතර ප්‍රා.ස.)",
-        desc: "උප්පුවේලි ප්‍රාදේශීය සභා පුස්තකාල Koha නාමාවලිය",
-        buildSearchUrl: q => q ? `https://uppuveli.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://uppuveli.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු පළාත – යාපනය",
-        name: "පේදුරුතුඩුව මහජන පුස්තකාලය (පේදුරුතුඩුව නගර සභාව)",
-        desc: "Point Pedro Public Library Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://pointpedro.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://pointpedro.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු පළාත – කිලිනොච්චි",
-        name: "වට්ටකච්චි මහජන පුස්තකාලය (කරච්චි ප්‍රාදේශීය සභාව)",
-        desc: "Vaddakachchi Public Library Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://vaddakachchi.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://vaddakachchi.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු පළාත – මුලතිව්",
-        name: "පුදුකුඩිඉරිප්පු මහජන පුස්තකාලය (පුදුකුඩිඉරිප්පු ප්‍රා.ස.)",
-        desc: "Puthukkudiyiruppu Pradeshiya Sabha Library OPAC",
-        buildSearchUrl: q => q ? `https://puthukkudiyiruppu.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://puthukkudiyiruppu.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු පළාත – වවුනියාව",
-        name: "වෙන්ගලචෙඩ්ඩිකුලම් මහජන පුස්තකාලය (වෙන්ගලචෙඩ්ඩිකුලම් ප්‍රා.ස.)",
-        desc: "Vengalacheddikulam Pradeshiya Sabha Library OPAC",
-        buildSearchUrl: q => q ? `https://vengalacheddikulam.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://vengalacheddikulam.dlp.gov.lk/"
-      },
-      {
-        cat: "public",
-        badge: "උතුරු පළාත – මන්නාරම",
-        name: "මන්නාරම මහජන පුස්තකාලය (මන්නාරම නගර සභාව)",
-        desc: "Mannar Public Library Koha ඔන්ලයින් නාමාවලිය",
-        buildSearchUrl: q => q ? `https://mannar.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` : "https://mannar.dlp.gov.lk/"
-      }
+      { name: "කොළඹ විශ්වවිද්‍යාලය — පුස්තකාලය (OPAC)", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://lib.cmb.ac.lk/", qUrl: (q) => `https://lib.cmb.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "පේරාදෙණිය විශ්වවිද්‍යාලය — පුස්තකාලය", area: "මධ්‍යම පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.lib.pdn.ac.lk/", qUrl: (q) => `https://www.lib.pdn.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ජයවර්ධනපුර විශ්වවිද්‍යාලය — පුස්තකාලය (OPAC)", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://lib.sjp.ac.lk/opac-search/", qUrl: (q) => `https://lib.sjp.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "කැලණිය විශ්වවිද්‍යාලය — පුස්තකාලය", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://library.kln.ac.lk/", qUrl: (q) => `https://library.kln.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "මොරටුව විශ්වවිද්‍යාලය — පුස්තකාලය (OPAC)", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.opac.lib.mrt.ac.lk/", qUrl: (q) => `https://www.lib.mrt.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "රුහුණ විශ්වවිද්‍යාලය — පුස්තකාලය", area: "දකුණු පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.lib.ruh.ac.lk/web1/", qUrl: (q) => `https://www.lib.ruh.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "යාපනය විශ්වවිද්‍යාලය — පුස්තකාලය", area: "උතුරු පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.lib.jfn.ac.lk/", qUrl: (q) => `https://www.lib.jfn.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "නැගෙනහිර විශ්වවිද්‍යාලය, ශ්‍රී ලංකා — පුස්තකාලය", area: "නැගෙනහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://lib.esn.ac.lk/", qUrl: (q) => `https://lib.esn.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "අග්නිදිග විශ්වවිද්‍යාලය — පුස්තකාලය", area: "නැගෙනහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.seu.ac.lk/library/index.php", qUrl: (q) => `https://www.seu.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "රජරට විශ්වවිද්‍යාලය — පුස්තකාලය", area: "උතුරු මැද පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.rjt.ac.lk/library/", qUrl: (q) => `https://www.rjt.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "සබරගමුව විශ්වවිද්‍යාලය — පුස්තකාලය", area: "සබරගමුව පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.lib.sab.ac.lk/", qUrl: (q) => `https://www.lib.sab.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "වයඹ විශ්වවිද්‍යාලය — පුස්තකාලය (WULN)", area: "වයඹ පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://libsys.wyb.ac.lk/", qUrl: (q) => `https://libsys.wyb.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ඌව වෙල්ලස්ස විශ්වවිද්‍යාලය — පුස්තකාලය", area: "ඌව පළාත (බදුල්ල) · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.lib.uwu.ac.lk/", qUrl: (q) => `https://www.uwu.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "සෞන්දර්ය කලා විශ්වවිද්‍යාලය — පුස්තකාලය", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://www.vpa.ac.lk/library/", qUrl: (q) => `https://www.vpa.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාලය — පුස්තකාලය", area: "දිවයින පුරා (බදුල්ල මධ්‍යස්ථානය ඇතුළුව)", cat: "university", url: "https://lib.ou.ac.lk/", qUrl: (q) => `https://lib.ou.ac.lk/?s=${encodeURIComponent(q)}` },
+      { name: "බෞද්ධ හා පාලි විශ්වවිද්‍යාලය — පුස්තකාලය (OPAC)", area: "බස්නාහිර පළාත · විශ්වවිද්‍යාලය", cat: "university", url: "https://opac.lib.bpu.ac.lk/", qUrl: (q) => `https://opac.lib.bpu.ac.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` },
+      { name: "නාගානන්ද ජාත්‍යන්තර බෞද්ධ අධ්‍යයන ආයතනය — පුස්තකාලය", area: "කැලණිය · අධ්‍යයන පුස්තකාලය", cat: "university", url: "https://lib.niibs.lk/", qUrl: (q) => `https://lib.niibs.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය", area: "ඌව පළාත (බදුල්ල / මොණරාගල)", cat: "public", url: "https://www.library.up.gov.lk/", qUrl: (q) => `https://www.library.up.gov.lk/?s=${encodeURIComponent(q)}` },
+      { name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය — බදුල්ල (OPAC)", area: "ඌව පළාත · බදුල්ල දිස්ත්‍රික්කය", cat: "public", url: "https://badulla.dlp.gov.lk/", qUrl: (q) => `https://badulla.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` },
+      { name: "මොණරාගල දිස්ත්‍රික් පුස්තකාලය (UPLSB)", area: "ඌව පළාත · මොණරාගල දිස්ත්‍රික්කය", cat: "public", url: "https://www.library.up.gov.lk/?page_id=643", qUrl: (q) => `https://www.library.up.gov.lk/?s=${encodeURIComponent(q)}` },
+      { name: "බිබිල මහජන පුස්තකාලය (OPAC)", area: "ඌව පළාත · මොණරාගල දිස්ත්‍රික්කය", cat: "public", url: "https://bibile.dlp.gov.lk/", qUrl: (q) => `https://bibile.dlp.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` },
+      { name: "කොළඹ මහජන පුස්තකාලය (CMC)", area: "බස්නාහිර පළාත · මහ නගර සභාව", cat: "public", url: "https://www.colombopubliclibrary.lk/", qUrl: (q) => `https://www.colombopubliclibrary.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ලංකා ජාතික ඒකාබද්ධ මාර්ගගත නාමාවලිය (Virtual Union Catalogue)", area: "මහජන පුස්තකාල 25 + ජාතික පුස්තකාලය", cat: "public", url: "https://unioncatalogue.dlp.gov.lk/", qUrl: (q) => `https://unioncatalogue.dlp.gov.lk/Search/Results?lookfor=${encodeURIComponent(q)}&type=AllFields` },
+      { name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (NLSDB)", area: "කොළඹ · ජාතික පුස්තකාලය", cat: "digital", url: "https://www.natlib.lk/", qUrl: (q) => `https://www.natlib.lk/?s=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ලංකා ජාතික ඩිජිටල් පුස්තකාලය (NSDL)", area: "ජාතික ඩිජිටල් එකතුව හා ගබඩාව", cat: "digital", url: "https://diglib.natlib.lk/", qUrl: (q) => `https://diglib.natlib.lk/simple-search?query=${encodeURIComponent(q)}` },
+      { name: "ජාතික විද්‍යා පදනම — මාර්ගගත නාමාවලිය (NSF OPAC)", area: "විද්‍යා හා තාක්ෂණ පුස්තකාලය", cat: "digital", url: "https://cat.nsf.gov.lk/", qUrl: (q) => `https://cat.nsf.gov.lk/cgi-bin/koha/opac-search.pl?q=${encodeURIComponent(q)}` },
+      { name: "නැගෙනහිර විශ්වවිද්‍යාලය — ඩිජිටල් ගබඩාව", area: "ඩිජිටල් පර්යේෂණ එකතුව", cat: "digital", url: "https://www.digital.lib.esn.ac.lk/", qUrl: (q) => `https://www.digital.lib.esn.ac.lk/simple-search?query=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ලංකා ඩිජිටල් පුස්තකාල මාර්ගෝපදේශය (AISLS)", area: "විවෘත ප්‍රවේශ ඩිජිටල් එකතු", cat: "digital", url: "https://www.aisls.org/guide-to-digital-libraries-on-sri-lanka/", qUrl: (q) => `https://www.aisls.org/?s=${encodeURIComponent(q)}` },
+      { name: "ශ්‍රී ලංකා ඩිජිටල් ගබඩා ලැයිස්තුව (Repositories)", area: "විශ්වවිද්‍යාල හා විද්‍යා ඩිජිටල් ගබඩා", cat: "digital", url: "https://en.wikipedia.org/wiki/List_of_digital_repositories_in_Sri_Lanka", qUrl: (q) => `https://en.wikipedia.org/wiki/List_of_digital_repositories_in_Sri_Lanka` },
+      { name: "Google Books — සිංහල හා ඉංග්‍රීසි පොත්", area: "ඔන්ලයින් පොත් සෙවුම", cat: "digital", url: "https://books.google.com/", qUrl: (q) => `https://books.google.com/books?q=${encodeURIComponent(q)}` },
+      { name: "Internet Archive — ඩිජිටල් පොත් එකතුව", area: "නොමිලේ ඩිජිටල් පොත්", cat: "digital", url: "https://archive.org/details/texts", qUrl: (q) => `https://archive.org/search?query=${encodeURIComponent(q)}` }
     ];
 
-    const GROUPS = [
-      { name: "1–18 : මූලික විෂය ක්ෂේත්‍ර", from: 1, to: 18 },
-      { name: "19–22 : භාෂා", from: 19, to: 22 },
-      { name: "23–44 : විද්‍යා, තාක්ෂණ හා කලා", from: 23, to: 44 },
-      { name: "45–53 : සාහිත්‍ය හා නිර්මාණ", from: 45, to: 53 },
-      { name: "54–58 : භූගෝලය, චරිත හා ඉතිහාසය", from: 54, to: 58 },
-      { name: "59–69 : විමර්ශන හා විශේෂ කෘති", from: 59, to: 69 }
-    ];
-
-    const SUBJ_NAMES = {
-      1: "පුස්තකාල විද්‍යාව", 2: "බුද්ධි පරීක්ෂණ හා දැනුම", 3: "දර්ශනය", 4: "මනෝ විද්‍යාව", 5: "තර්ක ශාස්ත්‍රය",
-      6: "බෞද්ධ ධර්මය", 7: "ක්‍රිස්තියානි ධර්මය", 8: "හින්දු ධර්මය", 9: "ඉස්ලාම් ධර්මය", 10: "වෙනත් ආගම්",
-      11: "දේශපාලන විද්‍යාව", 12: "ආර්ථික විද්‍යාව", 13: "නීතිය", 14: "පරිපාලනය", 15: "අධ්‍යාපනය",
-      16: "සමාජ විද්‍යාව", 17: "ජනශ්‍රැතික", 18: "සංවිධාන", 19: "සිංහල භාෂාව", 20: "දෙමළ භාෂාව",
-      21: "ඉංග්‍රීසි භාෂාව", 22: "වෙනත් භාෂා", 23: "ගණිතය", 24: "භෞතික විද්‍යාව", 25: "රසායන විද්‍යාව",
-      26: "ජීව විද්‍යාව", 27: "සත්ත්ව විද්‍යාව", 28: "උද්භිද විද්‍යාව", 29: "තාරකා විද්‍යාව", 30: "පරිසර විද්‍යාව",
-      31: "භූ විද්‍යාව", 32: "තාක්ෂණ විද්‍යාව", 33: "වෛද්‍ය විද්‍යාව", 34: "ඉංජිනේරු විද්‍යාව", 35: "කෘෂිකර්මය",
-      36: "ගෘහ විද්‍යාව", 37: "නිෂ්පාදන", 38: "කලා ශිල්ප", 39: "චිත්‍ර", 40: "නාට්‍ය හා නැටුම්",
-      41: "සංගීතය", 42: "ක්‍රීඩා", 43: "සෞඛ්‍ය", 44: "වෙනත් කලා ශිල්ප", 45: "සිංහල සාහිත්‍ය",
-      46: "දෙමළ සාහිත්‍ය", 47: "ඉංග්‍රීසි සාහිත්‍ය", 48: "වෙනත් සාහිත්‍ය කෘති", 49: "නවකතා", 50: "කෙටිකතා",
-      51: "ළමා කතා", 52: "යොවුන් කතා", 53: "පරිවර්තන සාහිත්‍ය කෘති", 54: "භූගෝල විද්‍යාව", 55: "චරිත කතා",
-      56: "සිංහල ඉතිහාසය", 57: "ඉන්දීය ඉතිහාසය", 58: "වෙනත් ඉතිහාස කෘති", 59: "විශ්වකෝෂ", 60: "ශබ්ද කෝෂ",
-      61: "සමපද සංග්‍රහ", 62: "නාමාවලි", 63: "විෂය ගොනු ලේඛන", 64: "ඉතා පැරණි", 65: "සංරක්ෂිත කෘති",
-      66: "පුස්කොළ", 67: "සිතියම්", 68: "ඡායාරූප", 69: "වෙනත්"
-    };
-
-    const COORDS = {
-      "ඌව පළාත් පුස්තකාලය": [6.9918, 81.0575],
-      "සෙනරත් පරණවිතාන පුස්තකාලය": [6.9934, 81.0550],
-      "බදුල්ල මහජන පුස්තකාලය": [6.9934, 81.0550],
-      "බණ්ඩාරවෙල මහ නගරසභා මහජන පුස්තකාලය": [6.8301, 80.9886],
-      "හපුතලේ මහජන පුස්තකාලය": [6.7686, 80.9585],
-      "ඇල්ල මහජන පුස්තකාලය": [6.8667, 81.0466],
-      "වැලිමඩ මහජන පුස්තකාලය": [6.9022, 80.9167],
-      "මහියංගනය මහජන පුස්තකාලය": [7.3333, 81.0000],
-      "මහියංගන දිස්ත්‍රික් පුස්තකාලය": [7.3333, 81.0000],
-      "පස්සර මහජන පුස්තකාලය": [6.9333, 81.1500],
-      "හාලිඇල මහජන පුස්තකාලය": [6.9583, 81.0333],
-      "දිස්ත්‍රික් පුස්තකාලය මොනරාගල": [6.8721, 81.3507],
-      "මොණරාගල මහජන පුස්තකාලය": [6.8721, 81.3507],
-      "බිබිල මහජන පුස්තකාලය": [7.1636, 81.2244],
-      "වැල්ලවාය මහජන පුස්තකාලය": [6.7376, 81.1028],
-      "බුත්තල මහජන පුස්තකාලය": [6.7592, 81.2422],
-      "කතරගම මහජන පුස්තකාලය": [6.4133, 81.3326],
-      "තණමල්විල මහජන පුස්තකාලය": [6.4333, 81.1333],
-      "සෙවනගල මහජන පුස්තකාලය": [6.3667, 80.9167],
-      "මහනුවර මහජන පුස්තකාලය": [7.2906, 80.6337],
-      "කොළඹ මහජන පුස්තකාලය": [6.9157, 79.8636],
-      "ශ්‍රී ලංකා ජාතික පුස්තකාලය": [6.9061, 79.8612]
-    };
-
-    const KEY = "poth_kawlwa_uva_88_libraries_v3";
-    let items = loadItems();
-    let gpsPos = null;
-    let currentPortalCat = "all";
-
-    function loadItems() {
-      try {
-        const d = JSON.parse(localStorage.getItem(KEY));
-        if (Array.isArray(d) && d.length) return d;
-      } catch (e) {}
-      return [...SEED];
-    }
-
-    function saveItems() {
-      localStorage.setItem(KEY, JSON.stringify(items));
-      fillLibraries();
-      renderAdmin();
-    }
-
-    function subjLabel(n) {
-      return `${n}. ${SUBJ_NAMES[n] || `විෂය ${n}`}`;
-    }
-
-    function init() {
-      const p1 = document.getElementById("provSel");
-      const p2 = document.getElementById("fProv");
-      const s = document.getElementById("subjSel");
-
-      Object.keys(DISTRICTS_BY_PROV).forEach(p => {
-        p1.add(new Option(p, p));
-        p2.add(new Option(p, p));
+    function buildSeedBooks() {
+      const list = [];
+      let id = 1;
+      BADULLA_LIBS.forEach((l, i) => {
+        list.push({
+          id: id++,
+          title: l.book,
+          author: l.author,
+          subject_no: l.subj,
+          province: "ඌව පළාත",
+          district: "බදුල්ල",
+          library: l.name,
+          rack: `බදුල්ල-${String(i + 1).padStart(2, "0")}`,
+          status: i % 7 === 0 ? "Checked Out" : "Available",
+          online_url: l.url
+        });
       });
-      fillDistricts("");
-      fillLibraries();
+      MONARAGALA_LIBS.forEach((l, i) => {
+        list.push({
+          id: id++,
+          title: l.book,
+          author: l.author,
+          subject_no: l.subj,
+          province: "ඌව පළාත",
+          district: "මොණරාගල",
+          library: l.name,
+          rack: `මොණ-${String(i + 1).padStart(2, "0")}`,
+          status: i % 8 === 0 ? "Checked Out" : "Available",
+          online_url: l.url
+        });
+      });
+      return list;
+    }
+
+    const STORAGE_KEY = "poth_kawlawa_v3_88_uva_31_online";
+    let books = [];
+    let userKm = null;
+    let portalCat = "all";
+
+    function loadBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      const seed = buildSeedBooks();
+      saveBooks(seed);
+      return seed;
+    }
+
+    function saveBooks(next) {
+      books = next;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); } catch (e) {}
+    }
+
+    function getAllLibrariesFor(prov, dist) {
+      const set = new Set();
+      if (dist === "බදුල්ල") BADULLA_LIBS.forEach((x) => set.add(x.name));
+      else if (dist === "මොණරාගල") MONARAGALA_LIBS.forEach((x) => set.add(x.name));
+      else if (prov === "ඌව පළාත" || (!prov && !dist)) {
+        BADULLA_LIBS.forEach((x) => set.add(x.name));
+        MONARAGALA_LIBS.forEach((x) => set.add(x.name));
+      }
+      books.forEach((b) => {
+        if (prov && b.province !== prov) return;
+        if (dist && b.district !== dist) return;
+        if (b.library) set.add(b.library);
+      });
+      return Array.from(set);
+    }
+
+    function renderDistrictLists() {
+      document.getElementById("badullaListOl").innerHTML = BADULLA_LIBS.map((l) => `<li>${esc(l.name)}</li>`).join("");
+      document.getElementById("monaragalaListOl").innerHTML = MONARAGALA_LIBS.map((l) => `<li>${esc(l.name)}</li>`).join("");
+    }
+
+    function toggleDistrictListBox() {
+      const box = document.getElementById("districtListBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function initSelects() {
+      document.getElementById("btnOnlineCount").textContent = ONLINE_PORTALS.length;
+      document.getElementById("panelOnlineCount").textContent = ONLINE_PORTALS.length;
+      renderDistrictLists();
+
+      const provSel = document.getElementById("provSel");
+      const fProv = document.getElementById("fProv");
+      Object.keys(DISTRICTS_BY_PROV).forEach((p) => {
+        provSel.add(new Option(p, p));
+        fProv.add(new Option(p, p));
+      });
+      fProv.value = "ඌව පළාත";
       syncAdminDists();
+      onProvChange();
 
-      for (let i = 1; i <= 69; i++) {
-        s.add(new Option(subjLabel(i), String(i)));
-      }
-
-      document.getElementById("subjBody").innerHTML = GROUPS.map(g => {
-        let btns = "";
-        for (let i = g.from; i <= g.to; i++) {
-          btns += `<button type="button" class="chip" onclick="pickSubj(${i})">${subjLabel(i)}</button>`;
-        }
-        return `<div class="grp-title">${g.name}</div><div class="chip-grid">${btns}</div>`;
-      }).join("");
-
-      document.getElementById("cntAll").textContent = ONLINE_PORTALS.length;
-      document.getElementById("cntUni").textContent = ONLINE_PORTALS.filter(x => x.cat === "university").length;
-      document.getElementById("cntPub").textContent = ONLINE_PORTALS.filter(x => x.cat === "public").length;
-      document.getElementById("cntDig").textContent = ONLINE_PORTALS.filter(x => x.cat === "digital").length;
-
-      renderOnlinePortals();
-      renderAdmin();
-    }
-
-    function fillLibraries() {
-      const lSel = document.getElementById("libSel");
-      const prev = lSel.value;
-      const p = document.getElementById("provSel").value;
-      const d = document.getElementById("distSel").value;
-
-      lSel.innerHTML = '<option value="">සියලුම පුස්තකාල</option>';
-      const filtered = items.filter(b => (!p || b.province === p) && (!d || b.district === d));
-      const uniqueLibs = [...new Set(filtered.map(b => b.library))];
-      uniqueLibs.forEach(lib => lSel.add(new Option(lib, lib)));
-      if (uniqueLibs.includes(prev)) lSel.value = prev;
-    }
-
-    function setPortalCat(cat, btn) {
-      currentPortalCat = cat;
-      document.querySelectorAll(".ptab").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      renderOnlinePortals();
-    }
-
-    function renderOnlinePortals() {
-      const rawQ = document.getElementById("onlineQueryInput").value.trim();
-      const qLow = rawQ.toLowerCase();
-
-      const byCat = currentPortalCat === "all"
-        ? ONLINE_PORTALS
-        : ONLINE_PORTALS.filter(p => p.cat === currentPortalCat);
-
-      const matchedName = byCat.filter(p =>
-        qLow && (p.name.toLowerCase().includes(qLow) || p.desc.toLowerCase().includes(qLow) || p.badge.toLowerCase().includes(qLow))
-      );
-      const listToShow = matchedName.length > 0 ? matchedName : byCat;
-
-      document.getElementById("onlinePortalGrid").innerHTML = listToShow.map(p => {
-        const targetUrl = p.buildSearchUrl(rawQ);
-        const btnText = (rawQ && matchedName.length === 0) ? `"${esc(rawQ)}" සොයන්න ↗` : "නාමාවලිය විවෘත කරන්න ↗";
-        return `
-          <div class="online-card">
-            <div>
-              <span class="p-badge">${esc(p.badge)}</span><br />
-              <strong>${esc(p.name)}</strong><br />
-              <span>${esc(p.desc)}</span>
-            </div>
-            <a class="btn btn-online" href="${esc(targetUrl)}" target="_blank" rel="noopener">${btnText}</a>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function toggleOnlineDirectory() {
-      const box = document.getElementById("onlineDirBox");
-      const open = box.style.display === "none";
-      box.style.display = open ? "block" : "none";
-      if (open) {
-        const mainQ = document.getElementById("qInput").value.trim();
-        if (mainQ && !document.getElementById("onlineQueryInput").value.trim()) {
-          document.getElementById("onlineQueryInput").value = mainQ;
-        }
-        renderOnlinePortals();
-      }
-    }
-
-    function openAdminQuickAdd() {
-      setView("admin");
-      const q = document.getElementById("onlineQueryInput").value.trim();
-      if (q && !document.getElementById("fTitle").value.trim()) {
-        document.getElementById("fTitle").value = q;
-      }
-      document.getElementById("fRack").value = "Online";
-      document.getElementById("fUrl").focus();
-    }
-
-    function fillDistricts(prov) {
-      const dSel = document.getElementById("distSel");
-      dSel.innerHTML = '<option value="">සියලුම දිස්ත්‍රික්ක</option>';
-      const list = prov ? (DISTRICTS_BY_PROV[prov] || []) : Object.values(DISTRICTS_BY_PROV).flat();
-      list.forEach(d => dSel.add(new Option(d, d)));
+      const subjSel = document.getElementById("subjSel");
+      SUBJECT_GROUPS.forEach((g) => {
+        const og = document.createElement("optgroup");
+        og.label = g.group;
+        g.items.forEach(([no, name]) => og.appendChild(new Option(`${no}. ${name}`, String(no))));
+        subjSel.appendChild(og);
+      });
     }
 
     function onProvChange() {
-      fillDistricts(document.getElementById("provSel").value);
-      fillLibraries();
-      updateResults();
+      const prov = document.getElementById("provSel").value;
+      const distSel = document.getElementById("distSel");
+      distSel.innerHTML = '<option value="">සියලුම දිස්ත්‍රික්ක</option>';
+      const dists = prov ? (DISTRICTS_BY_PROV[prov] || []) : Object.values(DISTRICTS_BY_PROV).flat();
+      dists.forEach((d) => distSel.add(new Option(d, d)));
+      onDistChange();
     }
 
     function onDistChange() {
-      fillLibraries();
+      const prov = document.getElementById("provSel").value;
+      const dist = document.getElementById("distSel").value;
+      const libSel = document.getElementById("libSel");
+      libSel.innerHTML = '<option value="">සියලුම පුස්තකාල</option>';
+      getAllLibrariesFor(prov, dist).forEach((l) => libSel.add(new Option(l, l)));
       updateResults();
     }
 
     function syncAdminDists() {
       const p = document.getElementById("fProv").value;
-      const d = document.getElementById("fDist");
-      d.innerHTML = "";
-      (DISTRICTS_BY_PROV[p] || []).forEach(x => d.add(new Option(x, x)));
+      const fDist = document.getElementById("fDist");
+      fDist.innerHTML = "";
+      (DISTRICTS_BY_PROV[p] || []).forEach((d) => fDist.add(new Option(d, d)));
     }
 
-    function hasQuery() {
+    function setView(v) {
+      const isR = v === "reader";
+      document.getElementById("readerSection").style.display = isR ? "block" : "none";
+      document.getElementById("adminSection").style.display = isR ? "none" : "block";
+      document.getElementById("btnReader").classList.toggle("active", isR);
+      document.getElementById("btnAdmin").classList.toggle("active", !isR);
+      if (!isR) renderAdmin();
+    }
+
+    function openAdminQuickAdd() {
+      const q = document.getElementById("onlineQueryInput").value.trim();
+      if (q) document.getElementById("fTitle").value = q;
+      setView("admin");
+      document.getElementById("fTitle").focus();
+    }
+
+    function toggleOnlineDirectory() {
+      const box = document.getElementById("onlineDirBox");
+      const show = box.style.display === "none";
+      box.style.display = show ? "block" : "none";
+      if (show) {
+        const q = document.getElementById("qInput").value.trim();
+        if (q && !document.getElementById("onlineQueryInput").value) {
+          document.getElementById("onlineQueryInput").value = q;
+        }
+        renderOnlinePortals();
+      }
+    }
+
+    function setPortalCat(cat, btn) {
+      portalCat = cat;
+      document.querySelectorAll("#portalCatTabs .ptab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderOnlinePortals();
+    }
+
+    function renderOnlinePortals() {
+      const q = (document.getElementById("onlineQueryInput").value || "").trim().toLowerCase();
+      document.getElementById("cntAll").textContent = ONLINE_PORTALS.length;
+      document.getElementById("cntUni").textContent = ONLINE_PORTALS.filter((p) => p.cat === "university").length;
+      document.getElementById("cntPub").textContent = ONLINE_PORTALS.filter((p) => p.cat === "public").length;
+      document.getElementById("cntDig").textContent = ONLINE_PORTALS.filter((p) => p.cat === "digital").length;
+
+      const list = ONLINE_PORTALS.filter((p) => {
+        if (portalCat !== "all" && p.cat !== portalCat) return false;
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) || p.area.toLowerCase().includes(q);
+      });
+
+      const catLabel = { university: "විශ්වවිද්‍යාලය", public: "මහජන / ප්‍රාදේශීය සභා", digital: "ඩිජිටල් එකතුව" };
+      const grid = document.getElementById("onlinePortalGrid");
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">ගැළපෙන ඔන්ලයින් පුස්තකාලයක් හමු නොවීය.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((p) => {
+        const href = q ? p.qUrl(q) : p.url;
+        const btnTxt = q ? `"${esc(q)}" සොයන්න ↗` : "වෙබ් අඩවිය විවෘත කරන්න ↗";
+        return `
+          <div class="online-card">
+            <div>
+              <span class="p-badge">${catLabel[p.cat] || ""}</span><br/>
+              <strong>${esc(p.name)}</strong><br/>
+              <span>${esc(p.area)}</span>
+            </div>
+            <a class="btn btn-online" href="${href}" target="_blank" rel="noopener">${btnTxt}</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function hasAnyFilter() {
       return Boolean(
         document.getElementById("qInput").value.trim() ||
         document.getElementById("provSel").value ||
         document.getElementById("distSel").value ||
         document.getElementById("libSel").value ||
         document.getElementById("subjSel").value ||
-        document.getElementById("statSel").value ||
-        gpsPos
+        document.getElementById("statSel").value
       );
     }
 
     function clearFilters() {
       document.getElementById("qInput").value = "";
       document.getElementById("provSel").value = "";
-      fillDistricts("");
-      fillLibraries();
-      document.getElementById("libSel").value = "";
-      document.getElementById("subjSel").value = "";
       document.getElementById("statSel").value = "";
-      gpsPos = null;
-      document.getElementById("gpsMsg").textContent = "";
-      updateResults();
+      document.getElementById("subjSel").value = "";
+      onProvChange();
     }
 
-    function kmBetween(a, b, c, d) {
-      const R = 6371;
-      const dLat = ((c - a) * Math.PI) / 180;
-      const dLon = ((d - b) * Math.PI) / 180;
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos((a * Math.PI) / 180) * Math.cos((c * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    function useGps() {
+      const msg = document.getElementById("gpsMsg");
+      if (!navigator.geolocation) {
+        msg.textContent = "ඔබගේ බ්‍රව්සරයේ GPS පහසුකම නොමැත.";
+        return;
+      }
+      msg.textContent = "ස්ථානය සොයමින්...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude: lat, longitude: lon } = pos.coords;
+          const isUva = lat >= 6.1 && lat <= 7.6 && lon >= 80.7 && lon <= 81.8;
+          if (isUva) {
+            userKm = lon < 81.18 ? 14 : 18;
+            document.getElementById("provSel").value = "ඌව පළාත";
+            onProvChange();
+            document.getElementById("distSel").value = lon < 81.18 ? "බදුල්ල" : "මොණරාගල";
+            onDistChange();
+            msg.textContent = `ඌව පළාත තෝරන ලදී (~${userKm} km ආසන්න පුස්තකාල)`;
+          } else {
+            userKm = 12;
+            msg.textContent = "ස්ථානය හඳුනා ගන්නා ලදී — 'ඔන්ලයින් පුස්තකාල' භාවිත කළ හැක.";
+            toggleOnlineDirectory();
+          }
+          updateResults();
+        },
+        () => { msg.textContent = "ස්ථානය ලබා ගැනීමට අවසර ලැබුණේ නැත."; }
+      );
     }
 
     function updateResults() {
-      const promptEl = document.getElementById("promptBox");
-      const resEl = document.getElementById("resultBox");
-      if (!hasQuery()) {
-        promptEl.style.display = "block";
-        resEl.style.display = "none";
+      const promptBox = document.getElementById("promptBox");
+      const resultBox = document.getElementById("resultBox");
+      if (!hasAnyFilter()) {
+        promptBox.style.display = "block";
+        resultBox.style.display = "none";
         return;
       }
-      promptEl.style.display = "none";
-      resEl.style.display = "block";
 
       const q = document.getElementById("qInput").value.trim().toLowerCase();
-      const p = document.getElementById("provSel").value;
-      const d = document.getElementById("distSel").value;
-      const l = document.getElementById("libSel").value;
-      const s = document.getElementById("subjSel").value;
-      const st = document.getElementById("statSel").value;
+      const prov = document.getElementById("provSel").value;
+      const dist = document.getElementById("distSel").value;
+      const lib = document.getElementById("libSel").value;
+      const subj = document.getElementById("subjSel").value;
+      const stat = document.getElementById("statSel").value;
 
-      let list = items.filter(b => {
-        const hit = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q) || b.library.toLowerCase().includes(q);
-        const matchStat = !st || (st === "Online" ? Boolean(b.online_url && b.online_url.trim()) : b.status === st);
-        return hit && (!p || b.province === p) && (!d || b.district === d) && (!l || b.library === l) && (!s || String(b.subject_no) === s) && matchStat;
-      }).map(b => {
-        const c = gpsPos && COORDS[b.library];
-        return { ...b, km: c ? kmBetween(gpsPos.lat, gpsPos.lng, c[0], c[1]) : null };
+      const matches = books.filter((b) => {
+        if (prov && b.province !== prov) return false;
+        if (dist && b.district !== dist) return false;
+        if (lib && b.library !== lib) return false;
+        if (subj && String(b.subject_no) !== subj) return false;
+        if (stat === "Online" && !b.online_url) return false;
+        if (stat && stat !== "Online" && b.status !== stat) return false;
+        if (q) {
+          const sName = (SUBJ_MAP[b.subject_no] || "").toLowerCase();
+          const hay = `${b.title} ${b.author} ${b.library} ${b.district} ${b.province} ${sName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      if (gpsPos) list.sort((x, y) => (x.km ?? 999999) - (y.km ?? 999999));
+      promptBox.style.display = "none";
+      resultBox.style.display = "block";
+      document.getElementById("countText").textContent = `ප්‍රතිඵල ${matches.length} ක් හමු විය`;
 
-      document.getElementById("countText").textContent = `ප්‍රතිඵල: ${list.length}`;
-      const grid = document.getElementById("bookCards");
-
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>පොත් හමු නොවීය</h3><p>ඉහත <strong>සියලුම විශ්වවිද්‍යාල හා ප්‍රාදේශීය සභා පුස්තකාල (ඔන්ලයින්)</strong> බොත්තම ඔබා සොයා බලන්න.</p></div>`;
+      const cards = document.getElementById("bookCards");
+      if (!matches.length) {
+        cards.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <h3>ගැළපෙන පොත් හමු නොවීය</h3>
+          <p>වෙනත් පදයක් උත්සාහ කරන්න හෝ ඔන්ලයින් පුස්තකාල නාමාවලිය විවෘත කරන්න.</p>
+        </div>`;
         return;
       }
 
-      grid.innerHTML = list.map(b => {
+      cards.innerHTML = matches.map((b) => {
         const ok = b.status === "Available";
-        const hasWeb = Boolean(b.online_url && b.online_url.trim());
-        const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.library + " " + b.district + " Sri Lanka")}`;
-        const waText = encodeURIComponent(`ආයුබෝවන්, "${b.title}" (${b.library}) පොත ගැන විමසමි.`);
-        const webBtn = hasWeb ? `<a class="btn btn-online" href="${esc(b.online_url)}" target="_blank" rel="noopener">🌐 පුස්තකාල වෙබ් අඩවිය ↗</a>` : "";
-
+        const km = userKm ? `<span class="tag tag-km">~${userKm} km</span>` : "";
+        const webTag = b.online_url ? `<span class="tag tag-web">ඔන්ලයින්</span>` : "";
+        const waTxt = encodeURIComponent(`පොත් කවුළුව: "${b.title}" (${b.library}, ${b.district}) පිළිබඳ විමසමි.`);
+        const webBtn = b.online_url
+          ? `<a class="btn btn-light" href="${esc(b.online_url)}" target="_blank" rel="noopener">වෙබ් අඩවිය ↗</a>`
+          : "";
         return `
           <article class="book-item">
             <div>
               <div class="tags">
-                <span class="tag tag-subj">${esc(subjLabel(b.subject_no))}</span>
+                <span class="tag tag-subj">${b.subject_no}. ${esc(SUBJ_MAP[b.subject_no] || "")}</span>
                 <span class="tag ${ok ? "tag-ok" : "tag-no"}">${ok ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</span>
-                ${hasWeb ? `<span class="tag tag-web">🌐 වෙබ් සබැඳිය</span>` : ""}
-                ${b.km !== null ? `<span class="tag tag-km">~${b.km.toFixed(1)} km</span>` : ""}
+                ${webTag}${km}
               </div>
               <h3>${esc(b.title)}</h3>
               <div class="author-txt">කතුවරයා: ${esc(b.author)}</div>
               <div class="info-box">
-                <div><strong>පුස්තකාලය:</strong> ${esc(b.library)}</div>
-                <div><strong>රාක්කය:</strong> ${esc(b.rack)}</div>
-                <div><strong>දිස්ත්‍රික්කය:</strong> ${esc(b.district)} (${esc(b.province)})</div>
+                <strong>පුස්තකාලය:</strong> ${esc(b.library)}<br/>
+                <strong>දිස්ත්‍රික්කය:</strong> ${esc(b.district)} (${esc(b.province)})<br/>
+                <strong>රාක්කය:</strong> ${esc(b.rack)}
               </div>
             </div>
             <div class="card-btns">
+              <a class="btn btn-wa" href="https://wa.me/94771264606?text=${waTxt}" target="_blank" rel="noopener">WhatsApp</a>
               ${webBtn}
-              <a class="btn btn-light" href="${mapLink}" target="_blank" rel="noopener">සිතියම</a>
-              <a class="btn btn-wa" href="https://wa.me/94771264606?text=${waText}" target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function useGps() {
-      const m = document.getElementById("gpsMsg");
-      if (!navigator.geolocation) { m.textContent = "GPS සහාය නැත."; return; }
-      m.textContent = "ස්ථානය සොයමින්...";
-      navigator.geolocation.getCurrentPosition(
-        pos => {
-          gpsPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          m.textContent = "ළඟම පුස්තකාල පළමුව පෙන්වයි.";
-          updateResults();
-        },
-        () => { m.textContent = "GPS අවසරය නැත."; }
-      );
+    function openModal() {
+      document.getElementById("subjBody").innerHTML = SUBJECT_GROUPS.map((g) => `
+        <div class="grp-title">${esc(g.group)}</div>
+        <div class="chip-grid">
+          ${g.items.map(([no, name]) => `<button type="button" class="chip" onclick="pickSubj(${no})"><strong>${no}.</strong> ${esc(name)}</button>`).join("")}
+        </div>
+      `).join("");
+      document.getElementById("subjModal").classList.add("open");
     }
 
-    function openModal() { document.getElementById("subjModal").classList.add("open"); }
     function closeModal() { document.getElementById("subjModal").classList.remove("open"); }
-    function pickSubj(n) {
-      document.getElementById("subjSel").value = String(n);
+    function pickSubj(no) {
+      document.getElementById("subjSel").value = String(no);
       closeModal();
       updateResults();
     }
 
-    function setView(v) {
-      const r = v === "reader";
-      document.getElementById("readerSection").style.display = r ? "block" : "none";
-      document.getElementById("adminSection").style.display = r ? "none" : "block";
-      document.getElementById("btnReader").classList.toggle("active", r);
-      document.getElementById("btnAdmin").classList.toggle("active", !r);
-      if (!r) renderAdmin();
+    function renderAdmin() {
+      document.getElementById("stTotal").textContent = books.length;
+      document.getElementById("stLibs").textContent = getAllLibrariesFor("", "").length;
+      document.getElementById("stOnline").textContent = ONLINE_PORTALS.length;
+      document.getElementById("adminRows").innerHTML = books.slice().reverse().slice(0, 100).map((b) => `
+        <tr>
+          <td><strong>${esc(b.title)}</strong></td>
+          <td>${esc(b.author)}</td>
+          <td>${b.subject_no}. ${esc(SUBJ_MAP[b.subject_no] || "")}</td>
+          <td>${esc(b.library)} (${esc(b.district)})</td>
+          <td>${b.online_url ? `<a href="${esc(b.online_url)}" target="_blank" rel="noopener">සබැඳිය ↗</a>` : "-"}</td>
+          <td>${b.status === "Available" ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</td>
+          <td><button type="button" class="btn btn-del" onclick="delBook(${b.id})">මකන්න</button></td>
+        </tr>
+      `).join("");
     }
 
-    function notify(txt, ok = true) {
+    function showMsg(txt, ok) {
       const el = document.getElementById("adminMsg");
       el.textContent = txt;
-      el.className = `msg ${ok ? "show-ok" : "show-err"}`;
+      el.className = "msg " + (ok ? "show-ok" : "show-err");
     }
 
     function addBook(e) {
       e.preventDefault();
-      const n = parseInt(document.getElementById("fSubj").value, 10);
-      if (isNaN(n) || n < 1 || n > 69) { notify("විෂය 1–69 අතර විය යුතුය.", false); return; }
-      items.unshift({
-        id: String(Date.now()),
+      const sNo = Number(document.getElementById("fSubj").value);
+      if (sNo < 1 || sNo > 69) return showMsg("විෂය අංකය 1 සිට 69 දක්වා විය යුතුය.", false);
+      const nextId = books.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
+      const item = {
+        id: nextId,
         title: document.getElementById("fTitle").value.trim(),
         author: document.getElementById("fAuthor").value.trim(),
-        subject_no: n,
+        subject_no: sNo,
         province: document.getElementById("fProv").value,
         district: document.getElementById("fDist").value,
         library: document.getElementById("fLib").value.trim(),
         rack: document.getElementById("fRack").value.trim(),
         status: document.getElementById("fStat").value,
         online_url: document.getElementById("fUrl").value.trim()
-      });
-      saveItems();
+      };
+      saveBooks([...books, item]);
       e.target.reset();
+      document.getElementById("fProv").value = "ඌව පළාත";
       syncAdminDists();
-      notify("පොත ඇතුළත් කරන ලදී.");
+      onDistChange();
+      renderAdmin();
+      showMsg(`"${item.title}" සුරැකිණි.`, true);
+    }
+
+    function delBook(id) {
+      saveBooks(books.filter((b) => b.id !== id));
+      onDistChange();
+      renderAdmin();
+    }
+
+    function resetSeed() {
+      if (!confirm("සියලුම පොත් පෙරනිමි ඌව පළාත් පුස්තකාල 88 දත්ත වලට යළි සකසන්නද?")) return;
+      saveBooks(buildSeedBooks());
+      onDistChange();
+      renderAdmin();
+      showMsg("පෙරනිමි දත්ත යළි සකසන ලදී.", true);
     }
 
     function dlTemplate() {
-      const csv = "\uFEFFtitle,author,subject_no,province,district,library,rack,status,online_url\nගම්පෙරළිය,මාර්ටින් වික්‍රමසිංහ,49,ඌව පළාත,බදුල්ල,සෙනරත් පරණවිතාන පුස්තකාලය,A-05,Available,https://badulla.dlp.gov.lk/";
-      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      const csv = "title,author,subject_no,province,district,library,rack,status,online_url\n" +
+        '"ගම්පෙරළිය","මාර්ටින් වික්‍රමසිංහ",49,"ඌව පළාත","බදුල්ල","බදුල්ල මහජන පුස්තකාලය","බදුල්ල-15","Available","https://badulla.dlp.gov.lk/"\n';
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "poth-kawlwa-uva.csv";
+      a.href = URL.createObjectURL(blob);
+      a.download = "poth-kawlawa-template.csv";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
-    function splitCsv(line) {
+    function parseCsvLine(line) {
       const out = [];
       let cur = "", q = false;
       for (let i = 0; i < line.length; i++) {
-        const c = line[i];
-        if (c === '"') q = !q;
-        else if (c === "," && !q) { out.push(cur.trim()); cur = ""; }
-        else cur += c;
+        const ch = line[i];
+        if (ch === '"') { q = !q; continue; }
+        if (ch === "," && !q) { out.push(cur.trim()); cur = ""; continue; }
+        cur += ch;
       }
       out.push(cur.trim());
       return out;
     }
 
     function uploadCsv(ev) {
-      const f = ev.target.files[0];
-      if (!f) return;
-      const fr = new FileReader();
-      fr.onload = e => {
-        const lines = e.target.result.replace(/^\uFEFF/, "").split(/\r?\n/).filter(x => x.trim());
-        if (lines.length < 2) { notify("CSV දත්ත හමු නොවීය.", false); return; }
-        let c = 0;
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
+        if (lines.length < 2) return showMsg("CSV ගොනුවේ දත්ත නොමැත.", false);
+        const hdr = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
+        const idx = (k) => hdr.indexOf(k);
+        let maxId = books.reduce((m, x) => Math.max(m, x.id || 0), 0);
+        const added = [];
         for (let i = 1; i < lines.length; i++) {
-          const cols = splitCsv(lines[i]);
-          if (cols.length < 7) continue;
-          const st = (cols[7] || "Available").toLowerCase();
-          items.unshift({
-            id: `${Date.now()}-${i}`,
-            title: cols[0] || "පොත",
-            author: cols[1] || "කතුවරයා",
-            subject_no: Math.min(69, Math.max(1, parseInt(cols[2], 10) || 1)),
-            province: cols[3] || "ඌව පළාත",
-            district: cols[4] || "බදුල්ල",
-            library: cols[5] || "පුස්තකාලය",
-            rack: cols[6] || "A-01",
-            status: st.includes("out") || st.includes("බැහැර") ? "Checked Out" : "Available",
-            online_url: (cols[8] || "").trim()
+          const c = parseCsvLine(lines[i]);
+          const title = c[idx("title")] || "";
+          const author = c[idx("author")] || "";
+          if (!title || !author) continue;
+          const sNo = Math.min(69, Math.max(1, Number(c[idx("subject_no")]) || 69));
+          added.push({
+            id: ++maxId,
+            title,
+            author,
+            subject_no: sNo,
+            province: c[idx("province")] || "ඌව පළාත",
+            district: c[idx("district")] || "බදුල්ල",
+            library: c[idx("library")] || "ඌව පළාත් පුස්තකාලය",
+            rack: c[idx("rack")] || "R-01",
+            status: c[idx("status")] === "Checked Out" ? "Checked Out" : "Available",
+            online_url: c[idx("online_url")] || ""
           });
-          c++;
         }
-        saveItems();
-        notify(`පොත් ${c}ක් එක් කරන ලදී.`);
+        if (!added.length) return showMsg("වලංගු පොත් පේළි හමු නොවීය.", false);
+        saveBooks([...books, ...added]);
+        onDistChange();
+        renderAdmin();
+        showMsg(`පොත් ${added.length} ක් එක් කරන ලදී.`, true);
         ev.target.value = "";
       };
-      fr.readAsText(f, "UTF-8");
-    }
-
-    function delItem(id) {
-      items = items.filter(x => x.id !== id);
-      saveItems();
-      notify("පොත ඉවත් කරන ලදී.");
-    }
-
-    function resetSeed() {
-      items = [...SEED];
-      saveItems();
-      notify("පෙරනිමි දත්ත සකසන ලදී.");
-    }
-
-    function renderAdmin() {
-      document.getElementById("stTotal").textContent = items.length;
-      document.getElementById("stLibs").textContent = new Set(items.map(x => x.library)).size;
-      document.getElementById("stOnline").textContent = items.filter(x => x.online_url && x.online_url.trim()).length;
-
-      document.getElementById("adminRows").innerHTML = items.map(b => `
-        <tr>
-          <td><strong>${esc(b.title)}</strong></td>
-          <td>${esc(b.author)}</td>
-          <td>${esc(subjLabel(b.subject_no))}</td>
-          <td>${esc(b.library)} (${esc(b.district)})</td>
-          <td>${b.online_url ? `<a href="${esc(b.online_url)}" target="_blank" rel="noopener">වෙබ් සබැඳිය ↗</a>` : "—"}</td>
-          <td>${b.status === "Available" ? "ලබා ගත හැක" : "බැහැර දී ඇත"}</td>
-          <td><button type="button" class="btn btn-del" onclick="delItem('${b.id}')">ඉවත්</button></td>
-        </tr>
-      `).join("");
+      reader.readAsText(file, "UTF-8");
     }
 
     function esc(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    init();
+    books = loadBooks();
+    initSelects();
+    renderAdmin();
   </script>
 </body>
 </html>
