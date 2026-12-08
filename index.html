@@ -403,9 +403,7 @@
       padding: 18px;
     }
 
-    .auth-box {
-      max-width: 420px;
-    }
+    .auth-box { max-width: 420px; }
 
     .modal-top {
       display: flex;
@@ -535,11 +533,11 @@
 
       <div id="onlineDirBox" class="online-panel" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ ඔන්ලයින් පුස්තකාල හා ඩිජිටල් එකතු (<span id="panelOnlineCount">0</span>)</strong>
+          <strong style="color:var(--primary-dark); font-size:1.05rem;">🌐 ශ්‍රී ලංකාවේ ඔන්ලයින් පුස්තකාල, මහජන OPAC සහ ඩිජිටල් එකතු (<span id="panelOnlineCount">0</span>)</strong>
           <button type="button" class="btn btn-light" onclick="toggleOnlineDirectory()">වසන්න ✕</button>
         </div>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
-          පොතේ නම, කතුවරයා හෝ පුස්තකාලයේ නම ඇතුළත් කර අදාළ පුස්තකාල වෙබ් අඩවියේ සෙවුම විවෘත කරන්න.
+          පොතේ නම, කතුවරයා හෝ මහජන පුස්තකාලයේ නම ඇතුළත් කර අදාළ ඔන්ලයින් නාමාවලිය විවෘත කරන්න.
         </p>
 
         <div class="online-search-bar">
@@ -549,9 +547,9 @@
 
         <div class="portal-tabs" id="portalCatTabs">
           <button type="button" class="ptab active" onclick="setPortalCat('all', this)">සියල්ල (<span id="cntAll">0</span>)</button>
-          <button type="button" class="ptab" onclick="setPortalCat('university', this)">🎓 විශ්වවිද්‍යාල පුස්තකාල (<span id="cntUni">0</span>)</button>
-          <button type="button" class="ptab" onclick="setPortalCat('public', this)">🏛️ ප්‍රාදේශීය සභා / මහජන පුස්තකාල (<span id="cntPub">0</span>)</button>
+          <button type="button" class="ptab" onclick="setPortalCat('public', this)">🏛️ මහජන හා පළාත් පුස්තකාල (<span id="cntPub">0</span>)</button>
           <button type="button" class="ptab" onclick="setPortalCat('digital', this)">💻 ජාතික හා ඩිජිටල් එකතු (<span id="cntDig">0</span>)</button>
+          <button type="button" class="ptab" onclick="setPortalCat('university', this)">🎓 විශ්වවිද්‍යාල පුස්තකාල (<span id="cntUni">0</span>)</button>
         </div>
 
         <div class="online-grid" id="onlinePortalGrid"></div>
@@ -893,12 +891,87 @@
     ];
 
     const ONLINE_PORTALS = [
+      // මහජන හා පළාත් පුස්තකාල (Public & Provincial Libraries)
+      {
+        id: "nvuc-public-25",
+        cat: "public",
+        badge: "මහජන පුස්තකාල 25 (Union OPAC)",
+        name: "ජාතික අතථ්‍ය ඒකාබද්ධ නාමාවලිය (NVUC – මහජන පුස්තකාල 25)",
+        desc: "අම්පාර, අම්බලන්ගොඩ, බදුල්ල, මඩකලපුව, බිබිල, දියතිලක, දෞල්ව, ගලේවෙල, හොරණ, හක්මන, හම්බන්තොට, කිරිමැටියාන, කුරුණෑගල, මන්නාරම, නොච්චියාගම, ඔපනායක, පොළොන්නරුව, පේදුරුතුඩුව, පුදුකුඩුඉරිප්පු, රුවන්වැල්ල, උප්පුවේලි, වඩ්ඩකච්චි, වෙංගලචෙඩ්ඩිකුලම්, වේයන්ගොඩ මහජන පුස්තකාල සහ ජාතික පුස්තකාලය ඇතුළත් ඒකාබද්ධ සෙවුම",
+        url: "https://unioncatalogue.dlp.gov.lk/"
+      },
+      {
+        id: "kandy-dsspl-opac",
+        cat: "public",
+        badge: "මහනුවර මහජන පුස්තකාලය (Koha OPAC)",
+        name: "ඩී.එස්. සේනානායක සමරු මහජන පුස්තකාලය – මහනුවර",
+        desc: "මහනුවර ඩී.එස්. සේනානායක මහජන පුස්තකාලය සහ ශාඛා පුස්තකාලවල පොත් සෙවීම හා වෙන් කිරීම",
+        url: "https://dsspl.elibssolutions.com/cgi-bin/koha/opac-library.pl"
+      },
+      {
+        id: "galewela-pl-opac",
+        cat: "public",
+        badge: "මාතලේ / මහජන පුස්තකාලය (OPAC)",
+        name: "ගලේවෙල මහජන පුස්තකාලයීය මාර්ගගත සූචිය",
+        desc: "ගලේවෙල ප්‍රාදේශීය සභා මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය",
+        url: "https://galewela.dlp.gov.lk/"
+      },
+      {
+        id: "diyathilaka-pl-opac",
+        cat: "public",
+        badge: "හඟුරන්කෙත / මහජන පුස්තකාලය (OPAC)",
+        name: "දියතිලක මහජන පුස්තකාලය – හඟුරන්කෙත",
+        desc: "දියතිලක මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය හා ඩිජිටල් සේවා",
+        url: "https://diyathilaka.dlp.gov.lk/"
+      },
+      {
+        id: "badulla-dlp",
+        cat: "public",
+        badge: "බදුල්ල මහජන පුස්තකාලය (OPAC)",
+        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය – බදුල්ල",
+        desc: "බදුල්ල සෙනරත් පරණවිතාන මහජන පුස්තකාලයේ ඔන්ලයින් පොත් නාමාවලිය",
+        url: "https://badulla.dlp.gov.lk/"
+      },
+      {
+        id: "uva-prov-lib",
+        cat: "public",
+        badge: "ඌව පළාත් පුස්තකාල",
+        name: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලය",
+        desc: "බදුල්ල (50) සහ මොණරාගල (38) දිස්ත්‍රික් පුස්තකාල ජාලයේ නිල වෙබ් අඩවිය",
+        url: "https://www.library.up.gov.lk/"
+      },
+      {
+        id: "cmb-pl",
+        cat: "public",
+        badge: "කොළඹ මහජන පුස්තකාලය",
+        name: "කොළඹ මහ නගර සභා මහජන පුස්තකාලය",
+        desc: "කොළඹ මහජන පුස්තකාලය සහ ශාඛා පුස්තකාල සේවා විස්තර",
+        url: "https://www.colombo.mc.gov.lk/public-library.php"
+      },
+      {
+        id: "kandy-mc-lib",
+        cat: "public",
+        badge: "මහනුවර මහ නගර සභාව",
+        name: "මහනුවර මහ නගර සභා පුස්තකාල අංශය",
+        desc: "මහනුවර මහජන පුස්තකාල සේවා, ළමා අංශය සහ ඩිජිටල් සම්පත්",
+        url: "https://kandy.mc.gov.lk/Department/Library"
+      },
+      {
+        id: "cp-lsb",
+        cat: "public",
+        badge: "මධ්‍යම පළාත් පුස්තකාල",
+        name: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලය – පොත් නාමාවලිය",
+        desc: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලයේ ඔන්ලයින් පොත් ලැයිස්තුව",
+        url: "http://libraryservicesboard.cp.gov.lk/?f=web-books"
+      },
+
+      // ජාතික හා ඩිජිටල් එකතු (National & Digital Collections)
       {
         id: "nlsl-diglib",
         cat: "digital",
         badge: "ජාතික ඩිජිටල් එකතුව",
         name: "ශ්‍රී ලංකා ජාතික ඩිජිටල් පුස්තකාලය (NDL)",
-        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඩිජිටල් ග්‍රන්ථ හා ලේඛන එකතුව",
+        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ ඩිජිටල් ග්‍රන්ථ, සඟරා සහ රාජ්‍ය ලේඛන",
         url: "https://diglib.natlib.lk/"
       },
       {
@@ -906,16 +979,8 @@
         cat: "digital",
         badge: "ජාතික පුස්තකාලය",
         name: "ශ්‍රී ලංකා ජාතික පුස්තකාලය (NLSL)",
-        desc: "ජාතික පුස්තකාල හා ප්‍රලේඛන සේවා මණ්ඩලයේ නිල ද්වාරය සහ නාමාවලි",
+        desc: "ජාතික පුස්තකාලයේ නාමාවලි, ඩිජිටල් එකතු සහ පර්යේෂණ සම්පත්",
         url: "https://www.natlib.lk/NLSL/"
-      },
-      {
-        id: "nvuc-dlp",
-        cat: "digital",
-        badge: "ඒකාබද්ධ නාමාවලිය",
-        name: "ජාතික අතථ්‍ය ඒකාබද්ධ නාමාවලිය (NVUC)",
-        desc: "ජාතික පුස්තකාලය ඇතුළු මහජන පුස්තකාල රැසක පොත් තත්ත්වය සෙවීම",
-        url: "https://unioncatalogue.dlp.gov.lk/"
       },
       {
         id: "nsf-opac",
@@ -942,44 +1007,22 @@
         url: "https://archives.gov.lk/our-catalogues"
       },
       {
-        id: "uva-prov-lib",
-        cat: "public",
-        badge: "ඌව පළාත",
-        name: "ඌව පළාත් පුස්තකාලය – බදුල්ල / මොණරාගල",
-        desc: "ඌව පළාත් පුස්තකාල සේවා මණ්ඩලයේ නිල වෙබ් අඩවිය",
-        url: "https://www.library.up.gov.lk/"
+        id: "tipitaka-lk-lib",
+        cat: "digital",
+        badge: "බෞද්ධ ඩිජිටල් පුස්තකාලය",
+        name: "Tipitaka.lk ඩිජිටල් පුස්තකාලය",
+        desc: "ත්‍රිපිටක, අට්ඨකථා සහ බෞද්ධ ග්‍රන්ථ ඩිජිටල් එකතුව",
+        url: "https://tipitaka.lk/library/"
       },
-      {
-        id: "badulla-dlp",
-        cat: "public",
-        badge: "බදුල්ල මහජන පුස්තකාලය",
-        name: "සෙනරත් පරණවිතාන මහජන පුස්තකාලය (OPAC)",
-        desc: "බදුල්ල සෙනරත් පරණවිතාන මහජන පුස්තකාලයේ ඔන්ලයින් නාමාවලිය",
-        url: "https://badulla.dlp.gov.lk/"
-      },
-      {
-        id: "cmb-pl",
-        cat: "public",
-        badge: "කොළඹ මහජන පුස්තකාලය",
-        name: "කොළඹ මහ නගර සභා මහජන පුස්තකාලය",
-        desc: "කොළඹ මහජන පුස්තකාල සේවා සහ විස්තර",
-        url: "https://www.colombo.mc.gov.lk/public-library.php"
-      },
-      {
-        id: "cp-lsb",
-        cat: "public",
-        badge: "මධ්‍යම පළාත",
-        name: "මධ්‍යම පළාත් පුස්තකාල සේවා මණ්ඩලය",
-        desc: "මධ්‍යම පළාත් පුස්තකාල පොත් නාමාවලිය",
-        url: "http://libraryservicesboard.cp.gov.lk/?f=web-books"
-      },
+
+      // විශ්වවිද්‍යාල හා අධ්‍යයන පුස්තකාල (University & Academic Libraries)
       {
         id: "uoc-lib",
         cat: "university",
         badge: "විශ්වවිද්‍යාල පුස්තකාලය",
         name: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
-        desc: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලයේ විවෘත ප්‍රවේශ නාමාවලිය",
-        url: "https://lib.cmb.ac.lk/search-1/"
+        desc: "කොළඹ විශ්වවිද්‍යාල පුස්තකාලයේ ඔන්ලයින් නාමාවලිය",
+        url: "https://lib.cmb.ac.lk/"
       },
       {
         id: "sjp-lib",
@@ -990,44 +1033,34 @@
         url: "https://lib.sjp.ac.lk/opac-search/"
       },
       {
-        id: "uom-lib",
+        id: "jfn-lib",
         cat: "university",
         badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "මොරටුව විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
-        desc: "මොරටුව විශ්වවිද්‍යාලයේ ඔන්ලයින් පොත් නාමාවලිය",
-        url: "http://www.opac.lib.mrt.ac.lk/"
+        name: "යාපනය විශ්වවිද්‍යාල පුස්තකාලය",
+        desc: "යාපනය විශ්වවිද්‍යාල පුස්තකාලය සහ ශ්‍රී ලාංකික දෙමළ අධ්‍යයන ඩිජිටල් එකතුව",
+        url: "https://lib.jfn.ac.lk/"
       },
       {
         id: "ousl-lib",
         cat: "university",
         badge: "විවෘත විශ්වවිද්‍යාලය",
         name: "ශ්‍රී ලංකා විවෘත විශ්වවිද්‍යාල පුස්තකාලය",
-        desc: "විවෘත විශ්වවිද්‍යාල පුස්තකාලය සහ ප්‍රාදේශීය මධ්‍යස්ථාන (බදුල්ල ඇතුළුව)",
+        desc: "විවෘත විශ්වවිද්‍යාල පුස්තකාලය සහ ප්‍රාදේශීය මධ්‍යස්ථාන",
         url: "https://lib.ou.ac.lk/"
       },
       {
-        id: "wyb-lib",
+        id: "niibs-opac",
         cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "වයඹ විශ්වවිද්‍යාල පුස්තකාලය",
-        desc: "වයඹ විශ්වවිද්‍යාල පුස්තකාල නාමාවලි සේවාව",
-        url: "https://libsys.wyb.ac.lk/services/library-catalogue/"
-      },
-      {
-        id: "eusl-lib",
-        cat: "university",
-        badge: "විශ්වවිද්‍යාල පුස්තකාලය",
-        name: "නැගෙනහිර විශ්වවිද්‍යාල පුස්තකාලය (OPAC)",
-        desc: "නැගෙනහිර විශ්වවිද්‍යාල පුස්තකාල ජාලයේ ඔන්ලයින් නාමාවලිය",
-        url: "http://www.opac.lib.esn.ac.lk/"
+        badge: "අධ්‍යයන පුස්තකාලය",
+        name: "නාගානන්ද ජාත්‍යන්තර බෞද්ධ අධ්‍යයන ආයතනය (NIIBS OPAC)",
+        desc: "NIIBS පුස්තකාලයේ Koha ඔන්ලයින් පොත් නාමාවලිය",
+        url: "https://opac.niibs.lk/"
       }
     ];
 
     const STORAGE_KEY = "poth_kawluduwa_books_v1";
     const USER_STATS_KEY = "poth_kawluduwa_user_stats_v1";
     const ADMIN_SESSION_KEY = "poth_kawluduwa_admin_unlocked_v1";
-
-    // SHA-256 hex digest for password "asitha1976722"
     const ADMIN_PASS_SHA256 = "e69b11ab04804a428b69103c39bf3b7a05d9cb44e85258d7a64d5650ae2f211c";
 
     let currentPortalCat = "all";
@@ -1036,10 +1069,203 @@
 
     function getTodayKey() {
       const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`; }  function loadUserStats() { const today = getTodayKey(); const nowIso = new Date().toLocaleString("si-LK"); let stats = { totalVisits: 0, todayDate: today, todayVisits: 0, firstVisit: nowIso, lastVisit: nowIso }; try { const raw = localStorage.getItem(USER_STATS_KEY); if (raw) { const parsed = JSON.parse(raw); stats = { ...stats, ...parsed }; } } catch (_) {}  if (stats.todayDate !== today) { stats.todayDate = today; stats.todayVisits = 0; } return stats; }  function saveUserStats(stats) { try { localStorage.setItem(USER_STATS_KEY, JSON.stringify(stats)); } catch (_) {} }  function recordUserVisit() { const stats = loadUserStats(); stats.totalVisits = (Number(stats.totalVisits) \vert{}\vert{} 0) + 1; stats.todayVisits = (Number(stats.todayVisits) \vert{}\vert{} 0) + 1; if (!stats.firstVisit) stats.firstVisit = new Date().toLocaleString("si-LK"); stats.lastVisit = new Date().toLocaleString("si-LK"); saveUserStats(stats); renderUserStats(stats); }  function resetUserStats() { const today = getTodayKey(); const nowIso = new Date().toLocaleString("si-LK"); const fresh = { totalVisits: 1, todayDate: today, todayVisits: 1, firstVisit: nowIso, lastVisit: nowIso }; saveUserStats(fresh); renderUserStats(fresh); }  function renderUserStats(stats = loadUserStats()) { document.getElementById("headerUserStats").textContent = `පරිශීලක පිවිසුම් (මෙම බ්‍රව්සරය): ${stats.totalVisits} · අද: ${stats.todayVisits}`; document.getElementById("stUsers").textContent = String(stats.totalVisits); document.getElementById("stTotalVisits").textContent = String(stats.totalVisits); document.getElementById("stTodayLabel").textContent = stats.todayDate; document.getElementById("stTodayVisits").textContent = String(stats.todayVisits); document.getElementById("stFirstVisit").textContent = stats.firstVisit \vert{}\vert{} "-"; document.getElementById("stLastVisit").textContent = stats.lastVisit \vert{}\vert{} "-"; }  async function sha256Hex(plainText) { if (window.crypto && window.crypto.subtle && window.TextEncoder) { const bytes = new TextEncoder().encode(plainText); const buf = await window.crypto.subtle.digest("SHA-256", bytes); return Array.from(new Uint8Array(buf)) .map(b => b.toString(16).padStart(2, "0")) .join(""); } // Fallback for non-secure contexts (e.g. plain file:// without subtle crypto) let h = 0x811c9dc5; for (let i = 0; i < plainText.length; i++) { h ^= plainText.charCodeAt(i); h = Math.imul(h, 0x01000193); } return "fb:" + (h >>> 0).toString(16); }  function isAdminUnlocked() { try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) { return false; } }  function setAdminUnlocked(unlocked) { try { if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "1"); else sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {} document.getElementById("btnAdmin").textContent = unlocked ? "ඇඩ්මින් දර්ශනය" : "🔒 ඇඩ්මින් දර්ශනය"; document.getElementById("btnLogoutAdmin").style.display = unlocked ? "inline-flex" : "none"; }  function openAdminLockModal(onSuccess = null) { pendingAdminAction = onSuccess; const modal = document.getElementById("adminLockModal"); const input = document.getElementById("adminPassInput"); const err = document.getElementById("authErrorMsg"); err.textContent = ""; err.className = "msg"; input.value = ""; input.type = "password"; document.getElementById("togglePassBtn").textContent = "පෙන්වන්න"; modal.classList.add("open"); setTimeout(() => input.focus(), 30); }  function closeAdminLockModal() { pendingAdminAction = null; document.getElementById("adminLockModal").classList.remove("open"); }  function toggleAdminPassVisibility() { const input = document.getElementById("adminPassInput"); const btn = document.getElementById("togglePassBtn"); const show = input.type === "password"; input.type = show ? "text" : "password"; btn.textContent = show ? "සඟවන්න" : "පෙන්වන්න"; }  async function submitAdminLogin(e) { e.preventDefault(); const input = document.getElementById("adminPassInput"); const err = document.getElementById("authErrorMsg"); const candidate = input.value;  const digest = await sha256Hex(candidate); const isValid = digest === ADMIN_PASS_SHA256 \vert{}\vert{} (digest.startsWith("fb:") && candidate === "asitha1976722");  if (!isValid) { err.textContent = "වැරදි මුරපදයකි. නැවත උත්සාහ කරන්න."; err.className = "msg show-err"; input.select(); return; }  setAdminUnlocked(true); const actionToRun = pendingAdminAction; closeAdminLockModal(); showAdminSectionDirectly(); if (typeof actionToRun === "function") actionToRun(); }  function logoutAdmin() { setAdminUnlocked(false); setView("reader"); }  function showAdminSectionDirectly() { document.getElementById("readerSection").style.display = "none"; document.getElementById("adminSection").style.display = "block"; document.getElementById("btnReader").classList.remove("active"); document.getElementById("btnAdmin").classList.add("active"); renderUserStats(); renderAdmin(); }  function buildSeedBooks() { const list = []; BADULLA_LIBS.forEach((item, idx) => { list.push({ id: "bad-" + (idx + 1), title: item.book, author: item.author, subject_no: item.subj, province: "ඌව පළාත", district: "බදුල්ල", library: item.name, rack: "R-" + String((idx \% 12) + 1).padStart(2, "0"), status: idx \% 7 === 0 ? "Checked Out" : "Available", online_url: item.url }); }); MONARAGALA_LIBS.forEach((item, idx) => { list.push({ id: "mon-" + (idx + 1), title: item.book, author: item.author, subject_no: item.subj, province: "ඌව පළාත", district: "මොණරාගල", library: item.name, rack: "M-" + String((idx \% 12) + 1).padStart(2, "0"), status: idx \% 8 === 0 ? "Checked Out" : "Available", online_url: item.url }); }); return list; }  function loadBooks() { try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed) && parsed.length > 0) return parsed; } } catch (_) {} const seed = buildSeedBooks(); saveBooks(seed); return seed; }  function saveBooks(books) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); } catch (_) {} }  let books = loadBooks();  function getSubjectName(no) { const n = Number(no); const found = SUBJECTS_69.find(s => s.no === n); return found ? `${found.no}. ${found.name}` : `${no || 69}. විවිධ`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function loadUserStats() {
+      const today = getTodayKey();
+      const nowIso = new Date().toLocaleString("si-LK");
+      let stats = { totalVisits: 0, todayDate: today, todayVisits: 0, firstVisit: nowIso, lastVisit: nowIso };
+      try {
+        const raw = localStorage.getItem(USER_STATS_KEY);
+        if (raw) stats = { ...stats, ...JSON.parse(raw) };
+      } catch (_) {}
+      if (stats.todayDate !== today) {
+        stats.todayDate = today;
+        stats.todayVisits = 0;
+      }
+      return stats;
+    }
+
+    function saveUserStats(stats) {
+      try { localStorage.setItem(USER_STATS_KEY, JSON.stringify(stats)); } catch (_) {}
+    }
+
+    function recordUserVisit() {
+      const stats = loadUserStats();
+      stats.totalVisits = (Number(stats.totalVisits) || 0) + 1;
+      stats.todayVisits = (Number(stats.todayVisits) || 0) + 1;
+      if (!stats.firstVisit) stats.firstVisit = new Date().toLocaleString("si-LK");
+      stats.lastVisit = new Date().toLocaleString("si-LK");
+      saveUserStats(stats);
+      renderUserStats(stats);
+    }
+
+    function resetUserStats() {
+      const today = getTodayKey();
+      const nowIso = new Date().toLocaleString("si-LK");
+      const fresh = { totalVisits: 1, todayDate: today, todayVisits: 1, firstVisit: nowIso, lastVisit: nowIso };
+      saveUserStats(fresh);
+      renderUserStats(fresh);
+    }
+
+    function renderUserStats(stats = loadUserStats()) {
+      document.getElementById("headerUserStats").textContent =
+        `පරිශීලක පිවිසුම් (මෙම බ්‍රව්සරය): ${stats.totalVisits} · අද: ${stats.todayVisits}`;
+      document.getElementById("stUsers").textContent = String(stats.totalVisits);
+      document.getElementById("stTotalVisits").textContent = String(stats.totalVisits);
+      document.getElementById("stTodayLabel").textContent = stats.todayDate;
+      document.getElementById("stTodayVisits").textContent = String(stats.todayVisits);
+      document.getElementById("stFirstVisit").textContent = stats.firstVisit || "-";
+      document.getElementById("stLastVisit").textContent = stats.lastVisit || "-";
+    }
+
+    async function sha256Hex(plainText) {
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        const bytes = new TextEncoder().encode(plainText);
+        const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < plainText.length; i++) {
+        h ^= plainText.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return "fb:" + (h >>> 0).toString(16);
+    }
+
+    function isAdminUnlocked() {
+      try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === "1"; } catch (_) { return false; }
+    }
+
+    function setAdminUnlocked(unlocked) {
+      try {
+        if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+        else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (_) {}
+      document.getElementById("btnAdmin").textContent = unlocked ? "ඇඩ්මින් දර්ශනය" : "🔒 ඇඩ්මින් දර්ශනය";
+      document.getElementById("btnLogoutAdmin").style.display = unlocked ? "inline-flex" : "none";
+    }
+
+    function openAdminLockModal(onSuccess = null) {
+      pendingAdminAction = onSuccess;
+      const modal = document.getElementById("adminLockModal");
+      const input = document.getElementById("adminPassInput");
+      const err = document.getElementById("authErrorMsg");
+      err.textContent = "";
+      err.className = "msg";
+      input.value = "";
+      input.type = "password";
+      document.getElementById("togglePassBtn").textContent = "පෙන්වන්න";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 30);
+    }
+
+    function closeAdminLockModal() {
+      pendingAdminAction = null;
+      document.getElementById("adminLockModal").classList.remove("open");
+    }
+
+    function toggleAdminPassVisibility() {
+      const input = document.getElementById("adminPassInput");
+      const btn = document.getElementById("togglePassBtn");
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "සඟවන්න" : "පෙන්වන්න";
+    }
+
+    async function submitAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById("adminPassInput");
+      const err = document.getElementById("authErrorMsg");
+      const candidate = input.value;
+      const digest = await sha256Hex(candidate);
+      const isValid = digest === ADMIN_PASS_SHA256 || (digest.startsWith("fb:") && candidate === "asitha1976722");
+
+      if (!isValid) {
+        err.textContent = "වැරදි මුරපදයකි. නැවත උත්සාහ කරන්න.";
+        err.className = "msg show-err";
+        input.select();
+        return;
+      }
+
+      setAdminUnlocked(true);
+      const actionToRun = pendingAdminAction;
+      closeAdminLockModal();
+      showAdminSectionDirectly();
+      if (typeof actionToRun === "function") actionToRun();
+    }
+
+    function logoutAdmin() {
+      setAdminUnlocked(false);
+      setView("reader");
+    }
+
+    function showAdminSectionDirectly() {
+      document.getElementById("readerSection").style.display = "none";
+      document.getElementById("adminSection").style.display = "block";
+      document.getElementById("btnReader").classList.remove("active");
+      document.getElementById("btnAdmin").classList.add("active");
+      renderUserStats();
+      renderAdmin();
+    }
+
+    function buildSeedBooks() {
+      const list = [];
+      BADULLA_LIBS.forEach((item, idx) => {
+        list.push({
+          id: "bad-" + (idx + 1),
+          title: item.book,
+          author: item.author,
+          subject_no: item.subj,
+          province: "ඌව පළාත",
+          district: "බදුල්ල",
+          library: item.name,
+          rack: "R-" + String((idx % 12) + 1).padStart(2, "0"),
+          status: idx % 7 === 0 ? "Checked Out" : "Available",
+          online_url: item.url
+        });
+      });
+      MONARAGALA_LIBS.forEach((item, idx) => {
+        list.push({
+          id: "mon-" + (idx + 1),
+          title: item.book,
+          author: item.author,
+          subject_no: item.subj,
+          province: "ඌව පළාත",
+          district: "මොණරාගල",
+          library: item.name,
+          rack: "M-" + String((idx % 12) + 1).padStart(2, "0"),
+          status: idx % 8 === 0 ? "Checked Out" : "Available",
+          online_url: item.url
+        });
+      });
+      return list;
+    }
+
+    function loadBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      const seed = buildSeedBooks();
+      saveBooks(seed);
+      return seed;
+    }
+
+    function saveBooks(books) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); } catch (_) {}
+    }
+
+    let books = loadBooks();
+
+    function getSubjectName(no) {
+      const n = Number(no);
+      const found = SUBJECTS_69.find(s => s.no === n);
+      return found ? `${found.no}. ${found.name}` : `${no || 69}. විවිධ`;
     }
 
     function populateSelects() {
@@ -1056,7 +1282,7 @@
       syncAdminDists();
 
       SUBJECTS_69.forEach(s => {
-        subjSel.add(new Option(`${s.no}.${s.name}`, String(s.no)));
+        subjSel.add(new Option(`${s.no}. ${s.name}`, String(s.no)));
       });
 
       setAdminUnlocked(isAdminUnlocked());
@@ -1177,7 +1403,13 @@
         if (stat === "Online" && !b.online_url) return false;
         if (stat && stat !== "Online" && b.status !== stat) return false;
         if (q) {
-          const hay = `${b.title \vert{}\vert{} ""} ${b.author || ""} ${b.library \vert{}\vert{} ""} ${b.district || ""} ${getSubjectName(b.subject_no)}`.toLowerCase(); if (!hay.includes(q)) return false; } return true; });  document.getElementById("countText").textContent = `හමු වූ පොත්: ${filtered.length}`;
+          const hay = `${b.title || ""} ${b.author || ""} ${b.library || ""} ${b.district || ""} ${getSubjectName(b.subject_no)}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("countText").textContent = `හමු වූ පොත්: ${filtered.length}`;
       const cardsEl = document.getElementById("bookCards");
 
       if (!filtered.length) {
@@ -1187,7 +1419,7 @@
 
       cardsEl.innerHTML = filtered.map(b => {
         const isAvail = b.status !== "Checked Out";
-        const waText = encodeURIComponent(`පොත් කවුළුව: "${b.title}" (${b.author}) — ${b.library},${b.district} පිළිබඳ විමසීමකි.`);
+        const waText = encodeURIComponent(`පොත් කවුළුව: "${b.title}" (${b.author}) — ${b.library}, ${b.district} පිළිබඳ විමසීමකි.`);
         return `
           <article class="book-item">
             <div>
@@ -1200,7 +1432,7 @@
               <div class="author-txt">කතුවරයා: ${escHtml(b.author)}</div>
               <div class="info-box">
                 <div><strong>පුස්තකාලය:</strong> ${escHtml(b.library)}</div>
-                <div><strong>දිස්ත්‍රික්කය / පළාත:</strong> ${escHtml(b.district)} ·${escHtml(b.province)}</div>
+                <div><strong>දිස්ත්‍රික්කය / පළාත:</strong> ${escHtml(b.district)} · ${escHtml(b.province)}</div>
                 <div><strong>රාක්කය:</strong> ${escHtml(b.rack || "-")}</div>
               </div>
             </div>
@@ -1240,7 +1472,53 @@
           const nearDist = gpsCoords.lat < 6.75 ? "මොණරාගල" : "බදුල්ල";
           document.getElementById("distSel").value = nearDist;
           onDistChange();
-          msg.textContent = `GPS: ${nearDist} දිස්ත්‍රික්කය තෝරා ගන්නා ලදී (${gpsCoords.lat.toFixed(2)}, ${gpsCoords.lon.toFixed(2)})`; updateResults(); }, () => { document.getElementById("provSel").value = "ඌව පළාත"; onProvChange(); msg.textContent = "GPS අවසර නොලැබුණි — ඌව පළාත තෝරා ඇත."; updateResults(); } ); }  function toggleDistrictListBox() { const box = document.getElementById("districtListBox"); box.style.display = box.style.display === "none" ? "block" : "none"; }  function toggleOnlineDirectory() { const box = document.getElementById("onlineDirBox"); box.style.display = box.style.display === "none" ? "block" : "none"; if (box.style.display === "block") renderOnlinePortals(); }  function setPortalCat(cat, btn) { currentPortalCat = cat; document.querySelectorAll("#portalCatTabs .ptab").forEach(b => b.classList.remove("active")); if (btn) btn.classList.add("active"); renderOnlinePortals(); }  function renderOnlineCounts() { const total = ONLINE_PORTALS.length; document.getElementById("btnOnlineCount").textContent = String(total); document.getElementById("panelOnlineCount").textContent = String(total); document.getElementById("cntAll").textContent = String(total); document.getElementById("cntUni").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "university").length); document.getElementById("cntPub").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "public").length); document.getElementById("cntDig").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "digital").length); }  function renderOnlinePortals() { const q = (document.getElementById("onlineQueryInput")?.value \vert{}\vert{} "").trim().toLowerCase(); const grid = document.getElementById("onlinePortalGrid"); const list = ONLINE_PORTALS.filter(p => { if (currentPortalCat !== "all" && p.cat !== currentPortalCat) return false; if (q) { const hay = `${p.name} ${p.badge}${p.desc}`.toLowerCase();
+          msg.textContent = `GPS: ${nearDist} දිස්ත්‍රික්කය තෝරා ගන්නා ලදී (${gpsCoords.lat.toFixed(2)}, ${gpsCoords.lon.toFixed(2)})`;
+          updateResults();
+        },
+        () => {
+          document.getElementById("provSel").value = "ඌව පළාත";
+          onProvChange();
+          msg.textContent = "GPS අවසර නොලැබුණි — ඌව පළාත තෝරා ඇත.";
+          updateResults();
+        }
+      );
+    }
+
+    function toggleDistrictListBox() {
+      const box = document.getElementById("districtListBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function toggleOnlineDirectory() {
+      const box = document.getElementById("onlineDirBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      if (box.style.display === "block") renderOnlinePortals();
+    }
+
+    function setPortalCat(cat, btn) {
+      currentPortalCat = cat;
+      document.querySelectorAll("#portalCatTabs .ptab").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderOnlinePortals();
+    }
+
+    function renderOnlineCounts() {
+      const total = ONLINE_PORTALS.length;
+      document.getElementById("btnOnlineCount").textContent = String(total);
+      document.getElementById("panelOnlineCount").textContent = String(total);
+      document.getElementById("cntAll").textContent = String(total);
+      document.getElementById("cntUni").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "university").length);
+      document.getElementById("cntPub").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "public").length);
+      document.getElementById("cntDig").textContent = String(ONLINE_PORTALS.filter(p => p.cat === "digital").length);
+    }
+
+    function renderOnlinePortals() {
+      const q = (document.getElementById("onlineQueryInput")?.value || "").trim().toLowerCase();
+      const grid = document.getElementById("onlinePortalGrid");
+      const list = ONLINE_PORTALS.filter(p => {
+        if (currentPortalCat !== "all" && p.cat !== currentPortalCat) return false;
+        if (q) {
+          const hay = `${p.name} ${p.badge} ${p.desc}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1459,4 +1737,22 @@
           <td>${escHtml(b.library)} (${escHtml(b.district)})</td>
           <td>${b.online_url ? `<a href="${escAttr(b.online_url)}" target="_blank" rel="noopener">සබැඳිය ↗</a>` : "-"}</td>
           <td>${b.status === "Checked Out" ? "බැහැර දී ඇත" : "ලබා ගත හැක"}</td>
-          <td><button type="button"
+          <td><button type="button" class="btn btn-del" onclick="deleteBook('${escJs(b.id)}')">මකන්න</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function escHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escAttr(s) {
+      return String(s ?? "").replace(/"/g, "&quot;");
+    }
+    function escJs(s) {
+      return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    populateSelects();
+  </script>
+</body>
+</html>
