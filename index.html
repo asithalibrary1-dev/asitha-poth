@@ -3,29 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>පොත් කවුළුව — ඌව පළාත් පුස්තකාල ජාලය</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <title>පොත් කවුළුව — පාඨක හා ඇඩ්මින් පද්ධතිය</title>
   <style>
     :root {
       --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --primary-light: #e6f0fa;
-      --accent: #0d9488;
+      --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-hover: #0a355c;
+      --accent: #16a34a;
       --border: #e2e8f0;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --success: #15803d;
-      --success-bg: #f0fdf4;
-      --shadow: 0 4px 18px rgba(15, 76, 129, 0.08);
-      --radius: 12px;
+      --danger: #dc2626;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --info-bg: #f0f9ff;
+      --info-border: #bae6fd;
     }
 
     * {
@@ -35,1160 +28,1215 @@
     }
 
     body {
-      font-family: 'Noto Sans Sinhala', sans-serif;
+      font-family: "Noto Sans Sinhala", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
     }
 
     header {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #ffffff;
-      padding: 1.25rem 1.5rem;
-      box-shadow: 0 2px 12px rgba(9, 50, 86, 0.2);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
 
     .brand h1 {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .brand p {
       font-size: 0.85rem;
-      opacity: 0.9;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .visitor-badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
+      opacity: 0.92;
     }
 
     .mode-switch {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.14);
       padding: 0.25rem;
-      border-radius: 10px;
-      gap: 0.25rem;
+      border-radius: 8px;
     }
 
     .mode-btn {
       border: none;
       background: transparent;
-      color: #e2e8f0;
+      color: #fff;
       padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
+      border-radius: 6px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: background 0.2s;
     }
 
     .mode-btn.active {
-      background: #ffffff;
-      color: var(--primary-dark);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    }
-
-    .mode-btn.locked::after {
-      content: " 🔒";
-      font-size: 0.78rem;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
     }
 
     main {
-      max-width: 1240px;
-      margin: 1.5rem auto 3rem;
-      padding: 0 1.25rem;
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-card {
-      background: var(--surface);
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.25rem;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-card .label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .stat-card .value {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.5rem;
-    }
-
-    .card h2 {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .search-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
     }
 
     .field label {
-      font-size: 0.84rem;
+      display: block;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--muted);
+      margin-bottom: 0.3rem;
     }
 
     .field input,
-    .field select {
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 0.62rem 0.78rem;
-      border: 1px solid #cbd5e1;
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: #ffffff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
       color: var(--text);
-      transition: border-color 0.2s;
     }
 
     .field input:focus,
-    .field select:focus {
-      outline: none;
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(15, 76, 129, 0.25);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-text {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     .btn {
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 0.62rem 1.15rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 0.5rem 0.9rem;
       border-radius: 8px;
-      border: 1px solid transparent;
       cursor: pointer;
+      font-size: 0.88rem;
+      font-family: inherit;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: all 0.18s ease;
+      gap: 0.35rem;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
     }
 
     .btn-primary {
       background: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--primary);
+      color: #fff;
       border-color: var(--primary);
     }
 
-    .btn-outline:hover {
-      background: var(--primary-light);
+    .btn-primary:hover {
+      background: var(--primary-hover);
     }
 
-    .btn-accent {
+    .btn-whatsapp {
       background: var(--accent);
-      color: #ffffff;
+      color: #fff;
+      border-color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
     }
 
-    .btn-accent:hover {
-      opacity: 0.92;
+    .btn-whatsapp:hover {
+      filter: brightness(0.95);
     }
 
-    .btn-danger-outline {
-      background: #ffffff;
-      color: var(--danger);
-      border-color: #fca5a5;
+    .empty-state {
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 12px;
+      color: #78350f;
     }
 
-    .btn-danger-outline:hover {
-      background: var(--danger-bg);
+    .empty-state.info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: #0c4a6e;
     }
 
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
+    .empty-state h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    .results-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .book-card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    th, td {
-      padding: 0.72rem 0.9rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-alt);
+    .book-title {
+      font-size: 1.02rem;
       font-weight: 700;
-      color: var(--primary-dark);
-      position: sticky;
-      top: 0;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
     }
 
-    tr:nth-child(even) td {
-      background: #fcfdfe;
+    .book-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
-    tr:hover td {
-      background: var(--primary-light);
+    .book-meta div {
+      margin-top: 0.15rem;
     }
 
     .badge {
       display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
       font-weight: 600;
-      background: var(--primary-light);
-      color: var(--primary-dark);
+      margin-top: 0.35rem;
     }
 
-    .badge-teal {
-      background: #ccfbf1;
-      color: #0f766e;
-    }
-
-    .alert {
-      padding: 0.8rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
-
-    .alert-info {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      border: 1px solid #bfdbfe;
-    }
-
-    .alert-success {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-
-    .alert-error {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
+    .card-actions {
       display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
     }
 
-    .modal {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 440px;
-      width: 100%;
-      padding: 1.5rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal h3 {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      margin-bottom: 0.4rem;
-    }
-
-    .modal p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 1rem;
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 1.25rem;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .tabs-bar {
-      display: flex;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border);
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
       margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      flex-wrap: wrap;
     }
 
-    .tab-btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
+    .stat-box {
+      background: #f8fafc;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
+      border-radius: 8px;
+      padding: 0.85rem;
     }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    .stat-num {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 2.2rem 1rem;
+    .stat-label {
+      font-size: 0.8rem;
       color: var(--muted);
-      font-size: 0.95rem;
     }
 
-    @media (max-width: 640px) {
-      .brand h1 {
-        font-size: 1.2rem;
-      }
-      .card {
-        padding: 1.1rem;
-      }
+    .note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>පොත් කවුළුව — ඌව පළාත් පුස්තකාල ජාලය</h1>
-        <p>පාඨක පොත් සෙවුම් කවුළුව සහ පරිපාලන (Admin) කළමනාකරණ පද්ධතිය</p>
-      </div>
-      <div class="header-controls">
-        <div class="visitor-badge" title="මුළු වෙබ් අඩවි නැරඹුම් ගණන">
-          <span>👁️ නැරඹුම්:</span>
-          <strong id="visitorCountDisplay">0</strong>
-        </div>
-        <div class="mode-switch" role="tablist" aria-label="Interface Mode">
-          <button id="readerTabBtn" class="mode-btn active" type="button" onclick="switchToReader()">
-            පාඨක කවුළුව
-          </button>
-          <button id="adminTabBtn" class="mode-btn locked" type="button" onclick="requestAdminAccess()">
-            ඇඩ්මින් කවුළුව
-          </button>
-        </div>
-      </div>
+    <div class="brand">
+      <h1>පොත් කවුළුව (Poth Kawuluwa)</h1>
+      <p>බදුල්ල සහ මොණරාගල දිස්ත්‍රික් පුස්තකාල සෙවුම් පද්ධතිය — සෙවුමක් හෝ පෙරහනක් තෝරා ගත් විට පමණක් ප්‍රතිඵල පෙන්වයි</p>
     </div>
+    <nav class="mode-switch" aria-label="Interface Mode">
+      <button type="button" id="btnReaderMode" class="mode-btn active">පාඨක දර්ශනය</button>
+      <button type="button" id="btnAdminMode" class="mode-btn">ඇඩ්මින් දර්ශනය</button>
+    </nav>
   </header>
 
   <main>
-    <section class="stats-grid" aria-label="Summary Statistics">
-      <div class="stat-card">
-        <div class="label">මොණරාගල දිස්ත්‍රික් පුස්තකාල</div>
-        <div class="value" id="statMonaragalaCount">38</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">බදුල්ල දිස්ත්‍රික් පුස්තකාල ලැයිස්තුව</div>
-        <div class="value" id="statBadullaCount">81</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">ලියාපදිංචි පොත් ප්‍රමාණය</div>
-        <div class="value" id="statBooksCount">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="label">වත්මන් කවුළුව</div>
-        <div class="value" id="statCurrentMode" style="font-size:1.15rem;">පාඨක කවුළුව</div>
-      </div>
-    </section>
-
-    <!-- READER PORTAL (PUBLIC) -->
+    <!-- READER VIEW -->
     <section id="readerView">
-      <div class="card">
-        <h2>
-          <span>📚 පාඨක කවුළුව — පොත් සෙවීම</span>
-          <span class="badge badge-teal" id="searchResultCount">පොත් 0 පෙන්වයි</span>
-        </h2>
-        <div class="alert alert-info">
-          පාඨකයින්ට පොතේ නම, කතුවරයා, ISBN/අංකය හෝ දිස්ත්‍රික්කය / පුස්තකාලය අනුව පහසුවෙන් පොත් සෙවිය හැක.
-        </div>
-
+      <div class="panel">
         <div class="search-grid">
           <div class="field">
-            <label for="searchTitle">පොතේ නම</label>
-            <input type="text" id="searchTitle" placeholder="උදා: මඩොල් දූව..." oninput="renderReaderResults()" />
+            <label for="searchInput">පොතේ නම / කතුවරයා / ISBN (අවම අකුරු 2)</label>
+            <input type="text" id="searchInput" placeholder="උදා: මඩොල් දූව, මාර්ටින් වික්‍රමසිංහ..." autocomplete="off" />
           </div>
           <div class="field">
-            <label for="searchAuthor">කතුවරයා</label>
-            <input type="text" id="searchAuthor" placeholder="කතුවරයාගේ නම..." oninput="renderReaderResults()" />
-          </div>
-          <div class="field">
-            <label for="searchDistrict">දිස්ත්‍රික්කය</label>
-            <select id="searchDistrict" onchange="populateLibraryDropdown('searchDistrict', 'searchLibrary'); renderReaderResults();">
-              <option value="">සියලු දිස්ත්‍රික්ක</option>
-              <option value="මොණරාගල දිස්ත්‍රික්කය">මොණරාගල දිස්ත්‍රික්කය (38)</option>
-              <option value="බදුල්ල දිස්ත්‍රික්කය">බදුල්ල දිස්ත්‍රික්කය (81)</option>
+            <label for="districtSelect">දිස්ත්‍රික්කය</label>
+            <select id="districtSelect">
+              <option value="">-- සියලුම දිස්ත්‍රික්ක --</option>
             </select>
           </div>
           <div class="field">
-            <label for="searchLibrary">පුස්තකාලය</label>
-            <select id="searchLibrary" onchange="renderReaderResults()">
-              <option value="">සියලු පුස්තකාල</option>
+            <label for="librarySelect">පුස්තකාලය</label>
+            <select id="librarySelect">
+              <option value="">-- සියලුම පුස්තකාල --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="categorySelect">විෂය කාණ්ඩය</label>
+            <select id="categorySelect">
+              <option value="">-- සියලුම විෂයයන් --</option>
             </select>
           </div>
         </div>
 
-        <div class="actions-row">
-          <button type="button" class="btn btn-primary" onclick="renderReaderResults()">🔍 සොයන්න</button>
-          <button type="button" class="btn btn-outline" onclick="resetReaderFilters()">↺ පෙරහන් යළි සකසන්න</button>
+        <div class="toolbar">
+          <div id="statusText" class="status-text">සෙවුමක් හෝ පෙරහනක් තෝරා ගන්න.</div>
+          <div>
+            <button type="button" id="resetFiltersBtn" class="btn">පිරිසිදු කරන්න (Reset)</button>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <h2><span>පොත් ප්‍රතිඵල</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>පොතේ නම</th>
-                <th>කතුවරයා</th>
-                <th>දිස්ත්‍රික්කය</th>
-                <th>පුස්තකාලය</th>
-                <th>විෂය / කේතය</th>
-                <th>තත්ත්වය</th>
-              </tr>
-            </thead>
-            <tbody id="readerBooksTbody"></tbody>
-          </table>
-        </div>
-        <div id="readerEmptyState" class="empty-state hidden">
-          සෙවුම් නිර්ණායක වලට ගැළපෙන පොත් හමු නොවීය. ඇඩ්මින් කවුළුව හරහා Excel/CSV ගොනුවක් උඩුගත කර පොත් ලැයිස්තුව එක් කළ හැක.
-        </div>
+      <div id="resultsContainer"></div>
+      <div id="loadMoreWrap" class="load-more-wrap hidden">
+        <button type="button" id="loadMoreBtn" class="btn btn-primary">තවත් ප්‍රතිඵල පෙන්වන්න</button>
       </div>
     </section>
 
-    <!-- ADMIN PORTAL (RESTRICTED TO OWNER ONLY) -->
+    <!-- ADMIN VIEW -->
     <section id="adminView" class="hidden">
-      <div class="card">
-        <h2>
-          <span>🔐 ඇඩ්මින් කවුළුව (පරිපාලකට පමණි)</span>
-          <div class="actions-row">
-            <button type="button" class="btn btn-outline" onclick="openPinSettingsModal()">🔑 මුරකේතය (PIN) වෙනස් කරන්න</button>
-            <button type="button" class="btn btn-danger-outline" onclick="lockAdminSession()">🚪 ඇඩ්මින් කවුළුව අගුළු දමන්න</button>
+      <div class="panel">
+        <h2 style="font-size: 1.1rem; margin-bottom: 0.75rem;">ඇඩ්මින් දත්ත කළමනාකරණය (CSV / JSON)</h2>
+        <div class="admin-stats">
+          <div class="stat-box">
+            <div id="statTotalBooks" class="stat-num">0</div>
+            <div class="stat-label">දත්ත ගබඩාවේ මුළු පොත් සංඛ්‍යාව</div>
           </div>
-        </h2>
-        <div class="alert alert-success">
-          ඇඩ්මින් කවුළුව ඔබට පමණක් විවෘත කර ඇත. මෙතැනින් Excel / CSV පොත් ලැයිස්තු උඩුගත කිරීම, පොත් එකතු කිරීම/මකා දැමීම සහ පුස්තකාල නාමාවලි පරීක්ෂා කිරීම කළ හැක.
-        </div>
-
-        <div class="tabs-bar">
-          <button type="button" class="tab-btn active" id="adminTabUpload" onclick="switchAdminSubTab('upload')">
-            📤 Excel / CSV උඩුගත කිරීම
-          </button>
-          <button type="button" class="tab-btn" id="adminTabBooks" onclick="switchAdminSubTab('books')">
-            📖 පොත් ලැයිස්තුව කළමනාකරණය
-          </button>
-          <button type="button" class="tab-btn" id="adminTabLibraries" onclick="switchAdminSubTab('libraries')">
-            🏛️ පුස්තකාල ලැයිස්තු (මොණරාගල 38 & බදුල්ල 81)
-          </button>
-        </div>
-
-        <!-- SUBTAB 1: EXCEL / CSV UPLOAD -->
-        <div id="adminSubTabUpload">
-          <div class="search-grid">
-            <div class="field">
-              <label for="uploadDefaultDistrict">පෙරනිමි දිස්ත්‍රික්කය (ගොනුවේ දිස්ත්‍රික්ක තීරුවක් නොමැති නම්)</label>
-              <select id="uploadDefaultDistrict" onchange="populateLibraryDropdown('uploadDefaultDistrict', 'uploadDefaultLibrary')">
-                <option value="මොණරාගල දිස්ත්‍රික්කය">මොණරාගල දිස්ත්‍රික්කය</option>
-                <option value="බදුල්ල දිස්ත්‍රික්කය">බදුල්ල දිස්ත්‍රික්කය</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="uploadDefaultLibrary">පෙරනිමි පුස්තකාලය (ගොනුවේ පුස්තකාල තීරුවක් නොමැති නම්)</label>
-              <select id="uploadDefaultLibrary"></select>
-            </div>
-            <div class="field">
-              <label for="excelCsvFileInput">Excel (.xlsx, .xls) හෝ CSV (.csv) ගොනුව තෝරන්න</label>
-              <input type="file" id="excelCsvFileInput" accept=".xlsx,.xls,.csv" />
-            </div>
+          <div class="stat-box">
+            <div id="statTotalLibraries" class="stat-num">0</div>
+            <div class="stat-label">ලියාපදිංචි පුස්තකාල ගණන (බදුල්ල / මොණරාගල)</div>
           </div>
-
-          <div class="actions-row" style="margin-bottom: 1rem;">
-            <button type="button" class="btn btn-accent" onclick="handleFileUpload()">⬆️ පොත් ලැයිස්තුව උඩුගත කරන්න</button>
-            <button type="button" class="btn btn-outline" onclick="downloadSampleCsv()">⬇️ ආදර්ශ CSV ගොනුව බාගන්න</button>
-            <button type="button" class="btn btn-outline" onclick="exportCurrentBooksCsv()">💾 වත්මන් පොත් CSV ලෙස සුරකින්න</button>
-          </div>
-
-          <div id="uploadStatusBox"></div>
-
-          <div class="alert alert-info" style="margin-top: 0.75rem;">
-            <strong>සහාය දක්වන තීරු නම් (Columns):</strong> <code>title</code> / <code>පොතේ නම</code> / <code>Book Name</code>, <code>author</code> / <code>කතුවරයා</code> / <code>Author</code>, <code>district</code> / <code>දිස්ත්‍රික්කය</code>, <code>library</code> / <code>පුස්තකාලය</code>, <code>subject</code> / <code>විෂය</code> / <code>code</code>, <code>status</code> / <code>තත්ත්වය</code>.
+          <div class="stat-box">
+            <div id="statShownBooks" class="stat-num">0</div>
+            <div class="stat-label">දැනට පෙන්වන ප්‍රතිඵල</div>
           </div>
         </div>
 
-        <!-- SUBTAB 2: MANAGE BOOKS -->
-        <div id="adminSubTabBooks" class="hidden">
-          <form id="manualBookForm" onsubmit="addManualBook(event)" class="search-grid" style="margin-bottom: 1rem;">
-            <div class="field">
-              <label for="manualTitle">පොතේ නම *</label>
-              <input type="text" id="manualTitle" required placeholder="පොතේ නම ඇතුළත් කරන්න" />
-            </div>
-            <div class="field">
-              <label for="manualAuthor">කතුවරයා *</label>
-              <input type="text" id="manualAuthor" required placeholder="කතුවරයාගේ නම" />
-            </div>
-            <div class="field">
-              <label for="manualDistrict">දිස්ත්‍රික්කය *</label>
-              <select id="manualDistrict" onchange="populateLibraryDropdown('manualDistrict', 'manualLibrary')">
-                <option value="මොණරාගල දිස්ත්‍රික්කය">මොණරාගල දිස්ත්‍රික්කය</option>
-                <option value="බදුල්ල දිස්ත්‍රික්කය">බදුල්ල දිස්ත්‍රික්කය</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="manualLibrary">පුස්තකාලය *</label>
-              <select id="manualLibrary"></select>
-            </div>
-            <div class="field">
-              <label for="manualSubject">විෂය / කේතය</label>
-              <input type="text" id="manualSubject" placeholder="උදා: නවකතා / 891.48" />
-            </div>
-            <div class="field">
-              <label for="manualStatus">තත්ත්වය</label>
-              <select id="manualStatus">
-                <option value="ලබාගත හැක">ලබාගත හැක</option>
-                <option value="නිකුත් කර ඇත">නිකුත් කර ඇත</option>
-              </select>
-            </div>
-            <div class="field" style="justify-content: flex-end;">
-              <button type="submit" class="btn btn-primary">➕ පොත එක් කරන්න</button>
-            </div>
-          </form>
-
-          <div class="actions-row" style="margin-bottom: 1rem;">
-            <button type="button" class="btn btn-danger-outline" onclick="clearAllBooks()">🗑️ සියලු පොත් මකා දමන්න</button>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>පොතේ නම</th>
-                  <th>කතුවරයා</th>
-                  <th>දිස්ත්‍රික්කය</th>
-                  <th>පුස්තකාලය</th>
-                  <th>විෂය / කේතය</th>
-                  <th>තත්ත්වය</th>
-                  <th>ක්‍රියා</th>
-                </tr>
-              </thead>
-              <tbody id="adminBooksTbody"></tbody>
-            </table>
-          </div>
+        <div class="field" style="margin-bottom: 0.75rem;">
+          <label for="csvFileInput">CSV ගොනුවක් උඩුගත කරන්න (Columns: title, author, district, library, category, isbn, whatsapp)</label>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+          <p class="note">සටහන: සියලුම පොත් ලැයිස්තුව පාඨක පිටුවේ පෙරනිමියෙන් නොපෙන්වයි. සෙවුමක් හෝ පෙරහනක් යෙදූ විට පමණක් ප්‍රතිඵල දිස්වේ. බදුල්ල (50) සහ මොණරාගල (38) පුස්තකාල ලැයිස්තුව සැමවිටම පුස්තකාල පෙරහනේ ඇතුළත් වේ.</p>
+          <div id="adminError" class="error-msg"></div>
         </div>
 
-        <!-- SUBTAB 3: LIBRARIES DIRECTORY -->
-        <div id="adminSubTabLibraries" class="hidden">
-          <div class="search-grid" style="margin-bottom: 1rem;">
-            <div class="field">
-              <label for="dirDistrictFilter">දිස්ත්‍රික්කය තෝරන්න</label>
-              <select id="dirDistrictFilter" onchange="renderDirectoryTable()">
-                <option value="ALL">සියල්ල (මොණරාගල 38 + බදුල්ල 81 = 119)</option>
-                <option value="මොණරාගල දිස්ත්‍රික්කය">මොණරාගල දිස්ත්‍රික්කය (38)</option>
-                <option value="බදුල්ල දිස්ත්‍රික්කය">බදුල්ල දිස්ත්‍රික්කය (81)</option>
-              </select>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>අනු අංකය</th>
-                  <th>දිස්ත්‍රික්කය</th>
-                  <th>පුස්තකාලයේ නම</th>
-                </tr>
-              </thead>
-              <tbody id="directoryTbody"></tbody>
-            </table>
-          </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button type="button" id="loadSampleBtn" class="btn btn-primary">ආදර්ශ දත්ත පූරණය කරන්න</button>
+          <button type="button" id="exportCsvBtn" class="btn">දත්ත CSV ලෙස බාගත කරන්න</button>
+          <button type="button" id="clearDataBtn" class="btn">පොත් දත්ත හිස් කරන්න</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ADMIN PIN LOGIN MODAL -->
-  <div id="adminPinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
-    <div class="modal">
-      <h3 id="pinModalTitle">🔐 ඇඩ්මින් කවුළුවට පිවිසීම</h3>
-      <p>ඇඩ්මින් කවුළුව විවෘත කළ හැක්කේ ඔබට පමණි. කරුණාකර පරිපාලක මුරකේතය (PIN) ඇතුළත් කරන්න.</p>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label for="adminPinInput">මුරකේතය (PIN)</label>
-        <input type="password" id="adminPinInput" placeholder="PIN ඇතුළත් කරන්න" onkeydown="if(event.key==='Enter') verifyAdminPin();" />
-      </div>
-      <div id="pinErrorMsg" class="alert alert-error hidden">වැරදි මුරකේතයකි. නැවත උත්සාහ කරන්න.</div>
-      <div class="actions-row" style="justify-content: flex-end; margin-top: 1rem;">
-        <button type="button" class="btn btn-outline" onclick="closeAdminPinModal()">අවලංගු කරන්න</button>
-        <button type="button" class="btn btn-primary" onclick="verifyAdminPin()">ඇතුළු වන්න</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CHANGE PIN MODAL -->
-  <div id="changePinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changePinTitle">
-    <div class="modal">
-      <h3 id="changePinTitle">🔑 ඇඩ්මින් මුරකේතය (PIN) වෙනස් කිරීම</h3>
-      <p>ඔබගේ නව පරිපාලක මුරකේතය ඇතුළත් කරන්න (අවම අක්ෂර 4ක්).</p>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label for="newAdminPinInput">නව මුරකේතය (PIN)</label>
-        <input type="password" id="newAdminPinInput" placeholder="නව PIN ඇතුළත් කරන්න" />
-      </div>
-      <div id="newPinFeedback" class="alert alert-error hidden"></div>
-      <div class="actions-row" style="justify-content: flex-end; margin-top: 1rem;">
-        <button type="button" class="btn btn-outline" onclick="closePinSettingsModal()">වසන්න</button>
-        <button type="button" class="btn btn-primary" onclick="saveNewAdminPin()">සුරකින්න</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const LIBRARIES_DATA = {
-      "මොණරාගල දිස්ත්‍රික්කය": ["දිස්ත්‍රික් පුස්තකාලය මොනරාගල", "බඩල්කුඹුර මහජන පුස්තකාලය", "පුන්සිසිගම මහජන පුස්තකාලය", "මියනකදුර මහජන පුස්තකාලය", "කිරමනාගොඩ මහජන පුස්තකාලය", "හිගුරුකඩුව මහජන පුස්තකාලය", "මඩුකොටන්අරාව මහජන පුස්තකාලය", "ඉගිණියාගල මහජන පුස්තකාලය", "මාරිඅරාව මහජන පුස්තකාලය", "දඹගල්ල මහජන පුස්තකාලය", "ඔබ්බේගොඩ මහජන පුස්තකාලය", "බදුලුවෙල මහජන පුස්තකාලය", "ඇතිලිවැව මහජන පුස්තකාලය", "ආනපල්ලම මහජන පුස්තකාලය", "වැල්ලවාය මහජන පුස්තකාලය", "සියඹලාගුණේ මහජන පුස්තකාලය", "තෙළුල්ල මහජන පුස්තකාලය", "සියඹලාණ්ඩුව මහජන පුස්තකාලය", "දොඹගහවෙල මහජන පුස්තකාලය", "ඇතිමලේ මහජන පුස්තකාලය", "කොටියාගල මහජන පුස්තකාලය", "තණමල්විල මහජන පුස්තකාලය", "සෙවනගල මහජන පුස්තකාලය", "හම්බේගමුව මහජන පුස්තකාලය", "කලවැල්ගල මහජන පුස්තකාලය", "කතරගම මහජන පුස්තකාලය", "මොණරාගල මහජන පුස්තකාලය", "කුඹුක්කන මහජන පුස්තකාලය", "වැලියාය මහජන පුස්තකාලය", "ගුණසේකර මහජන පුස්තකාලය", "නන්නපුරාව මහජන පුස්තකාලය", "අමුණේකදුර මහජන පුස්තකාලය", "බුත්තල මහජන පුස්තකාලය", "පැල්වත්ත මහජන පුස්තකාලය", "ඔක්කම්පිටිය මහජන පුස්තකාලය", "බිබිල මහජන පුස්තකාලය", "කොටගම මහජන පුස්තකාලය", "නාගල මහජන පුස්තකාලය"],
-      "බදුල්ල දිස්ත්‍රික්කය": ["ඌව පළාත් පුස්තකාලය", "ඇල්ල මහජන පුස්තකාලය", "රංහවඩිගම මහජන පුස්තකාලය", "අඹගස්දෝව මහජන පුස්තකාලය", "මස්පන්න මහජන පුස්තකාලය", "තැන්නපංගුව මහජන පුස්තකාලය", "උණගොල්ල මහජන පුස්තකාලය", "කන්දකැටිය මහජන පුස්තකාලය", "ගලඋඩ මහජන පුස්තකාලය", "නාරංගල මහජන පුස්තකාලය", "බණ්ඩාරවෙල මහ නගරසභා මහජන පුස්තකාලය", "බණ්ඩාරවෙල ප්‍රාදේශීය සභා පුස්තකාලය", "බණ්ඩාරවෙල හීල්ඔය පුස්තකාලය", "සෙනරත් පරණවිතාන පුස්තකාලය", "බදුල්ල මහජන පුස්තකාලය", "මීගහකිවුල මහජන පුස්තකාලය", "කලුගහකදුර මහජන පුස්තකාලය", "පිටමාරුව මහජන පුස්තකාලය", "ලුණුගල මහජන පුස්තකාලය", "මැටිගහතැන්න මහජන පුස්තකාලය", "තැන්නකුඹුර මහජන පුස්තකාලය", "වැලිමඩ මහජන පුස්තකාලය", "කැප්පෙටිපොල මහජන පුස්තකාලය", "බොරලන්ද මහජන පුස්තකාලය", "කුට්ටියගොල්ල මහජන පුස්තකාලය", "සොරණාතොට මහජන පුස්තකාලය", "දියතලාව මහජන පුස්තකාලය", "හපුතලේ මහජන පුස්තකාලය", "ප්‍රාදේශීය සභා පුස්තකාලය හල්දුම්මුල්ල", "කොස්ලන්ද මහජන පුස්තකාලය", "නිකපොත කොස්ලන්ද මහජන පුස්තකාලය", "පස්සර මහජන පුස්තකාලය", "10 කණුව මහජන පුස්තකාලය", "බිබිලේගම මහජන පුස්තකාලය", "මැදවෙලගම මහජන පුස්තකාලය", "මාවුස්සාගොල්ල මහජන පුස්තකාලය", "කහටරුප්ප මහජන පුස්තකාලය", "උඩුවර මහජන පුස්තකාලය", "හාලිඇල මහජන පුස්තකාලය", "ඇටම්පිටිය මහජන පුස්තකාලය", "කැටවල මහජන පුස්තකාලය", "ඉඹුල්ගොඩ මහජන පුස්තකාලය", "ස්ප්‍රීංවැලි මහජන පුස්තකාලය", "මහියංගනය මහජන පුස්තකාලය", "රිදීමාලියද්ද මහජන පුස්තකාලය", "අදාඋල්පත මහජන පුස්තකාලය", "පූනාගල මහජන පුස්තකාලය", "කන්දෙකැටිය මහජන පුස්තකාලය", "හල්පේ මහජන පුස්තකාලය", "මහියංගන දිස්ත්‍රික් පුස්තකාලය", "බදුල්ල දිස්ත්‍රික්කය", "සෙනරත් පරණවිතාන මහජන පුස්තකාලය – බදුල්ල", "හපුතලේ මහජන පුස්තකාලය", "බණ්ඩාරවෙල මහජන පුස්තකාලය", "බදුල්ල ප්‍රාදේශීය සභා මහජන පුස්තකාලය", "බණ්ඩාරවෙල ප්‍රාදේශීය සභා මහජන පුස්තකාලය", "සී. ඩබ්ලිව්. ඩබ්ලිව්. කන්නන්ගර මහජන පුස්තකාලය – ඇටම්පිටිය", "ඉඹුල්ගොඩ මහජන පුස්තකාලය", "කැටවල මහජන පුස්තකාලය", "ශ්‍රීමත් ජයතිලක මහජන පුස්තකාලය – හාලිඇල", "එස්. බී. ඒකනායක මහජන පුස්තකාලය – උඩුවර", "කන්දකැටිය මහජන පුස්තකාලය", "උණගොල්ල මහජන පුස්තකාලය", "ගලඋඩ මහජන පුස්තකාලය", "තැන්නපංගුව මහජන පුස්තකාලය", "ඇල්ල මහජන පුස්තකාලය", "දියතලාව මහජන පුස්තකාලය", "පස්සර මහජන පුස්තකාලය", "මාවුස්සාගොල්ල මහජන පුස්තකාලය", "මැටිගහතැන්න මහජන පුස්තකාලය", "රිදීමාලියද්ද මහජන පුස්තකාලය", "මීගහකිවුල මහජන පුස්තකාලය", "අඹගස්දෝව මහජන පුස්තකාලය", "පන්නලවෙල මහජන පුස්තකාලය", "මස්පන්න මහජන පුස්තකාලය", "වැලිමඩ මහජන පුස්තකාලය", "හල්දුම්මුල්ල මහජන පුස්තකාලය", "සොරණාතොට මහජන පුස්තකාලය", "කුට්ටියගොල්ල මහජන පුස්තකාලය", "මහියංගනය මහජන පුස්තකාලය", "ලුණුගල මහජන පුස්තකාලය"]
-    };
+    const MIN_SEARCH_CHARS = 2;
+    const PAGE_SIZE = 50;
+    const STORAGE_KEY = "poth_kawuluwa_books_uva_v1";
 
-    const STORAGE_KEYS = {
-      BOOKS: "poth_kawlawa_books_v1",
-      VISITORS: "poth_kawlawa_visitors_v1",
-      ADMIN_PIN: "poth_kawlawa_admin_pin_v1",
-      ADMIN_AUTH: "poth_kawlawa_admin_unlocked_session_v1"
-    };
-
-    const DEFAULT_PIN = "2026";
-
-    let books = [];
-    let isAdminUnlocked = false;
-
-    function getAdminPin() {
-      return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_PIN;
-    }
-
-    function initVisitorCounter() {
-      let count = parseInt(localStorage.getItem(STORAGE_KEYS.VISITORS) || "0", 10);
-      if (isNaN(count)) count = 0;
-      count += 1;
-      localStorage.setItem(STORAGE_KEYS.VISITORS, String(count));
-      document.getElementById("visitorCountDisplay").textContent = count.toLocaleString();
-    }
-
-    function loadBooks() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.BOOKS);
-        books = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(books)) books = [];
-      } catch (e) {
-        books = [];
+    // Badulla District (50) + Monaragala District (38) = 88 Libraries
+    const LIBRARIES_LIST = [
+      {
+            "name": "ඌව පළාත් පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ඇල්ල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "රංහවඩිගම මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "අඹගස්දෝව මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මස්පන්න මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "තැන්නපංගුව මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "උණගොල්ල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කන්දකැටිය මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ගලඋඩ මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "නාරංගල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බණ්ඩාරවෙල මහ නගරසභා මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බණ්ඩාරවෙල ප්‍රාදේශීය සභා පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බණ්ඩාරවෙල හීල්ඔය පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "සෙනරත් පරණවිතාන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බදුල්ල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මීගහකිවුල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කලුගහකදුර මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "පිටමාරුව මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ලුණුගල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මැටිගහතැන්න මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "තැන්නකුඹුර මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "වැලිමඩ මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කැප්පෙටිපොල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බොරලන්ද මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කුට්ටියගොල්ල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "සොරණාතොට මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "දියතලාව මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "හපුතලේ මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ප්‍රාදේශීය සභා පුස්තකාලය හල්දුම්මුල්ල",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කොස්ලන්ද මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "නිකපොත කොස්ලන්ද මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "පස්සර මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "10 කණුව මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "බිබිලේගම මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මැදවෙලගම මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මාවුස්සාගොල්ල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කහටරුප්ප මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "උඩුවර මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "හාලිඇල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ඇටම්පිටිය මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කැටවල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ඉඹුල්ගොඩ මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "ස්ප්‍රීංවැලි මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මහියංගනය මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "රිදීමාලියද්ද මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "අදාඋල්පත මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "පූනාගල මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "කන්දෙකැටිය මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "හල්පේ මහජන පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "මහියංගන දිස්ත්‍රික් පුස්තකාලය",
+            "district": "බදුල්ල"
+      },
+      {
+            "name": "දිස්ත්‍රික් පුස්තකාලය මොනරාගල",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "බඩල්කුඹුර මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "පුන්සිසිගම මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "මියනකදුර මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කිරමනාගොඩ මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "හිගුරුකඩුව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "මඩුකොටන්අරාව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ඉගිණියාගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "මාරිඅරාව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "දඹගල්ල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ඔබ්බේගොඩ මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "බදුලුවෙල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ඇතිලිවැව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ආනපල්ලම මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "වැල්ලවාය මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "සියඹලාගුණේ මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "තෙළුල්ල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "සියඹලාණ්ඩුව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "දොඹගහවෙල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ඇතිමලේ මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කොටියාගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "තණමල්විල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "සෙවනගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "හම්බේගමුව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කලවැල්ගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කතරගම මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "මොණරාගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කුඹුක්කන මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "වැලියාය මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ගුණසේකර මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "නන්නපුරාව මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "අමුණේකදුර මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "බුත්තල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "පැල්වත්ත මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "ඔක්කම්පිටිය මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "බිබිල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "කොටගම මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
+      },
+      {
+            "name": "නාගල මහජන පුස්තකාලය",
+            "district": "මොණරාගල"
       }
-      updateBookCountStat();
-    }
+];
 
-    function saveBooks() {
-      localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(books));
-      updateBookCountStat();
-    }
-
-    function updateBookCountStat() {
-      document.getElementById("statBooksCount").textContent = books.length.toLocaleString();
-    }
-
-    function populateLibraryDropdown(districtSelectId, librarySelectId, includeAllOption = false) {
-      const districtVal = document.getElementById(districtSelectId).value;
-      const libSelect = document.getElementById(librarySelectId);
-      const currentVal = libSelect.value;
-
-      libSelect.innerHTML = "";
-      if (includeAllOption || !districtVal) {
-        const allOpt = document.createElement("option");
-        allOpt.value = "";
-        allOpt.textContent = "සියලු පුස්තකාල";
-        libSelect.appendChild(allOpt);
+    const SAMPLE_BOOKS = [
+      {
+        title: "මඩොල් දූව",
+        author: "මාර්ටින් වික්‍රමසිංහ",
+        district: "බදුල්ල",
+        library: "ඌව පළාත් පුස්තකාලය",
+        category: "නවකතා",
+        isbn: "9789550000011",
+        whatsapp: "94770000001"
+      },
+      {
+        title: "ගම්පෙරළිය",
+        author: "මාර්ටින් වික්‍රමසිංහ",
+        district: "මොණරාගල",
+        library: "මොණරාගල මහජන පුස්තකාලය",
+        category: "නවකතා",
+        isbn: "9789550000012",
+        whatsapp: "94770000002"
+      },
+      {
+        title: "පුස්තකාල විද්‍යා මූලධර්ම",
+        author: "ආචාර්ය ඩබ්ලිව්. ඒ. අබේසිංහ",
+        district: "බදුල්ල",
+        library: "බදුල්ල මහජන පුස්තකාලය",
+        category: "පුස්තකාල විද්‍යාව",
+        isbn: "9789550000013",
+        whatsapp: "94770000003"
+      },
+      {
+        title: "ඌව වෙල්ලස්ස ඉතිහාසය",
+        author: "එච්. එම්. කරුණාරත්න",
+        district: "මොණරාගල",
+        library: "වැල්ලවාය මහජන පුස්තකාලය",
+        category: "ඉතිහාසය",
+        isbn: "9789550000014",
+        whatsapp: "94770000004"
       }
+    ];
 
-      const districtsToInclude = districtVal
-        ? [districtVal]
-        : Object.keys(LIBRARIES_DATA);
+    let allBooks = [];
+    let currentFilteredBooks = [];
+    let visibleCount = PAGE_SIZE;
+    let debounceTimer = null;
 
-      districtsToInclude.forEach((dist) => {
-        const list = LIBRARIES_DATA[dist] || [];
-        list.forEach((libName, idx) => {
-          const opt = document.createElement("option");
-          opt.value = libName;
-          opt.textContent = `${idx + 1}. ${libName} (${dist.replace(" දිස්ත්‍රික්කය", "")})`;
-          libSelect.appendChild(opt);
-        });
-      });
+    // DOM elements
+    const btnReaderMode = document.getElementById("btnReaderMode");
+    const btnAdminMode = document.getElementById("btnAdminMode");
+    const readerView = document.getElementById("readerView");
+    const adminView = document.getElementById("adminView");
 
-      if (currentVal && Array.from(libSelect.options).some(o => o.value === currentVal)) {
-        libSelect.value = currentVal;
-      }
-    }
+    const searchInput = document.getElementById("searchInput");
+    const districtSelect = document.getElementById("districtSelect");
+    const librarySelect = document.getElementById("librarySelect");
+    const categorySelect = document.getElementById("categorySelect");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
 
-    function requestAdminAccess() {
-      if (isAdminUnlocked) {
-        showAdminView();
-        return;
-      }
-      document.getElementById("adminPinInput").value = "";
-      document.getElementById("pinErrorMsg").classList.add("hidden");
-      document.getElementById("adminPinModal").classList.add("open");
-      setTimeout(() => document.getElementById("adminPinInput").focus(), 50);
-    }
+    const statusText = document.getElementById("statusText");
+    const resultsContainer = document.getElementById("resultsContainer");
+    const loadMoreWrap = document.getElementById("loadMoreWrap");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
 
-    function closeAdminPinModal() {
-      document.getElementById("adminPinModal").classList.remove("open");
-    }
+    const csvFileInput = document.getElementById("csvFileInput");
+    const loadSampleBtn = document.getElementById("loadSampleBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const clearDataBtn = document.getElementById("clearDataBtn");
+    const adminError = document.getElementById("adminError");
 
-    function verifyAdminPin() {
-      const entered = document.getElementById("adminPinInput").value.trim();
-      if (entered === getAdminPin()) {
-        isAdminUnlocked = true;
-        sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, "true");
-        closeAdminPinModal();
-        showAdminView();
-      } else {
-        document.getElementById("pinErrorMsg").classList.remove("hidden");
-      }
-    }
+    const statTotalBooks = document.getElementById("statTotalBooks");
+    const statTotalLibraries = document.getElementById("statTotalLibraries");
+    const statShownBooks = document.getElementById("statShownBooks");
 
-    function showAdminView() {
-      if (!isAdminUnlocked) {
-        requestAdminAccess();
-        return;
-      }
-      document.getElementById("readerView").classList.add("hidden");
-      document.getElementById("adminView").classList.remove("hidden");
-      document.getElementById("readerTabBtn").classList.remove("active");
-      document.getElementById("adminTabBtn").classList.add("active");
-      document.getElementById("adminTabBtn").classList.remove("locked");
-      document.getElementById("statCurrentMode").textContent = "ඇඩ්මින් කවුළුව";
-      renderAdminBooksTable();
-      renderDirectoryTable();
-    }
-
-    function switchToReader() {
-      document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("readerView").classList.remove("hidden");
-      document.getElementById("adminTabBtn").classList.remove("active");
-      document.getElementById("readerTabBtn").classList.add("active");
-      document.getElementById("statCurrentMode").textContent = "පාඨක කවුළුව";
-      renderReaderResults();
-    }
-
-    function lockAdminSession() {
-      isAdminUnlocked = false;
-      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
-      document.getElementById("adminTabBtn").classList.add("locked");
-      switchToReader();
-    }
-
-    function openPinSettingsModal() {
-      if (!isAdminUnlocked) return;
-      document.getElementById("newAdminPinInput").value = "";
-      document.getElementById("newPinFeedback").classList.add("hidden");
-      document.getElementById("changePinModal").classList.add("open");
-    }
-
-    function closePinSettingsModal() {
-      document.getElementById("changePinModal").classList.remove("open");
-    }
-
-    function saveNewAdminPin() {
-      if (!isAdminUnlocked) return;
-      const newPin = document.getElementById("newAdminPinInput").value.trim();
-      const fb = document.getElementById("newPinFeedback");
-      if (newPin.length < 4) {
-        fb.textContent = "මුරකේතය අවම වශයෙන් අක්ෂර 4ක්වත් විය යුතුය.";
-        fb.classList.remove("hidden");
-        return;
-      }
-      localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin);
-      fb.className = "alert alert-success";
-      fb.textContent = "නව ඇඩ්මින් මුරකේතය සාර්ථකව සුරකින ලදී.";
-      fb.classList.remove("hidden");
-      setTimeout(closePinSettingsModal, 900);
-    }
-
-    function switchAdminSubTab(tabName) {
-      if (!isAdminUnlocked) return;
-      ["upload", "books", "libraries"].forEach((t) => {
-        document.getElementById(`adminTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle("active", t === tabName);
-        document.getElementById(`adminSubTab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle("hidden", t !== tabName);
-      });
-      if (tabName === "books") renderAdminBooksTable();
-      if (tabName === "libraries") renderDirectoryTable();
-    }
-
-    function normalizeKey(k) {
-      return String(k || "").trim().toLowerCase();
-    }
-
-    function pickField(row, candidates) {
-      const keys = Object.keys(row);
-      for (const cand of candidates) {
-        const target = normalizeKey(cand);
-        const foundKey = keys.find((k) => normalizeKey(k) === target);
-        if (foundKey !== undefined && String(row[foundKey] ?? "").trim() !== "") {
-          return String(row[foundKey]).trim();
-        }
-      }
-      return "";
-    }
-
-    function handleFileUpload() {
-      if (!isAdminUnlocked) {
-        requestAdminAccess();
-        return;
-      }
-      const fileInput = document.getElementById("excelCsvFileInput");
-      const statusBox = document.getElementById("uploadStatusBox");
-      statusBox.innerHTML = "";
-
-      if (!fileInput.files || fileInput.files.length === 0) {
-        statusBox.innerHTML = `<div class="alert alert-error">කරුණාකර Excel (.xlsx, .xls) හෝ CSV (.csv) ගොනුවක් තෝරන්න.</div>`;
-        return;
-      }
-
-      const defaultDistrict = document.getElementById("uploadDefaultDistrict").value;
-      const defaultLibrary = document.getElementById("uploadDefaultLibrary").value;
-      const file = fileInput.files[0];
-      const reader = new FileReader();
-
-      reader.onload = function (e) {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const firstSheetName = workbook.SheetNames[0];
-          const worksheet = workbook.Sheets[firstSheetName];
-          const rows = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
-
-          if (!rows.length) {
-            statusBox.innerHTML = `<div class="alert alert-error">ගොනුවේ පොත් දත්ත හමු නොවීය.</div>`;
-            return;
-          }
-
-          let addedCount = 0;
-          rows.forEach((row) => {
-            const title = pickField(row, ["title", "book title", "book_name", "name", "පොතේ නම", "පොත", "නම"]);
-            const author = pickField(row, ["author", "writer", "කතුවරයා", "කතුවරයාගේ නම"]);
-            if (!title && !author) return;
-
-            const district = pickField(row, ["district", "දිස්ත්‍රික්කය"]) || defaultDistrict;
-            const library = pickField(row, ["library", "පුස්තකාලය", "පුස්තකාලයේ නම"]) || defaultLibrary;
-            const subject = pickField(row, ["subject", "category", "code", "isbn", "විෂය", "කේතය", "වර්ගය"]) || "සාමාන්‍ය";
-            const status = pickField(row, ["status", "availability", "තත්ත්වය"]) || "ලබාගත හැක";
-
-            books.push({
-              id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-              title: title || "නම සඳහන් කර නැත",
-              author: author || "කතුවරයා සඳහන් කර නැත",
-              district,
-              library,
-              subject,
-              status
-            });
-            addedCount += 1;
-          });
-
-          saveBooks();
-          renderReaderResults();
-          renderAdminBooksTable();
-          statusBox.innerHTML = `<div class="alert alert-success">සාර්ථකයි! පොත් <strong>${addedCount}</strong>ක් ලැයිස්තුවට එක් කරන ලදී.</div>`;
-          fileInput.value = "";
-        } catch (err) {
-          statusBox.innerHTML = `<div class="alert alert-error">ගොනුව කියවීමේදී දෝෂයක් ඇති විය: ${escapeHtml(err.message || "")}</div>`;
-        }
-      };
-
-      reader.readAsArrayBuffer(file);
-    }
-
-    function addManualBook(event) {
-      event.preventDefault();
-      if (!isAdminUnlocked) return;
-
-      const title = document.getElementById("manualTitle").value.trim();
-      const author = document.getElementById("manualAuthor").value.trim();
-      const district = document.getElementById("manualDistrict").value;
-      const library = document.getElementById("manualLibrary").value;
-      const subject = document.getElementById("manualSubject").value.trim() || "සාමාන්‍ය";
-      const status = document.getElementById("manualStatus").value;
-
-      if (!title || !author) return;
-
-      books.unshift({
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-        title,
-        author,
-        district,
-        library,
-        subject,
-        status
-      });
-
-      saveBooks();
-      renderAdminBooksTable();
-      renderReaderResults();
-      event.target.reset();
-      populateLibraryDropdown("manualDistrict", "manualLibrary");
-    }
-
-    function deleteBook(bookId) {
-      if (!isAdminUnlocked) return;
-      books = books.filter((b) => b.id !== bookId);
-      saveBooks();
-      renderAdminBooksTable();
-      renderReaderResults();
-    }
-
-    function clearAllBooks() {
-      if (!isAdminUnlocked) return;
-      if (!books.length) return;
-      if (confirm("ලියාපදිංචි සියලුම පොත් දත්ත මකා දැමීමට ඔබට විශ්වාසද?")) {
-        books = [];
-        saveBooks();
-        renderAdminBooksTable();
-        renderReaderResults();
-      }
-    }
-
-    function downloadSampleCsv() {
-      const csvLines = [
-        "පොතේ නම,කතුවරයා,දිස්ත්‍රික්කය,පුස්තකාලය,විෂය,තත්ත්වය",
-        ""මඩොල් දූව","මාර්ටින් වික්‍රමසිංහ","මොණරාගල දිස්ත්‍රික්කය","මොණරාගල මහජන පුස්තකාලය","නවකතා","ලබාගත හැක"",
-        ""ගම්පෙරළිය","මාර්ටින් වික්‍රමසිංහ","බදුල්ල දිස්ත්‍රික්කය","ඌව පළාත් පුස්තකාලය","නවකතා","ලබාගත හැක""
-      ];
-      triggerCsvDownload(csvLines.join("\n"), "poth_kawlawa_sample_books.csv");
-    }
-
-    function exportCurrentBooksCsv() {
-      if (!isAdminUnlocked) return;
-      const header = ["පොතේ නම", "කතුවරයා", "දිස්ත්‍රික්කය", "පුස්තකාලය", "විෂය", "තත්ත්වය"];
-      const lines = [header.map(csvEscape).join(",")];
-      books.forEach((b) => {
-        lines.push([b.title, b.author, b.district, b.library, b.subject, b.status].map(csvEscape).join(","));
-      });
-      triggerCsvDownload(lines.join("\n"), "poth_kawlawa_books_export.csv");
-    }
-
-    function csvEscape(val) {
-      return `"${String(val ?? "").replace(/"/g, '""')}"`;
-    }
-
-    function triggerCsvDownload(content, filename) {
-      const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function resetReaderFilters() {
-      document.getElementById("searchTitle").value = "";
-      document.getElementById("searchAuthor").value = "";
-      document.getElementById("searchDistrict").value = "";
-      populateLibraryDropdown("searchDistrict", "searchLibrary", true);
-      renderReaderResults();
-    }
-
-    function renderReaderResults() {
-      const qTitle = document.getElementById("searchTitle").value.trim().toLowerCase();
-      const qAuthor = document.getElementById("searchAuthor").value.trim().toLowerCase();
-      const qDistrict = document.getElementById("searchDistrict").value;
-      const qLibrary = document.getElementById("searchLibrary").value;
-
-      const filtered = books.filter((b) => {
-        if (qTitle && !String(b.title || "").toLowerCase().includes(qTitle)) return false;
-        if (qAuthor && !String(b.author || "").toLowerCase().includes(qAuthor)) return false;
-        if (qDistrict && b.district !== qDistrict) return false;
-        if (qLibrary && b.library !== qLibrary) return false;
-        return true;
-      });
-
-      document.getElementById("searchResultCount").textContent = `පොත් ${filtered.length.toLocaleString()} පෙන්වයි`;
-
-      const tbody = document.getElementById("readerBooksTbody");
-      const emptyEl = document.getElementById("readerEmptyState");
-      tbody.innerHTML = "";
-
-      if (filtered.length === 0) {
-        emptyEl.classList.remove("hidden");
-        return;
-      }
-
-      emptyEl.classList.add("hidden");
-      filtered.forEach((b, index) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${index + 1}</td>
-          <td><strong>${escapeHtml(b.title)}</strong></td>
-          <td>${escapeHtml(b.author)}</td>
-          <td><span class="badge">${escapeHtml(b.district)}</span></td>
-          <td>${escapeHtml(b.library)}</td>
-          <td>${escapeHtml(b.subject)}</td>
-          <td>${escapeHtml(b.status)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderAdminBooksTable() {
-      if (!isAdminUnlocked) return;
-      const tbody = document.getElementById("adminBooksTbody");
-      tbody.innerHTML = "";
-      if (!books.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:1.5rem;">පොත් දත්ත ඇතුළත් කර නොමැත.</td></tr>`;
-        return;
-      }
-      books.forEach((b, idx) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td><strong>${escapeHtml(b.title)}</strong></td>
-          <td>${escapeHtml(b.author)}</td>
-          <td>${escapeHtml(b.district)}</td>
-          <td>${escapeHtml(b.library)}</td>
-          <td>${escapeHtml(b.subject)}</td>
-          <td>${escapeHtml(b.status)}</td>
-          <td><button type="button" class="btn btn-danger-outline" style="padding:0.3rem 0.65rem;font-size:0.8rem;" onclick="deleteBook('${b.id}')">මකන්න</button></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderDirectoryTable() {
-      if (!isAdminUnlocked) return;
-      const filterVal = document.getElementById("dirDistrictFilter").value;
-      const tbody = document.getElementById("directoryTbody");
-      tbody.innerHTML = "";
-
-      const districts = filterVal === "ALL"
-        ? ["මොණරාගල දිස්ත්‍රික්කය", "බදුල්ල දිස්ත්‍රික්කය"]
-        : [filterVal];
-
-      districts.forEach((dist) => {
-        const list = LIBRARIES_DATA[dist] || [];
-        list.forEach((libName, idx) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${idx + 1}</td>
-            <td><span class="badge">${escapeHtml(dist)}</span></td>
-            <td>${escapeHtml(libName)}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      });
+    function normalizeText(val) {
+      return (val || "").toString().trim().toLowerCase();
     }
 
     function escapeHtml(str) {
-      return String(str ?? "")
+      return (str || "")
+        .toString()
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+        .replace(/'/g, "&#39;");
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      initVisitorCounter();
-      loadBooks();
-      populateLibraryDropdown("searchDistrict", "searchLibrary", true);
-      populateLibraryDropdown("uploadDefaultDistrict", "uploadDefaultLibrary", false);
-      populateLibraryDropdown("manualDistrict", "manualLibrary", false);
-      renderReaderResults();
+    function sanitizePhone(phone) {
+      return (phone || "").toString().replace(/[^0-9]/g, "");
+    }
 
-      if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === "true") {
-        isAdminUnlocked = true;
-        document.getElementById("adminTabBtn").classList.remove("locked");
+    function loadInitialBooks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            allBooks = parsed;
+            populateFilters();
+            updateAdminStats(0);
+            renderSearchResults();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
       }
+      allBooks = [...SAMPLE_BOOKS];
+      populateFilters();
+      updateAdminStats(0);
+      renderSearchResults();
+    }
+
+    function saveBooksToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allBooks));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+    }
+
+    function populateFilters() {
+      const prevDistrict = districtSelect.value;
+      const prevLibrary = librarySelect.value;
+      const prevCategory = categorySelect.value;
+
+      const districtSet = new Set(["බදුල්ල", "මොණරාගල"]);
+      LIBRARIES_LIST.forEach(lib => {
+        if (lib.district) districtSet.add(lib.district.trim());
+      });
+      allBooks.forEach(b => {
+        if ((b.district || "").trim()) districtSet.add((b.district || "").trim());
+      });
+      const districts = [...districtSet].sort((a, b) => a.localeCompare(b, "si"));
+
+      const filteredLibraries = LIBRARIES_LIST.filter(lib => {
+        if (!prevDistrict) return true;
+        return (lib.district || "").trim() === prevDistrict;
+      });
+
+      const extraBookLibraries = new Set();
+      allBooks.forEach(b => {
+        const bDistrict = (b.district || "").trim();
+        const bLib = (b.library || "").trim();
+        if (!bLib) return;
+        if (!prevDistrict || bDistrict === prevDistrict) {
+          const existsInList = LIBRARIES_LIST.some(l => l.name.trim() === bLib);
+          if (!existsInList) extraBookLibraries.add(bLib);
+        }
+      });
+
+      const libraryNames = [
+        ...filteredLibraries.map(l => l.name.trim()),
+        ...extraBookLibraries
+      ];
+      const uniqueLibraryNames = [...new Set(libraryNames)];
+
+      const categories = [...new Set(allBooks.map(b => (b.category || "").trim()).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "si"));
+
+      districtSelect.innerHTML = `<option value="">-- සියලුම දිස්ත්‍රික්ක --</option>` +
+        districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+
+      librarySelect.innerHTML = `<option value="">-- සියලුම පුස්තකාල (${uniqueLibraryNames.length}) --</option>` +
+        uniqueLibraryNames.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join("");
+
+      categorySelect.innerHTML = `<option value="">-- සියලුම විෂයයන් --</option>` +
+        categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      if (districts.includes(prevDistrict)) districtSelect.value = prevDistrict;
+      if (uniqueLibraryNames.includes(prevLibrary)) librarySelect.value = prevLibrary;
+      if (categories.includes(prevCategory)) categorySelect.value = prevCategory;
+    }
+
+    function hasActiveSearchOrFilter() {
+      const q = searchInput.value.trim();
+      const hasQuery = q.length >= MIN_SEARCH_CHARS;
+      const hasFilter = Boolean(districtSelect.value || librarySelect.value || categorySelect.value);
+      return hasQuery || hasFilter;
+    }
+
+    function renderPromptState() {
+      currentFilteredBooks = [];
+      visibleCount = PAGE_SIZE;
+      loadMoreWrap.classList.add("hidden");
+      updateAdminStats(0);
+
+      const typedLen = searchInput.value.trim().length;
+      if (typedLen > 0 && typedLen < MIN_SEARCH_CHARS && !districtSelect.value && !librarySelect.value && !categorySelect.value) {
+        statusText.textContent = `සෙවීම සඳහා අවම වශයෙන් අකුරු ${MIN_SEARCH_CHARS}ක් ඇතුළත් කරන්න.`;
+      } else {
+        statusText.textContent = "සියලුම පොත් ලැයිස්තුව පෙරනිමියෙන් නොපෙන්වයි. සෙවුමක් හෝ පෙරහනක් තෝරන්න.";
+      }
+
+      resultsContainer.innerHTML = `
+        <div class="empty-state">
+          <h3>පොත් සෙවීම සඳහා සෙවුම් පදයක් හෝ පෙරහනක් තෝරන්න</h3>
+          <p>පොතේ නම, කතුවරයා හෝ ISBN (අවම අකුරු ${MIN_SEARCH_CHARS}) ඇතුළත් කරන්න, නැතහොත් දිස්ත්‍රික්කය, පුස්තකාලය හෝ විෂය කාණ්ඩය තෝරන්න.</p>
+        </div>
+      `;
+    }
+
+    function renderSearchResults() {
+      if (!hasActiveSearchOrFilter()) {
+        renderPromptState();
+        return;
+      }
+
+      const q = normalizeText(searchInput.value);
+      const selectedDistrict = districtSelect.value;
+      const selectedLibrary = librarySelect.value;
+      const selectedCategory = categorySelect.value;
+
+      currentFilteredBooks = allBooks.filter(book => {
+        const title = normalizeText(book.title);
+        const author = normalizeText(book.author);
+        const isbn = normalizeText(book.isbn);
+
+        const matchesText = q.length < MIN_SEARCH_CHARS ||
+          title.includes(q) ||
+          author.includes(q) ||
+          isbn.includes(q);
+
+        const matchesDistrict = !selectedDistrict || (book.district || "").trim() === selectedDistrict;
+        const matchesLibrary = !selectedLibrary || (book.library || "").trim() === selectedLibrary;
+        const matchesCategory = !selectedCategory || (book.category || "").trim() === selectedCategory;
+
+        return matchesText && matchesDistrict && matchesLibrary && matchesCategory;
+      });
+
+      if (currentFilteredBooks.length === 0) {
+        loadMoreWrap.classList.add("hidden");
+        updateAdminStats(0);
+
+        if (selectedLibrary && q.length < MIN_SEARCH_CHARS && !selectedCategory) {
+          statusText.textContent = `"${selectedLibrary}" පුස්තකාලය සඳහා දැනට පොත් දත්ත පූරණය කර නැත.`;
+          resultsContainer.innerHTML = `
+            <div class="empty-state info">
+              <h3>${escapeHtml(selectedLibrary)}</h3>
+              <p>මෙම පුස්තකාලය ලැයිස්තුවේ ඇතුළත් කර ඇත. එහෙත් මෙම පුස්තකාලයට අදාළ පොත් දත්ත තවමත් ඇඩ්මින් පිටුවෙන් උඩුගත කර නොමැත.</p>
+            </div>
+          `;
+          return;
+        }
+
+        statusText.textContent = "ගැළපෙන පොත් හමු නොවීය.";
+        resultsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>ගැළපෙන පොත් හමු නොවීය</h3>
+            <p>වෙනත් සෙවුම් පදයක් හෝ පෙරහන් (filters) උත්සාහ කරන්න.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sliceToShow = currentFilteredBooks.slice(0, visibleCount);
+      statusText.textContent = `ප්‍රතිඵල ${currentFilteredBooks.length}ක් හමු විය (පෙන්වන්නේ ${sliceToShow.length}ක් පමණි).`;
+      updateAdminStats(sliceToShow.length);
+
+      resultsContainer.innerHTML = `
+        <div class="results-list">
+          ${sliceToShow.map(book => {
+            const phone = sanitizePhone(book.whatsapp);
+            const waMsg = encodeURIComponent(`ආයුබෝවන්, "${book.title || ""}" පොත පිළිබඳව විමසීමට කැමැත්තෙමි (${book.library || ""}).`);
+            const waLink = phone
+              ? `<a class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phone}?text=${waMsg}">WhatsApp විමසන්න</a>`
+              : "";
+
+            return `
+              <article class="book-card">
+                <div>
+                  <div class="book-title">${escapeHtml(book.title || "නම සඳහන් කර නැත")}</div>
+                  <div class="book-meta">
+                    <div><strong>කතුවරයා:</strong> ${escapeHtml(book.author || "-")}</div>
+                    <div><strong>පුස්තකාලය:</strong> ${escapeHtml(book.library || "-")}</div>
+                    <div><strong>දිස්ත්‍රික්කය:</strong> ${escapeHtml(book.district || "-")}</div>
+                    ${book.isbn ? `<div><strong>ISBN:</strong> ${escapeHtml(book.isbn)}</div>` : ""}
+                  </div>
+                  ${book.category ? `<span class="badge">${escapeHtml(book.category)}</span>` : ""}
+                </div>
+                <div class="card-actions">
+                  ${waLink}
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      if (currentFilteredBooks.length > visibleCount) {
+        loadMoreWrap.classList.remove("hidden");
+      } else {
+        loadMoreWrap.classList.add("hidden");
+      }
+    }
+
+    function updateAdminStats(shownCount) {
+      statTotalBooks.textContent = allBooks.length.toLocaleString();
+      statTotalLibraries.textContent = LIBRARIES_LIST.length.toLocaleString();
+      statShownBooks.textContent = shownCount.toLocaleString();
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let current = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          result.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function parseCsvText(csvText) {
+      const lines = csvText
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (lines.length < 2) {
+        throw new Error("CSV ගොනුවේ header පේළිය සහ අවම වශයෙන් එක් දත්ත පේළියක්වත් තිබිය යුතුය.");
+      }
+
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+      const idx = {
+        title: headers.indexOf("title"),
+        author: headers.indexOf("author"),
+        district: headers.indexOf("district"),
+        library: headers.indexOf("library"),
+        category: headers.indexOf("category"),
+        isbn: headers.indexOf("isbn"),
+        whatsapp: headers.indexOf("whatsapp")
+      };
+
+      const books = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const title = idx.title >= 0 ? cols[idx.title] : (cols[0] || "");
+        if (!title) continue;
+        books.push({
+          title,
+          author: idx.author >= 0 ? (cols[idx.author] || "") : (cols[1] || ""),
+          district: idx.district >= 0 ? (cols[idx.district] || "") : (cols[2] || ""),
+          library: idx.library >= 0 ? (cols[idx.library] || "") : (cols[3] || ""),
+          category: idx.category >= 0 ? (cols[idx.category] || "") : (cols[4] || ""),
+          isbn: idx.isbn >= 0 ? (cols[idx.isbn] || "") : (cols[5] || ""),
+          whatsapp: idx.whatsapp >= 0 ? (cols[idx.whatsapp] || "") : (cols[6] || "")
+        });
+      }
+      return books;
+    }
+
+    function exportBooksCsv() {
+      const headers = ["title", "author", "district", "library", "category", "isbn", "whatsapp"];
+      const rows = [headers.join(",")];
+      allBooks.forEach(b => {
+        const row = headers.map(h => {
+          const val = (b[h] || "").toString().replace(/"/g, '""');
+          return `"${val}"`;
+        });
+        rows.push(row.join(","));
+      });
+      const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "poth_kawuluwa_books_uva.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event listeners
+    btnReaderMode.addEventListener("click", () => {
+      btnReaderMode.classList.add("active");
+      btnAdminMode.classList.remove("active");
+      readerView.classList.remove("hidden");
+      adminView.classList.add("hidden");
     });
+
+    btnAdminMode.addEventListener("click", () => {
+      btnAdminMode.classList.add("active");
+      btnReaderMode.classList.remove("active");
+      adminView.classList.remove("hidden");
+      readerView.classList.add("hidden");
+    });
+
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        visibleCount = PAGE_SIZE;
+        renderSearchResults();
+      }, 250);
+    });
+
+    districtSelect.addEventListener("change", () => {
+      populateFilters();
+      visibleCount = PAGE_SIZE;
+      renderSearchResults();
+    });
+
+    [librarySelect, categorySelect].forEach(sel => {
+      sel.addEventListener("change", () => {
+        visibleCount = PAGE_SIZE;
+        renderSearchResults();
+      });
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      districtSelect.value = "";
+      librarySelect.value = "";
+      categorySelect.value = "";
+      populateFilters();
+      visibleCount = PAGE_SIZE;
+      renderSearchResults();
+    });
+
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += PAGE_SIZE;
+      renderSearchResults();
+    });
+
+    csvFileInput.addEventListener("change", e => {
+      adminError.textContent = "";
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          const parsedBooks = parseCsvText(evt.target.result || "");
+          if (parsedBooks.length === 0) {
+            throw new Error("CSV ගොනුවේ වලංගු පොත් වාර්තා හමු නොවීය.");
+          }
+          allBooks = parsedBooks;
+          saveBooksToStorage();
+          populateFilters();
+          visibleCount = PAGE_SIZE;
+          renderSearchResults();
+        } catch (err) {
+          adminError.textContent = err.message || "CSV ගොනුව කියවීමේදී දෝෂයක් ඇති විය.";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    loadSampleBtn.addEventListener("click", () => {
+      adminError.textContent = "";
+      allBooks = [...SAMPLE_BOOKS];
+      saveBooksToStorage();
+      populateFilters();
+      visibleCount = PAGE_SIZE;
+      renderSearchResults();
+    });
+
+    exportCsvBtn.addEventListener("click", exportBooksCsv);
+
+    clearDataBtn.addEventListener("click", () => {
+      adminError.textContent = "";
+      allBooks = [];
+      saveBooksToStorage();
+      populateFilters();
+      visibleCount = PAGE_SIZE;
+      renderSearchResults();
+    });
+
+    // Init
+    loadInitialBooks();
   </script>
 </body>
 </html>
